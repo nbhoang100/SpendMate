@@ -1,4 +1,3 @@
-
 import { categoryTile, mixHex, oklchSrgbHex } from '@6pm/theme';
 
 import { parseColor } from '../../ui/sky/css-values';
@@ -27,19 +26,12 @@ export const STEP_COUNT = 4;
 export const SUNRISE_STEP = 1;
 
 /**
- * Preserve the original sky colours for welcome, income and bills,
- * then move through sunset for theme and companion selection.
+ * Even progress through the four legacy palette steps. OpeningFlow no longer uses
+ * this sky; the remaining reach flow pins its sky step to preserve its exact colours.
  */
-const STEP_SKY_PROGRESS: readonly number[] = [
-  0,
-  2 / 9,
-  3 / 9,
-  1,
-];
-
 export function stepProgress(step: number): number {
   const index = Math.max(0, Math.min(STEP_COUNT - 1, Math.round(step)));
-  return STEP_SKY_PROGRESS[index] ?? 0;
+  return index / (STEP_COUNT - 1);
 }
 
 function segment(t: number): { i: number; u: number } {

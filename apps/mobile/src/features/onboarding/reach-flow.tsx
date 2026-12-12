@@ -40,7 +40,14 @@ import { StepEachPay } from './step-each-pay';
 import { StepMoneyIn } from './step-money-in';
 import { StepMoneyWays } from './step-money-ways';
 import { Card, StepHeading } from './step-parts';
-import { MONEY_IN_STEP } from './use-onboarding';
+
+/**
+ * The legacy palette step this flow has always used. The old onboarding hook is gone;
+ * Plan/reach removal in the next cleanup stage will take this palette with it.
+ */
+const MONEY_IN_STEP = 2;
+/** Keeps the legacy sky at its previous one-third progress after sky steps were evened out. */
+const LEGACY_SKY_STEP = 1;
 
 /** Where the question was opened from, as the route says (`?from=`). */
 export type ReachFrom =
@@ -225,7 +232,7 @@ export function ReachFlow({
 
   return (
     <View style={{ flex: 1, ...(inLook ? { experimental_backgroundImage: palette.skyDeep } : {}) }}>
-      {inLook ? null : <OnboardingSky step={MONEY_IN_STEP} safeTop={insets.top} />}
+      {inLook ? null : <OnboardingSky step={LEGACY_SKY_STEP} safeTop={insets.top} />}
       <View
         style={{
           flex: 1,
