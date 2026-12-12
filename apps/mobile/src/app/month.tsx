@@ -13,7 +13,6 @@ import {
   type PickerInk,
 } from '../features/onboarding/money-in-controls';
 import { PotCard, SheetHeader } from '../features/plan/pot-rows';
-import { REACH_ROUTE } from '../features/today/ask-reach-card';
 import { useI18n } from '../i18n/i18n';
 import { haptics } from '../ui/haptics';
 import { EdgeSheetScroll, FittedSheet } from '../ui/navigation/edge-sheet';
@@ -113,7 +112,7 @@ export default function MonthSheet() {
               accessibilityRole="button"
               onPress={() => {
                 haptics.tap();
-                router.push(REACH_ROUTE);
+                router.push('/reach');
               }}
               style={{ paddingVertical: 14, paddingHorizontal: 16, gap: 2 }}
             >

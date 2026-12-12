@@ -76,14 +76,11 @@ function Screens() {
         <Stack.Screen name="currency" options={drawnSheet} />
         <Stack.Screen name="category/[id]" options={sheet} />
         <Stack.Screen name="quick-add" options={edgeSheet} />
-        <Stack.Screen name="photo-menu" options={edgeSheet} />
         <Stack.Screen name="scan" options={hinged ? takeover : pageSheet} />
         <Stack.Screen name="ask" options={pageSheet} />
-        <Stack.Screen name="first-catch" options={takeover} />
         <Stack.Screen name="spend/[id]" options={edgeSheet} />
         <Stack.Screen name="receiving-account" options={edgeSheet} />
         <Stack.Screen name="money-diary" options={sheet} />
-        <Stack.Screen name="day" options={takeover} />
         <Stack.Screen name="share-card" options={sheet} />
         <Stack.Screen name="new-pot" options={edgeSheet} />
         <Stack.Screen name="new-year-jar" options={edgeSheet} />

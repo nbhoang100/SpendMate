@@ -23,7 +23,6 @@ import { DEV_MAX, DEV_MAX_KEY } from './dev-max';
 import { useI18n } from '../../i18n/i18n';
 import { seedDesignMoneyIn } from './design-money-in-seed';
 import { seedDesignOwed } from './design-owed-seed';
-import { useYearBook } from '../year-book/use-year-book';
 import { seedDesignYear } from './design-year-seed';
 import { seedDesignTet } from './design-tet-seed';
 import { resetSeasonOffer } from '../pots/use-new-year';
@@ -93,11 +92,6 @@ const commandSchema = z.object({
   look: z.enum(LOOK_IDS).optional(),
   /** Holds Max on or off whatever the store says; it takes effect at the next launch. */
   max: z.boolean().optional(),
-  /** Binds this year's book and opens the share sheet, as a tap on a bound book does. */
-  yearBook: z
-    .string()
-    .regex(/^\d{4}$/)
-    .optional(),
   /**
    * Onboarding's catching step skipped yesterday, so Today shows its reminder: "later" with the
    * Wallet set-up walked ("Waiting for your first one…"), "skipped" with nothing walked ("Set it up").
@@ -136,7 +130,6 @@ export function DevCommands() {
   const { language, setLanguage } = useI18n();
   const { today } = useClock();
   const toast = useToast();
-  const { bind: bindYear } = useYearBook();
   const lookStore = useLookSettingsStore();
   const db = useSQLiteContext();
 
@@ -161,7 +154,6 @@ export function DevCommands() {
         companion,
         look,
         max,
-        yearBook,
         firstCatch,
         firstCatchAway,
         captureHealth,
@@ -272,7 +264,6 @@ export function DevCommands() {
       }
       // Held long enough for a headless screenshot to catch it.
       if (line) setTimeout(() => toast(line, 20_000), 1200);
-      if (yearBook) setTimeout(() => void bindYear(yearBook), 1200);
       if (dumpNotifications) dumpScheduledNotifications();
     };
     void run();
@@ -280,7 +271,7 @@ export function DevCommands() {
       if (state === 'active') void run();
     });
     return () => subscription.remove();
-  }, [router, store, actions, today, toast, bindYear, lookStore, db, language, setLanguage]);
+  }, [router, store, actions, today, toast, lookStore, db, language, setLanguage]);
 
   return null;
 }
