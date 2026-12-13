@@ -65,7 +65,8 @@ export const koV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.widgetStyleToday': '오늘',
   'v2.settings.widgetStyleMonth': '이번 달',
   'v2.settings.widgetStyleQuick': '빠른 추가',
-  'v2.settings.widgetExplain': '위젯은 앱에서 숫자를 가져옵니다. 앱을 한 번 열면 위젯이 스스로 업데이트됩니다.',
+  'v2.settings.widgetExplain':
+    '위젯은 앱에서 숫자를 가져옵니다. 앱을 한 번 열면 위젯이 스스로 업데이트됩니다.',
   'v2.settings.widgetChanged': '위젯이 {style}(으)로 바뀌었어요',
   'v2.widget.todayCount': '오늘 {count}건의 지출',
   'v2.widget.latestSpend': '최근 {name} {amount}',
@@ -95,6 +96,10 @@ export const koV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.fullyPrivate': '100% 비공개',
   'v2.settings.privateSub': '오프라인 작동 · 데이터는 휴대전화에 저장됨',
   'v2.settings.themeOptions': '테마 옵션',
+  'v2.settings.theme.default': '기본',
+  'v2.settings.theme.noel': 'Noel',
+  'v2.settings.themeSeasonalComing': '계절 테마가 곧 나옵니다',
+  'v2.settings.themeApplied': '{name} 테마가 적용됐어요',
   'v2.settings.themeCountComing': {
     other: '곧 출시되는 테마 {count}개',
   },
@@ -104,7 +109,6 @@ export const koV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.themeStyles': {
     other: '인터페이스 스타일 {count}개',
   },
-  'v2.settings.themeComing': '테마 {name} — 곧 출시, 다음 버전에서 제공',
   'v2.settings.proComing': 'SpendMate Pro — 곧 출시, 다음 버전에서 제공',
   'v2.settings.currencyHint': 'SpendMate에 금액을 표시하는 통화.',
   'v2.settings.currencyToast': '통화: {code} ({symbol})',
@@ -143,17 +147,6 @@ export const koV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.currency.krw': '한국 원',
   'v2.settings.currency.cny': '중국 위안',
   'v2.settings.currency.thb': '태국 바트',
-
-  'v2.settings.theme.honey': '꿀 햇살',
-  'v2.settings.theme.peach': '복숭아 핑크',
-  'v2.settings.theme.dream': '몽환적인 보라',
-  'v2.settings.theme.sea': '오션 블루',
-  'v2.settings.theme.leaf': '잎사귀 초록',
-  'v2.settings.theme.night': '별이 빛나는 밤',
-  'v2.settings.theme.sunset': '노을 오렌지',
-  'v2.settings.theme.milkTea': '밀크티',
-  'v2.settings.theme.candy': '달콤한 캔디',
-  'v2.settings.theme.blackGold': '블랙 앤 골드',
 
   'v2.settings.icon.food': '음식',
   'v2.settings.icon.home': '집',

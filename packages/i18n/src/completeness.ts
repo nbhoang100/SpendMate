@@ -7,6 +7,8 @@ type LooseCatalogue = Readonly<Record<string, Entry>>;
 export const sameInBothLanguages: readonly string[] = [
   ...importSameEverywhere,
   'SpendMate',
+  // The Christmas theme's name is the same word in every language.
+  'Noel',
   'SpendMate Max',
   'Max',
   'MAX',

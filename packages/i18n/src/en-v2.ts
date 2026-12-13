@@ -69,7 +69,8 @@ export const enV2 = {
   'v2.settings.widgetStyleToday': 'Today',
   'v2.settings.widgetStyleMonth': 'This month',
   'v2.settings.widgetStyleQuick': 'Quick',
-  'v2.settings.widgetExplain': 'The widget takes its numbers from the app. Open the app once and the widget updates itself.',
+  'v2.settings.widgetExplain':
+    'The widget takes its numbers from the app. Open the app once and the widget updates itself.',
   'v2.settings.widgetChanged': 'Widget changed to {style}',
   'v2.widget.todayCount': '{count} spends today',
   'v2.widget.latestSpend': 'latest {name} {amount}',
@@ -100,6 +101,10 @@ export const enV2 = {
   'v2.settings.fullyPrivate': '100% private',
   'v2.settings.privateSub': 'Works offline · Your data stays on your phone',
   'v2.settings.themeOptions': 'Theme options',
+  'v2.settings.theme.default': 'Default',
+  'v2.settings.theme.noel': 'Noel',
+  'v2.settings.themeSeasonalComing': 'Seasonal themes coming soon',
+  'v2.settings.themeApplied': 'Theme {name} applied',
   'v2.settings.themeCountComing': {
     one: '{count} theme coming soon',
     other: '{count} themes coming soon',
@@ -112,7 +117,6 @@ export const enV2 = {
     one: '{count} interface style',
     other: '{count} interface styles',
   },
-  'v2.settings.themeComing': 'Theme {name} — coming soon, in a later version',
   'v2.settings.proComing': 'SpendMate Pro — coming soon, in a later version',
   'v2.settings.currencyHint': 'The currency SpendMate shows amounts in.',
   'v2.settings.currencyToast': 'Currency: {code} ({symbol})',
@@ -152,18 +156,6 @@ export const enV2 = {
   'v2.settings.currency.krw': 'South Korean won',
   'v2.settings.currency.cny': 'Chinese yuan',
   'v2.settings.currency.thb': 'Thai baht',
-
-  // Theme preview names (all 10 are coming soon)
-  'v2.settings.theme.honey': 'Honey sun',
-  'v2.settings.theme.peach': 'Peach pink',
-  'v2.settings.theme.dream': 'Dreamy purple',
-  'v2.settings.theme.sea': 'Ocean blue',
-  'v2.settings.theme.leaf': 'Leaf green',
-  'v2.settings.theme.night': 'Starry night',
-  'v2.settings.theme.sunset': 'Sunset orange',
-  'v2.settings.theme.milkTea': 'Milk tea',
-  'v2.settings.theme.candy': 'Sweet candy',
-  'v2.settings.theme.blackGold': 'Black and gold',
 
   // Category icon labels (icon picker in the add/edit category sheet)
   'v2.settings.icon.food': 'Food & drink',

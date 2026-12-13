@@ -26,7 +26,7 @@ import { setHomeDark, useHomeDark } from '../../data/home-theme';
 import { BackupPanel } from '../../features/backup/backup-panel';
 import { useCompanionSettingsStore } from '../../features/companion/companion-settings-provider';
 import { useExportSpends } from '../../features/export/use-export-spends';
-import { useLookSettingsStore } from '../../features/looks/look-settings-provider';
+import { useLookSettings, useLookSettingsStore } from '../../features/looks/look-settings-provider';
 import { useHomePageShown } from '../../features/home/home-page';
 import { askForReminders, cancelCloseReminder } from '../../features/onboarding/close-reminder';
 import { deviceMaxChannel } from '../../features/purchases/max-codes/device-max-channel';
@@ -47,7 +47,7 @@ import { PressScale } from '../../ui/primitives/press-scale';
 import { Switch } from '../../ui/primitives/switch';
 import { useToast } from '../../ui/toast/toast-host';
 import { body } from '../../ui/type/fonts';
-import { v2Pal } from '../today/spendmate-v2-ui';
+import { useV2Pal } from '../today/spendmate-v2-ui';
 import {
   headerDateLine,
   languageChipLabel,
@@ -101,7 +101,7 @@ export function SettingsContent({
   const safe = useSafeAreaInsets();
   const { bottom, sheetBottom } = useDesignInsets();
   const dark = useHomeDark();
-  const pal = v2Pal(dark);
+  const pal = useV2Pal();
   /** The props every V2 row and sheet carries. */
   const rowProps = { pal, dark };
   // The sheets are drawn inside this page, under the floating tab bar: their foot clears it.
@@ -115,6 +115,7 @@ export function SettingsContent({
   const actions = useMemo(() => settingsActions(store, devicePhotoFiles), [store]);
   const catActions = useCategoryActions();
   const lookStore = useLookSettingsStore();
+  const { look } = useLookSettings();
   const companionStore = useCompanionSettingsStore();
   const exportSpends = useExportSpends();
   const update = useContext(UpdateContext);
@@ -283,7 +284,11 @@ export function SettingsContent({
   };
 
   const deleteCategory = async (cell: SettingsCategoryCell): Promise<boolean> => {
-    const deleted = await catActions.deleteCategory(cell.row.id, language, cell.exists ? undefined : cell.row);
+    const deleted = await catActions.deleteCategory(
+      cell.row.id,
+      language,
+      cell.exists ? undefined : cell.row,
+    );
     if (!deleted) {
       toast(t('v2.settings.categoryDeleteFailed'));
       return false;
@@ -648,8 +653,18 @@ export function SettingsContent({
               <ThemesPanel
                 key={key}
                 pal={pal}
+                look={look}
                 onBack={popPanel}
-                onPick={(theme) => toast(t('v2.settings.themeComing', { name: t(theme.nameKey) }))}
+                onPick={(next) => {
+                  lookStore.setLook(next, () => true);
+                  toast(
+                    t('v2.settings.themeApplied', {
+                      name: t(
+                        next === 'noel' ? 'v2.settings.theme.noel' : 'v2.settings.theme.default',
+                      ),
+                    }),
+                  );
+                }}
               />
             );
           case 'widget':

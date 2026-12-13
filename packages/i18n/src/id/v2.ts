@@ -65,7 +65,8 @@ export const idV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.widgetStyleToday': 'Hari ini',
   'v2.settings.widgetStyleMonth': 'Bulan ini',
   'v2.settings.widgetStyleQuick': 'Cepat',
-  'v2.settings.widgetExplain': 'Widget mengambil angkanya dari aplikasi. Buka aplikasi sekali dan widget akan memperbarui sendiri.',
+  'v2.settings.widgetExplain':
+    'Widget mengambil angkanya dari aplikasi. Buka aplikasi sekali dan widget akan memperbarui sendiri.',
   'v2.settings.widgetChanged': 'Widget berubah ke {style}',
   'v2.widget.todayCount': '{count} pengeluaran hari ini',
   'v2.widget.latestSpend': 'terakhir {name} {amount}',
@@ -96,6 +97,10 @@ export const idV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.fullyPrivate': '100% privat',
   'v2.settings.privateSub': 'Bekerja offline · Datamu tersimpan di ponselmu',
   'v2.settings.themeOptions': 'Pilihan tema',
+  'v2.settings.theme.default': 'Bawaan',
+  'v2.settings.theme.noel': 'Noel',
+  'v2.settings.themeSeasonalComing': 'Tema musiman segera hadir',
+  'v2.settings.themeApplied': 'Tema {name} diterapkan',
   'v2.settings.themeCountComing': {
     other: '{count} tema segera hadir',
   },
@@ -105,7 +110,6 @@ export const idV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.themeStyles': {
     other: '{count} gaya antarmuka',
   },
-  'v2.settings.themeComing': 'Tema {name} — segera hadir, di versi berikutnya',
   'v2.settings.proComing': 'SpendMate Pro — segera hadir, di versi berikutnya',
   'v2.settings.currencyHint': 'Mata uang yang dipakai SpendMate untuk menampilkan jumlah.',
   'v2.settings.currencyToast': 'Mata uang: {code} ({symbol})',
@@ -144,17 +148,6 @@ export const idV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.currency.krw': 'Won Korea Selatan',
   'v2.settings.currency.cny': 'Yuan Tiongkok',
   'v2.settings.currency.thb': 'Baht Thailand',
-
-  'v2.settings.theme.honey': 'Matahari madu',
-  'v2.settings.theme.peach': 'Merah muda persik',
-  'v2.settings.theme.dream': 'Ungu mimpi',
-  'v2.settings.theme.sea': 'Biru laut',
-  'v2.settings.theme.leaf': 'Hijau daun',
-  'v2.settings.theme.night': 'Malam berbintang',
-  'v2.settings.theme.sunset': 'Oranye senja',
-  'v2.settings.theme.milkTea': 'Teh susu',
-  'v2.settings.theme.candy': 'Permen manis',
-  'v2.settings.theme.blackGold': 'Hitam emas',
 
   'v2.settings.icon.food': 'Makanan',
   'v2.settings.icon.home': 'Rumah',

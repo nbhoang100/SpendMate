@@ -1,217 +1,342 @@
 import { Text, View } from 'react-native';
 
+import type { ThemeId } from '@6pm/theme';
+
 import { useI18n } from '../../i18n/i18n';
 import { Symbol } from '../../ui/icons/symbol';
 import { PressScale } from '../../ui/primitives/press-scale';
 import { body } from '../../ui/type/fonts';
 import { V2Cat, type V2Pal } from '../today/spendmate-v2-ui';
-import type { V2ThemePreview } from './settings-v2-model';
+
+/** The Noel tile scene: navy night, crescent moon, lit tree, snowman, cottage, gifts. */
+function NoelScene() {
+  return (
+    <View style={{ flex: 1, backgroundColor: '#122C4A', overflow: 'hidden' }}>
+      {/* stars + snow */}
+      {[
+        [10, 12],
+        [26, 8],
+        [44, 16],
+        [62, 9],
+        [80, 18],
+        [18, 30],
+        [70, 32],
+        [90, 40],
+      ].map(([left, top], index) => (
+        <View
+          key={index}
+          style={{
+            position: 'absolute',
+            left: `${left}%`,
+            top: `${top}%`,
+            width: 3,
+            height: 3,
+            borderRadius: 3,
+            backgroundColor: 'rgba(255,247,224,.9)',
+          }}
+        />
+      ))}
+      {/* crescent moon */}
+      <View
+        style={{
+          position: 'absolute',
+          right: 14,
+          top: 10,
+          width: 22,
+          height: 22,
+          borderRadius: 11,
+          backgroundColor: '#F2C96B',
+        }}
+      />
+      <View
+        style={{
+          position: 'absolute',
+          right: 22,
+          top: 7,
+          width: 20,
+          height: 20,
+          borderRadius: 10,
+          backgroundColor: '#122C4A',
+        }}
+      />
+      {/* Christmas tree */}
+      <View style={{ position: 'absolute', left: 12, bottom: 26, alignItems: 'center' }}>
+        <Symbol name="star" size={18} fill={1} color="#F2C96B" />
+        {[34, 48, 62].map((width, index) => (
+          <View
+            key={width}
+            style={{
+              width: 0,
+              height: 0,
+              marginTop: index === 0 ? -2 : -12,
+              borderLeftWidth: width / 2,
+              borderRightWidth: width / 2,
+              borderBottomWidth: 30,
+              borderLeftColor: 'transparent',
+              borderRightColor: 'transparent',
+              borderBottomColor: index === 1 ? '#1E5B43' : '#17452F',
+            }}
+          />
+        ))}
+        <View style={{ width: 8, height: 10, backgroundColor: '#6B4226' }} />
+      </View>
+      {/* tree lights */}
+      {[
+        [24, 62],
+        [38, 78],
+        [20, 94],
+        [44, 102],
+        [30, 116],
+      ].map(([left, top], index) => (
+        <View
+          key={index}
+          style={{
+            position: 'absolute',
+            left,
+            top,
+            width: 5,
+            height: 5,
+            borderRadius: 5,
+            backgroundColor: index % 2 ? '#E9B44C' : '#E4572E',
+          }}
+        />
+      ))}
+      {/* cottage */}
+      <View style={{ position: 'absolute', right: 10, bottom: 34 }}>
+        <View
+          style={{
+            width: 0,
+            height: 0,
+            borderLeftWidth: 30,
+            borderRightWidth: 30,
+            borderBottomWidth: 22,
+            borderLeftColor: 'transparent',
+            borderRightColor: 'transparent',
+            borderBottomColor: '#FFFDF4',
+          }}
+        />
+        <View
+          style={{
+            width: 46,
+            height: 36,
+            marginLeft: 7,
+            backgroundColor: '#E8DCC2',
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-evenly',
+          }}
+        >
+          <View style={{ width: 11, height: 13, borderRadius: 2, backgroundColor: '#F2C96B' }} />
+          <View style={{ width: 11, height: 13, borderRadius: 2, backgroundColor: '#F2C96B' }} />
+        </View>
+      </View>
+      {/* snowman */}
+      <View style={{ position: 'absolute', left: '42%', bottom: 18, alignItems: 'center' }}>
+        <View
+          style={{
+            width: 30,
+            height: 12,
+            borderRadius: 6,
+            backgroundColor: '#C1272D',
+            transform: [{ rotate: '-8deg' }],
+            zIndex: 2,
+          }}
+        />
+        <View
+          style={{
+            width: 34,
+            height: 34,
+            borderRadius: 17,
+            marginTop: -4,
+            backgroundColor: '#FFFDF4',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <Text style={{ fontSize: 11, color: '#E4572E' }}>›</Text>
+        </View>
+        <View
+          style={{
+            width: 46,
+            height: 40,
+            borderRadius: 23,
+            marginTop: -8,
+            backgroundColor: '#FFFDF4',
+            alignItems: 'center',
+            paddingTop: 6,
+            gap: 4,
+          }}
+        >
+          <View style={{ width: 5, height: 5, borderRadius: 5, backgroundColor: '#17352A' }} />
+          <View style={{ width: 5, height: 5, borderRadius: 5, backgroundColor: '#17352A' }} />
+        </View>
+        <View
+          style={{
+            position: 'absolute',
+            top: 34,
+            width: 40,
+            height: 9,
+            borderRadius: 5,
+            backgroundColor: '#C1272D',
+          }}
+        />
+      </View>
+      {/* snow ground + gifts */}
+      <View
+        style={{
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: 24,
+          backgroundColor: '#FFFDF4',
+          borderTopLeftRadius: 40,
+          borderTopRightRadius: 40,
+        }}
+      />
+      <View
+        style={{
+          position: 'absolute',
+          left: 14,
+          bottom: 8,
+          width: 22,
+          height: 18,
+          borderRadius: 3,
+          backgroundColor: '#C1272D',
+        }}
+      />
+      <View
+        style={{
+          position: 'absolute',
+          right: 16,
+          bottom: 8,
+          width: 18,
+          height: 15,
+          borderRadius: 3,
+          backgroundColor: '#1E5B43',
+        }}
+      />
+      <Text
+        style={{
+          position: 'absolute',
+          left: 12,
+          top: 10,
+          ...body(17, 800),
+          color: '#FFF7E0',
+        }}
+      >
+        Noel
+      </Text>
+    </View>
+  );
+}
+
+/** The default tile scene: warm paper, amber hero, the orange cat. */
+function DefaultScene() {
+  return (
+    <View style={{ flex: 1, backgroundColor: '#FAF5EC', overflow: 'hidden', padding: 12 }}>
+      <Text style={{ ...body(13, 800), color: '#2B1D08' }}>
+        Spend<Text style={{ color: '#dd8a0b' }}>Mate</Text>
+      </Text>
+      <View
+        style={{
+          marginTop: 10,
+          borderRadius: 16,
+          padding: 10,
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          experimental_backgroundImage: 'linear-gradient(140deg,#eda427,#dd8a0b 55%,#b96e04)',
+        }}
+      >
+        <Text style={{ ...body(12, 800), color: '#5C3A06', lineHeight: 16 }}>
+          Đồng hành{'\n'}chi tiêu
+        </Text>
+        <V2Cat width={44} openEyes smile />
+      </View>
+      <View
+        style={{
+          marginTop: 10,
+          borderRadius: 13,
+          backgroundColor: '#FFFDF6',
+          borderWidth: 1,
+          borderColor: '#EADFC6',
+          padding: 10,
+          gap: 7,
+        }}
+      >
+        <View style={{ height: 6, width: '62%', borderRadius: 99, backgroundColor: '#EADFC6' }} />
+        <View style={{ height: 6, width: '44%', borderRadius: 99, backgroundColor: '#F1E7D2' }} />
+      </View>
+    </View>
+  );
+}
 
 /**
- * One theme preview: a mini home screen in the theme's colours — brand and month pill,
- * a hero with the cat, two list rows and the tab bar — with its name and chip below.
+ * One selectable theme tile, square like its neighbour: Mặc định (warm paper) or
+ * Noel (the illustrated Christmas night). Tapping wears it across the whole app.
  */
-export function ThemePreviewCard({
+export function ThemeTile({
   pal,
-  theme,
+  look,
+  selected,
   onPress,
 }: {
   readonly pal: V2Pal;
-  readonly theme: V2ThemePreview;
+  readonly look: ThemeId;
+  readonly selected: boolean;
   readonly onPress: () => void;
 }) {
   const { t } = useI18n();
-  const themeName = t(theme.nameKey);
+  const name = t(look === 'noel' ? 'v2.settings.theme.noel' : 'v2.settings.theme.default');
   return (
     <PressScale
       scaleTo={0.97}
       accessibilityRole="button"
-      accessibilityLabel={t('v2.settings.themeComing', { name: themeName })}
+      accessibilityState={{ selected }}
+      accessibilityLabel={name}
       onPress={onPress}
       style={{
-        borderWidth: 1,
-        borderColor: pal.line,
+        borderWidth: selected ? 2.5 : 1,
+        borderColor: selected ? pal.amber : pal.line,
         backgroundColor: pal.surface,
         borderRadius: 22,
         padding: 8,
-        boxShadow: '0 4px 16px rgba(120,80,10,.05)',
+        boxShadow: pal.shadow,
       }}
     >
-      <View
-        style={{
-          height: 192,
-          borderRadius: 16,
-          overflow: 'hidden',
-          padding: 9,
-          gap: 6,
-          experimental_backgroundImage: theme.bg,
-        }}
-      >
-        <View
-          style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
-        >
-          <Text style={{ ...body(10, 800), color: theme.ink }}>
-            Spend
-            <Text style={{ color: theme.accent }}>Mate</Text>
-          </Text>
+      <View style={{ aspectRatio: 1, borderRadius: 16, overflow: 'hidden' }}>
+        {look === 'noel' ? <NoelScene /> : <DefaultScene />}
+        {selected ? (
           <View
             style={{
-              backgroundColor: theme.surface,
-              opacity: 0.85,
-              paddingHorizontal: 6,
-              paddingVertical: 4,
-              borderRadius: 999,
-            }}
-          >
-            <Text style={{ ...body(7.5, 800), color: theme.ink }}>Thg 12</Text>
-          </View>
-        </View>
-        <View
-          style={{
-            height: 58,
-            borderRadius: 14,
-            paddingHorizontal: 10,
-            paddingVertical: 9,
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            overflow: 'hidden',
-            experimental_backgroundImage: theme.hero,
-            boxShadow: '0 7px 16px rgba(0,0,0,.18)',
-          }}
-        >
-          <View>
-            <Text style={{ ...body(11, 800), color: '#ffffff', lineHeight: 14 }}>Đồng hành</Text>
-            <Text style={{ ...body(11, 800), color: '#ffffff', lineHeight: 14 }}>chi tiêu</Text>
-            <View
-              style={{
-                marginTop: 5,
-                alignSelf: 'flex-start',
-                backgroundColor: 'rgba(255,255,255,.28)',
-                borderWidth: 1,
-                borderColor: 'rgba(255,255,255,.45)',
-                paddingHorizontal: 6,
-                paddingVertical: 3.5,
-                borderRadius: 999,
-              }}
-            >
-              <Text style={{ ...body(7, 800), color: '#ffffff' }}>cùng bạn</Text>
-            </View>
-          </View>
-          <V2Cat width={38} />
-        </View>
-        <View
-          style={{
-            backgroundColor: theme.surface,
-            borderRadius: 13,
-            paddingHorizontal: 9,
-            paddingVertical: 6,
-            gap: 5,
-            boxShadow: '0 4px 12px rgba(0,0,0,.06)',
-          }}
-        >
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-            <View
-              style={{
-                width: 15,
-                height: 15,
-                borderRadius: 6,
-                backgroundColor: theme.accent,
-                opacity: 0.22,
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Symbol name="restaurant" size={10} color={theme.accent} />
-            </View>
-            <View
-              style={{
-                width: 42,
-                height: 5,
-                borderRadius: 99,
-                backgroundColor: theme.ink,
-                opacity: 0.5,
-              }}
-            />
-            <Text style={{ ...body(7.5, 800), color: theme.accent, marginLeft: 'auto' }}>45k</Text>
-          </View>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-            <View
-              style={{
-                width: 15,
-                height: 15,
-                borderRadius: 6,
-                backgroundColor: theme.accent2,
-                opacity: 0.22,
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Symbol name="shopping_bag" size={10} color={theme.accent2} />
-            </View>
-            <View
-              style={{
-                width: 30,
-                height: 5,
-                borderRadius: 99,
-                backgroundColor: theme.ink,
-                opacity: 0.5,
-              }}
-            />
-            <Text style={{ ...body(7.5, 800), color: theme.accent, marginLeft: 'auto' }}>120k</Text>
-          </View>
-        </View>
-        <View
-          style={{
-            marginTop: 'auto',
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'space-around',
-            backgroundColor: theme.surface,
-            opacity: 0.94,
-            borderRadius: 999,
-            paddingHorizontal: 8,
-            paddingVertical: 4,
-            boxShadow: '0 6px 16px rgba(0,0,0,.1)',
-          }}
-        >
-          <Symbol name="calendar_month" size={13} color={theme.accent} />
-          <Symbol name="trending_up" size={13} color={theme.ink} />
-          <View
-            style={{
-              width: 20,
-              height: 20,
-              borderRadius: 10,
+              position: 'absolute',
+              right: 8,
+              top: 8,
+              width: 26,
+              height: 26,
+              borderRadius: 13,
               alignItems: 'center',
               justifyContent: 'center',
-              experimental_backgroundImage: theme.hero,
+              backgroundColor: pal.amber,
             }}
           >
-            <Symbol name="add" size={11} color="#ffffff" />
+            <Symbol name="check" size={16} color="#FFFFFF" />
           </View>
-          <Symbol name="menu_book" size={13} color={theme.ink} />
-          <Symbol name="settings" size={13} color={theme.ink} />
-        </View>
+        ) : null}
       </View>
-      <View style={{ paddingHorizontal: 4, paddingTop: 9, paddingBottom: 3 }}>
-        <Text numberOfLines={1} style={{ ...body(14.5, 800), color: pal.ink }}>
-          {themeName}
-        </Text>
-        <View
-          style={{
-            marginTop: 6,
-            alignSelf: 'flex-start',
-            backgroundColor: pal.amberSoft,
-            paddingHorizontal: 8,
-            paddingVertical: 4,
-            borderRadius: 999,
-          }}
-        >
-          <Text style={{ ...body(10.5, 800), color: pal.amberDeep }}>
-            {t('v2.settings.comingSoon')}
-          </Text>
-        </View>
-      </View>
+      <Text
+        numberOfLines={1}
+        style={{
+          ...body(14.5, 800),
+          color: pal.ink,
+          paddingHorizontal: 4,
+          paddingTop: 9,
+          paddingBottom: 3,
+        }}
+      >
+        {name}
+      </Text>
     </PressScale>
   );
 }

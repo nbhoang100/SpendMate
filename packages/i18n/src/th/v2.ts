@@ -95,6 +95,10 @@ export const thV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.fullyPrivate': 'เป็นส่วนตัว 100%',
   'v2.settings.privateSub': 'ทำงานแบบออฟไลน์ · ข้อมูลอยู่ในโทรศัพท์ของคุณ',
   'v2.settings.themeOptions': 'ตัวเลือกธีม',
+  'v2.settings.theme.default': 'ค่าเริ่มต้น',
+  'v2.settings.theme.noel': 'Noel',
+  'v2.settings.themeSeasonalComing': 'ธีมตามฤดูกาลเร็วๆ นี้',
+  'v2.settings.themeApplied': 'ใช้ธีม {name} แล้ว',
   'v2.settings.themeCountComing': {
     other: 'ธีมที่กำลังจะมา {count} แบบ',
   },
@@ -104,7 +108,6 @@ export const thV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.themeStyles': {
     other: 'สไตล์อินเทอร์เฟซ {count} แบบ',
   },
-  'v2.settings.themeComing': 'ธีม {name} — กำลังจะมา จะมีในเวอร์ชันถัดไป',
   'v2.settings.proComing': 'SpendMate Pro — กำลังจะมา จะมีในเวอร์ชันถัดไป',
   'v2.settings.currencyHint': 'สกุลเงินที่ SpendMate ใช้แสดงจำนวนเงิน',
   'v2.settings.currencyToast': 'สกุลเงิน: {code} ({symbol})',
@@ -142,17 +145,6 @@ export const thV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.currency.krw': 'วอนเกาหลีใต้',
   'v2.settings.currency.cny': 'หยวนจีน',
   'v2.settings.currency.thb': 'บาทไทย',
-
-  'v2.settings.theme.honey': 'แดดน้ำผึ้ง',
-  'v2.settings.theme.peach': 'ชมพูพีช',
-  'v2.settings.theme.dream': 'ม่วงฝัน',
-  'v2.settings.theme.sea': 'น้ำเงินทะเล',
-  'v2.settings.theme.leaf': 'เขียวใบไม้',
-  'v2.settings.theme.night': 'คืนดาว',
-  'v2.settings.theme.sunset': 'ส้มพระอาทิตย์ตก',
-  'v2.settings.theme.milkTea': 'ชานม',
-  'v2.settings.theme.candy': 'ลูกกวาดหวาน',
-  'v2.settings.theme.blackGold': 'ดำทอง',
 
   'v2.settings.icon.food': 'อาหาร',
   'v2.settings.icon.home': 'บ้าน',

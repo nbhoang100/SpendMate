@@ -95,6 +95,10 @@ export const zhHansV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.fullyPrivate': '100% 私密',
   'v2.settings.privateSub': '离线工作 · 数据保存在你的手机上',
   'v2.settings.themeOptions': '主题选项',
+  'v2.settings.theme.default': '默认',
+  'v2.settings.theme.noel': 'Noel',
+  'v2.settings.themeSeasonalComing': '季节主题即将推出',
+  'v2.settings.themeApplied': '已应用{name}主题',
   'v2.settings.themeCountComing': {
     other: '即将推出 {count} 个主题',
   },
@@ -104,7 +108,6 @@ export const zhHansV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.themeStyles': {
     other: '{count} 种界面风格',
   },
-  'v2.settings.themeComing': '主题 {name}——即将推出，将在后续版本中提供',
   'v2.settings.proComing': 'SpendMate Pro——即将推出，将在后续版本中提供',
   'v2.settings.currencyHint': 'SpendMate 中显示金额的货币。',
   'v2.settings.currencyToast': '货币：{code}（{symbol}）',
@@ -141,17 +144,6 @@ export const zhHansV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.currency.krw': '韩元',
   'v2.settings.currency.cny': '人民币',
   'v2.settings.currency.thb': '泰铢',
-
-  'v2.settings.theme.honey': '蜂蜜阳光',
-  'v2.settings.theme.peach': '蜜桃粉',
-  'v2.settings.theme.dream': '梦幻紫',
-  'v2.settings.theme.sea': '海洋蓝',
-  'v2.settings.theme.leaf': '叶绿',
-  'v2.settings.theme.night': '星夜',
-  'v2.settings.theme.sunset': '日落橙',
-  'v2.settings.theme.milkTea': '奶茶',
-  'v2.settings.theme.candy': '甜蜜糖果',
-  'v2.settings.theme.blackGold': '黑金',
 
   'v2.settings.icon.food': '餐饮',
   'v2.settings.icon.home': '居家',

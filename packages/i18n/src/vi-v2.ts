@@ -67,7 +67,8 @@ export const viV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.widgetStyleToday': 'Hôm nay',
   'v2.settings.widgetStyleMonth': 'Tháng này',
   'v2.settings.widgetStyleQuick': 'Nhanh',
-  'v2.settings.widgetExplain': 'Widget lấy số liệu từ app. Mở app một lần là widget tự cập nhật số mới',
+  'v2.settings.widgetExplain':
+    'Widget lấy số liệu từ app. Mở app một lần là widget tự cập nhật số mới',
   'v2.settings.widgetChanged': 'Widget đã đổi sang kiểu {style}',
   'v2.widget.todayCount': '{count} giao dịch hôm nay',
   'v2.widget.latestSpend': 'gần nhất {name} {amount}',
@@ -97,6 +98,10 @@ export const viV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.fullyPrivate': '100% Riêng tư',
   'v2.settings.privateSub': 'Hoạt động offline · Dữ liệu lưu trên máy bạn',
   'v2.settings.themeOptions': 'Tuỳ chọn theme',
+  'v2.settings.theme.default': 'Mặc định',
+  'v2.settings.theme.noel': 'Noel',
+  'v2.settings.themeSeasonalComing': 'Theme theo mùa sắp có',
+  'v2.settings.themeApplied': 'Đã áp dụng theme {name}',
   'v2.settings.themeCountComing': {
     other: '{count} theme sắp ra mắt',
   },
@@ -106,7 +111,6 @@ export const viV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.themeStyles': {
     other: '{count} phong cách giao diện',
   },
-  'v2.settings.themeComing': 'Theme {name} — đang cập nhật, sẽ có ở phiên bản sau',
   'v2.settings.proComing': 'SpendMate Pro — đang cập nhật, sẽ có ở phiên bản sau',
   'v2.settings.currencyHint': 'Đơn vị tiền hiển thị trong SpendMate.',
   'v2.settings.currencyToast': 'Đơn vị tiền: {code} ({symbol})',
@@ -146,18 +150,6 @@ export const viV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.currency.krw': 'Won Hàn Quốc',
   'v2.settings.currency.cny': 'Nhân dân tệ',
   'v2.settings.currency.thb': 'Baht Thái',
-
-  // Theme preview names (all 10 are coming soon)
-  'v2.settings.theme.honey': 'Nắng mật ong',
-  'v2.settings.theme.peach': 'Hồng đào',
-  'v2.settings.theme.dream': 'Tím mộng',
-  'v2.settings.theme.sea': 'Xanh biển',
-  'v2.settings.theme.leaf': 'Xanh lá',
-  'v2.settings.theme.night': 'Đêm sao',
-  'v2.settings.theme.sunset': 'Cam hoàng hôn',
-  'v2.settings.theme.milkTea': 'Trà sữa',
-  'v2.settings.theme.candy': 'Kẹo ngọt',
-  'v2.settings.theme.blackGold': 'Đen vàng',
 
   // Category icon labels (icon picker in the add/edit category sheet)
   'v2.settings.icon.food': 'Ăn uống',

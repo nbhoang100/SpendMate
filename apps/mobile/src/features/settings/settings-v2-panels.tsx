@@ -70,12 +70,12 @@ import { SheetShell } from './settings-v2-sheets';
 import {
   QR_BANK_IDS,
   V2_LANGUAGE_CHOICES,
-  V2_THEME_PREVIEWS,
   type SettingsCategoryCell,
   type V2LanguageChoice,
-  type V2ThemePreview,
 } from './settings-v2-model';
-import { ThemePreviewCard } from './settings-v2-theme-card';
+import type { ThemeId } from '@6pm/theme';
+
+import { ThemeTile } from './settings-v2-theme-card';
 import { CategoryCell, V2Chip, V2IconBadge, V2Row } from './settings-v2-parts';
 
 /** The sketch's panel motion, shared by every sub-screen: the panel rises from below in
@@ -390,7 +390,13 @@ function CategoryUndoPill({
   const { t } = useI18n();
   const pillStyle = useAnimatedStyle(() => ({
     transform: [
-      { translateY: withSpring(0, { damping: 16, stiffness: 240, reduceMotion: ReduceMotion.System }) },
+      {
+        translateY: withSpring(0, {
+          damping: 16,
+          stiffness: 240,
+          reduceMotion: ReduceMotion.System,
+        }),
+      },
       { scale: withSpring(1, { damping: 14, stiffness: 260, reduceMotion: ReduceMotion.System }) },
     ],
     opacity: withTiming(1, { duration: 180, reduceMotion: ReduceMotion.System }),
@@ -1250,178 +1256,178 @@ export function AnalysisPanel({
         style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
-      <PanelFade delay={100}>
-        <PanelHeader
-          pal={pal}
-          title={t('v2.settings.analysisTitle')}
-          sub={t('v2.settings.analysisSubtitle')}
-          chip={chip}
-          onBack={onBack}
-        />
-      </PanelFade>
-      <ScrollView
-        ref={scrollRef}
-        style={{ flex: 1 }}
-        showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{
-          paddingHorizontal: 18,
-          paddingTop: 4,
-          paddingBottom: sheetBottom,
-          gap: 14,
-        }}
-      >
-        <PanelFade delay={160}>
-          <View
-            style={{
-              backgroundColor: pal.amberSoft,
-              borderWidth: 1,
-              borderColor: pal.amber2,
-              borderRadius: 24,
-              paddingVertical: 16,
-              paddingHorizontal: 18,
-              gap: 6,
-            }}
-          >
-            <Text style={{ ...body(11, 800), letterSpacing: 1.2, color: pal.amberDeep }}>
-              {t('v2.settings.analysisPreviewLabel')}
-            </Text>
-            <Text style={{ ...body(27, 800), fontWeight: '900', lineHeight: 34, color: pal.ink }}>
-              {money.full(trialAmount)}
-            </Text>
-            <Text style={{ ...body(13, 600), color: pal.ink2 }}>
-              {t('v2.settings.analysisTrySpend')}
-            </Text>
-            <Text style={{ ...body(16, 800), lineHeight: 23, color: pal.ink }}>
-              {t('v2.today.analysisSpent', { amount: money.full(trialAmount) })}
-              {', '}
-              {trialSentence}
-            </Text>
-            <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
-              {tierLabels.map((label, index) => {
-                const level = (index + 1) as 1 | 2 | 3;
-                const on = trial === level;
-                return (
-                  <PressScale
-                    key={label}
-                    scaleTo={0.96}
-                    accessibilityRole="button"
-                    accessibilityState={{ selected: on }}
-                    onPress={() => setTrial(level)}
-                    style={{
-                      flex: 1,
-                      minHeight: 40,
-                      borderRadius: 12,
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      paddingHorizontal: 6,
-                      backgroundColor: on ? pal.amber : pal.surface,
-                      borderWidth: 1,
-                      borderColor: on ? pal.amber : pal.line,
-                    }}
-                  >
-                    <Text
-                      numberOfLines={1}
-                      adjustsFontSizeToFit
-                      style={{ ...body(12.5, 800), color: on ? '#fff' : pal.ink }}
-                    >
-                      {label}
-                    </Text>
-                  </PressScale>
-                );
-              })}
-            </View>
-          </View>
-        </PanelFade>
-        <PanelFade delay={160}>
-          <View style={{ flexDirection: 'row', gap: 12 }}>
-            <ThresholdField
-              pal={pal}
-              label={t('v2.settings.analysisThreshold1')}
-              hint={t('v2.settings.analysisThreshold1Hint')}
-              value={t1}
-              bad={badThreshold}
-              onChange={(next) => {
-                setBadThreshold(false);
-                setT1(next);
-              }}
-            />
-            <ThresholdField
-              pal={pal}
-              label={t('v2.settings.analysisThreshold2')}
-              hint={t('v2.settings.analysisThreshold2Hint')}
-              value={t2}
-              bad={badThreshold}
-              onChange={(next) => {
-                setBadThreshold(false);
-                setT2(next);
-              }}
-            />
-          </View>
-        </PanelFade>
-        <PanelFade delay={160}>
-          <View style={{ gap: 12 }}>
-            <View
-              ref={(element) => {
-                fieldRefs.current[0] = element;
-              }}
-            >
-              <SentenceField
-                pal={pal}
-                label={tierLabels[0] ?? ''}
-                value={s1}
-                onChange={setS1}
-                onFocus={() => {
-                  setTrial(1);
-                  scrollToField(0);
-                }}
-              />
-            </View>
-            <View
-              ref={(element) => {
-                fieldRefs.current[1] = element;
-              }}
-            >
-              <SentenceField
-                pal={pal}
-                label={tierLabels[1] ?? ''}
-                value={s2}
-                onChange={setS2}
-                onFocus={() => {
-                  setTrial(2);
-                  scrollToField(1);
-                }}
-              />
-            </View>
-            <View
-              ref={(element) => {
-                fieldRefs.current[2] = element;
-              }}
-            >
-              <SentenceField
-                pal={pal}
-                label={tierLabels[2] ?? ''}
-                value={s3}
-                onChange={setS3}
-                onFocus={() => {
-                  setTrial(3);
-                  scrollToField(2);
-                }}
-              />
-            </View>
-          </View>
-        </PanelFade>
-      </ScrollView>
-      <PanelFade delay={200}>
-        <PanelFooter pal={pal}>
-          <CancelSaveRow
+        <PanelFade delay={100}>
+          <PanelHeader
             pal={pal}
-            saveLabel={t('settings.page.save')}
-            onCancel={onBack}
-            onSave={save}
+            title={t('v2.settings.analysisTitle')}
+            sub={t('v2.settings.analysisSubtitle')}
+            chip={chip}
+            onBack={onBack}
           />
-        </PanelFooter>
-      </PanelFade>
+        </PanelFade>
+        <ScrollView
+          ref={scrollRef}
+          style={{ flex: 1 }}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={{
+            paddingHorizontal: 18,
+            paddingTop: 4,
+            paddingBottom: sheetBottom,
+            gap: 14,
+          }}
+        >
+          <PanelFade delay={160}>
+            <View
+              style={{
+                backgroundColor: pal.amberSoft,
+                borderWidth: 1,
+                borderColor: pal.amber2,
+                borderRadius: 24,
+                paddingVertical: 16,
+                paddingHorizontal: 18,
+                gap: 6,
+              }}
+            >
+              <Text style={{ ...body(11, 800), letterSpacing: 1.2, color: pal.amberDeep }}>
+                {t('v2.settings.analysisPreviewLabel')}
+              </Text>
+              <Text style={{ ...body(27, 800), fontWeight: '900', lineHeight: 34, color: pal.ink }}>
+                {money.full(trialAmount)}
+              </Text>
+              <Text style={{ ...body(13, 600), color: pal.ink2 }}>
+                {t('v2.settings.analysisTrySpend')}
+              </Text>
+              <Text style={{ ...body(16, 800), lineHeight: 23, color: pal.ink }}>
+                {t('v2.today.analysisSpent', { amount: money.full(trialAmount) })}
+                {', '}
+                {trialSentence}
+              </Text>
+              <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
+                {tierLabels.map((label, index) => {
+                  const level = (index + 1) as 1 | 2 | 3;
+                  const on = trial === level;
+                  return (
+                    <PressScale
+                      key={label}
+                      scaleTo={0.96}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected: on }}
+                      onPress={() => setTrial(level)}
+                      style={{
+                        flex: 1,
+                        minHeight: 40,
+                        borderRadius: 12,
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        paddingHorizontal: 6,
+                        backgroundColor: on ? pal.amber : pal.surface,
+                        borderWidth: 1,
+                        borderColor: on ? pal.amber : pal.line,
+                      }}
+                    >
+                      <Text
+                        numberOfLines={1}
+                        adjustsFontSizeToFit
+                        style={{ ...body(12.5, 800), color: on ? '#fff' : pal.ink }}
+                      >
+                        {label}
+                      </Text>
+                    </PressScale>
+                  );
+                })}
+              </View>
+            </View>
+          </PanelFade>
+          <PanelFade delay={160}>
+            <View style={{ flexDirection: 'row', gap: 12 }}>
+              <ThresholdField
+                pal={pal}
+                label={t('v2.settings.analysisThreshold1')}
+                hint={t('v2.settings.analysisThreshold1Hint')}
+                value={t1}
+                bad={badThreshold}
+                onChange={(next) => {
+                  setBadThreshold(false);
+                  setT1(next);
+                }}
+              />
+              <ThresholdField
+                pal={pal}
+                label={t('v2.settings.analysisThreshold2')}
+                hint={t('v2.settings.analysisThreshold2Hint')}
+                value={t2}
+                bad={badThreshold}
+                onChange={(next) => {
+                  setBadThreshold(false);
+                  setT2(next);
+                }}
+              />
+            </View>
+          </PanelFade>
+          <PanelFade delay={160}>
+            <View style={{ gap: 12 }}>
+              <View
+                ref={(element) => {
+                  fieldRefs.current[0] = element;
+                }}
+              >
+                <SentenceField
+                  pal={pal}
+                  label={tierLabels[0] ?? ''}
+                  value={s1}
+                  onChange={setS1}
+                  onFocus={() => {
+                    setTrial(1);
+                    scrollToField(0);
+                  }}
+                />
+              </View>
+              <View
+                ref={(element) => {
+                  fieldRefs.current[1] = element;
+                }}
+              >
+                <SentenceField
+                  pal={pal}
+                  label={tierLabels[1] ?? ''}
+                  value={s2}
+                  onChange={setS2}
+                  onFocus={() => {
+                    setTrial(2);
+                    scrollToField(1);
+                  }}
+                />
+              </View>
+              <View
+                ref={(element) => {
+                  fieldRefs.current[2] = element;
+                }}
+              >
+                <SentenceField
+                  pal={pal}
+                  label={tierLabels[2] ?? ''}
+                  value={s3}
+                  onChange={setS3}
+                  onFocus={() => {
+                    setTrial(3);
+                    scrollToField(2);
+                  }}
+                />
+              </View>
+            </View>
+          </PanelFade>
+        </ScrollView>
+        <PanelFade delay={200}>
+          <PanelFooter pal={pal}>
+            <CancelSaveRow
+              pal={pal}
+              saveLabel={t('settings.page.save')}
+              onCancel={onBack}
+              onSave={save}
+            />
+          </PanelFooter>
+        </PanelFade>
       </KeyboardAvoidingView>
     </PanelContainer>
   );
@@ -1698,16 +1704,17 @@ export function QrBanksPanel({
   );
 }
 
-
-/** "Tuỳ chọn theme": the ten previews in two columns, all "Đang cập nhật". */
+/** "Tuỳ chọn theme": Mặc định and Noel, two equal squares; seasonal themes later. */
 export function ThemesPanel({
   pal,
+  look,
   onBack,
   onPick,
 }: {
   readonly pal: V2Pal;
+  readonly look: ThemeId;
   readonly onBack: () => void;
-  readonly onPick: (theme: V2ThemePreview) => void;
+  readonly onPick: (look: ThemeId) => void;
 }) {
   const { t } = useI18n();
   const { sheetBottom } = useDesignInsets();
@@ -1716,8 +1723,8 @@ export function ThemesPanel({
       <PanelHeader
         pal={pal}
         title={t('v2.settings.themeOptions')}
-        sub={t('v2.settings.themeCountComing', { count: 10 })}
-        chip="10"
+        sub={t('v2.settings.themeStyles', { count: 2 })}
+        chip="2"
         onBack={onBack}
       />
       <ScrollView
@@ -1728,10 +1735,10 @@ export function ThemesPanel({
           paddingBottom: sheetBottom,
         }}
       >
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
-          {V2_THEME_PREVIEWS.map((theme) => (
-            <View key={theme.id} style={{ width: '48%', flexGrow: 1 }}>
-              <ThemePreviewCard pal={pal} theme={theme} onPress={() => onPick(theme)} />
+        <View style={{ flexDirection: 'row', gap: 12 }}>
+          {(['white', 'noel'] as const).map((id) => (
+            <View key={id} style={{ flex: 1 }}>
+              <ThemeTile pal={pal} look={id} selected={look === id} onPress={() => onPick(id)} />
             </View>
           ))}
         </View>
@@ -1745,7 +1752,7 @@ export function ThemesPanel({
             marginHorizontal: 4,
           }}
         >
-          {t('v2.settings.themesComingNote', { count: 10 })}
+          {t('v2.settings.themeSeasonalComing')}
         </Text>
       </ScrollView>
     </PanelContainer>
@@ -1833,8 +1840,8 @@ export function UtilitiesPanel({
               tone="pink"
               icon="palette"
               label={t('v2.settings.themeOptions')}
-              sub={t('v2.settings.themeStyles', { count: 10 })}
-              chip="10"
+              sub={t('v2.settings.themeStyles', { count: 2 })}
+              chip="2"
               onPress={onOpenThemes}
             />
             <V2Row
@@ -2060,13 +2067,7 @@ function WidgetPreview({
 }
 
 /** Thêm chi / Chụp ảnh / Quét QR as both widgets draw them; the preview only shows. */
-function WidgetActionButtons({
-  pal,
-  data,
-}: {
-  readonly pal: V2Pal;
-  readonly data: WidgetData;
-}) {
+function WidgetActionButtons({ pal, data }: { readonly pal: V2Pal; readonly data: WidgetData }) {
   const buttons = [
     { label: data.addLabel, icon: 'add', filled: true },
     { label: data.cameraLabel, icon: 'photo_camera', filled: false },
@@ -2088,11 +2089,7 @@ function WidgetActionButtons({
             backgroundColor: button.filled ? pal.amber : pal.amberSoft,
           }}
         >
-          <Symbol
-            name={button.icon}
-            size={15}
-            color={button.filled ? '#ffffff' : pal.amberDeep}
-          />
+          <Symbol name={button.icon} size={15} color={button.filled ? '#ffffff' : pal.amberDeep} />
           <Text
             numberOfLines={1}
             style={{
@@ -2157,8 +2154,7 @@ function WidgetLargePreview({
               angle += sweep;
               const path = Skia.Path.Make();
               if (sweep >= 359.999) path.addCircle(75, 75, 59);
-              else if (sweep > 2)
-                path.addArc(Skia.XYWHRect(16, 16, 118, 118), start, sweep - 2);
+              else if (sweep > 2) path.addArc(Skia.XYWHRect(16, 16, 118, 118), start, sweep - 2);
               return (
                 <Path
                   key={row.name}
@@ -2174,10 +2170,7 @@ function WidgetLargePreview({
             <Text numberOfLines={1} style={{ ...body(10.5, 700), color: pal.ink2 }}>
               {data.monthFooterLabel}
             </Text>
-            <Text
-              numberOfLines={1}
-              style={{ ...body(21, 800), fontWeight: '900', color: pal.ink }}
-            >
+            <Text numberOfLines={1} style={{ ...body(21, 800), fontWeight: '900', color: pal.ink }}>
               {data.monthTotalShort}
             </Text>
             <Text numberOfLines={1} style={{ ...body(11, 800), color: pal.amberDeep }}>
@@ -2187,10 +2180,7 @@ function WidgetLargePreview({
         </View>
         <View style={{ flex: 1, minWidth: 0, gap: 7 }}>
           {data.categories.map((row) => (
-            <View
-              key={row.name}
-              style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}
-            >
+            <View key={row.name} style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}>
               <View
                 style={{ width: 11, height: 11, borderRadius: 4, backgroundColor: row.color }}
               />

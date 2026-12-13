@@ -65,7 +65,8 @@ export const jaV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.widgetStyleToday': '今日',
   'v2.settings.widgetStyleMonth': '今月',
   'v2.settings.widgetStyleQuick': 'クイック',
-  'v2.settings.widgetExplain': 'ウィジェットはアプリから数値を取得します。アプリを一度開けば、ウィジェットが自動で更新されます。',
+  'v2.settings.widgetExplain':
+    'ウィジェットはアプリから数値を取得します。アプリを一度開けば、ウィジェットが自動で更新されます。',
   'v2.settings.widgetChanged': 'ウィジェットを{style}に変更しました',
   'v2.widget.todayCount': '今日{count}件の支出',
   'v2.widget.latestSpend': '直近 {name} {amount}',
@@ -95,6 +96,10 @@ export const jaV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.fullyPrivate': '100% プライベート',
   'v2.settings.privateSub': 'オフラインで動作 · データはあなたの端末に保存',
   'v2.settings.themeOptions': 'テーマオプション',
+  'v2.settings.theme.default': 'デフォルト',
+  'v2.settings.theme.noel': 'Noel',
+  'v2.settings.themeSeasonalComing': '季節テーマは近日公開',
+  'v2.settings.themeApplied': 'テーマ「{name}」を適用しました',
   'v2.settings.themeCountComing': {
     other: '近日公開のテーマ {count}件',
   },
@@ -104,7 +109,6 @@ export const jaV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.themeStyles': {
     other: 'インターフェーススタイル {count}件',
   },
-  'v2.settings.themeComing': 'テーマ「{name}」——近日公開、後のバージョンで提供',
   'v2.settings.proComing': 'SpendMate Pro——近日公開、後のバージョンで提供',
   'v2.settings.currencyHint': 'SpendMateで金額を表示する通貨。',
   'v2.settings.currencyToast': '通貨：{code}（{symbol}）',
@@ -143,17 +147,6 @@ export const jaV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.currency.krw': '韓国ウォン',
   'v2.settings.currency.cny': '中国元',
   'v2.settings.currency.thb': 'タイバーツ',
-
-  'v2.settings.theme.honey': 'はちみつの太陽',
-  'v2.settings.theme.peach': 'ピーチピンク',
-  'v2.settings.theme.dream': '夢むらさき',
-  'v2.settings.theme.sea': 'オーシャンブルー',
-  'v2.settings.theme.leaf': 'リーフグリーン',
-  'v2.settings.theme.night': '星降る夜',
-  'v2.settings.theme.sunset': '夕焼けオレンジ',
-  'v2.settings.theme.milkTea': 'ミルクティー',
-  'v2.settings.theme.candy': 'スイートキャンディ',
-  'v2.settings.theme.blackGold': '黒と金',
 
   'v2.settings.icon.food': '飲食',
   'v2.settings.icon.home': '住まい',
