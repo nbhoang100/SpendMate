@@ -1,7 +1,6 @@
 
 import {
   currencyOf,
-  FUTURE_YOU_POT_ID,
   futureYouIn,
   joinedCycle,
   leadIncome,
@@ -14,7 +13,6 @@ import {
   paydayPreview,
   planReminders,
   receiptBankOf,
-  type CloseNews,
   type LocalDate,
   type LunarTradition,
   type PaydayPreview,
@@ -222,53 +220,24 @@ export function paydayOf(
   return paydayNoticeOf(snapshot)?.preview ?? null;
 }
 
-const YEAR_CARD = true;
-
 /**
- * SpendMate does not require a daily close.
- *
- * Preserve payday, capture health and personal reminders.
- * Legacy close reminders are always disabled.
+ * SpendMate does not require a daily close: payday, capture health and personal
+ * reminders only (the close notification kind was removed in 6.0.7 stage 15).
  */
 export function plannedNotifications(input: {
   readonly now: Date;
   readonly snapshot: MoneySnapshot;
   readonly settings: NotificationSettings;
-  readonly readyShown: ReadonlySet<string>;
-  readonly tradition: LunarTradition | null;
   readonly quietWays: readonly QuietWayInput[];
 }): PlannedNotification[] {
-  const { snapshot, tradition } = input;
-
-  const seasonJar = newYearJarOf(snapshot.pots);
-
-  const news: CloseNews = {
-    jars: snapshot.pots.filter(
-      (p) => p.id !== FUTURE_YOU_POT_ID,
-    ),
-    saved: snapshot.potSaved,
-    readyShown: input.readyShown,
-    tradition,
-    seasonJarId: seasonJar?.id ?? null,
-    waiting: waitingMoneyOf(snapshot, tradition),
-    yearCard: YEAR_CARD,
-  };
-
+  const { snapshot } = input;
   return planReminders({
     now: input.now,
-    on: {
-      ...input.settings.on,
-      close: false,
-    },
-    closeAt: null,
-    closedDays: new Set(
-      snapshot.closedDays.map((d) => d.day),
-    ),
-    news,
+    on: input.settings.on,
     payday: paydayNoticeOf(snapshot)?.on ?? null,
     owed: [],
     quietWays: input.quietWays,
-  }).filter((notice) => notice.kind !== 'close');
+  });
 }
 
 /** Capture reminder memory after rebuilding notifications. */

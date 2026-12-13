@@ -12,10 +12,8 @@ type NotificationsModule = Awaited<ReturnType<typeof notifications>>;
 /** The first catch, posted by the alert reader or the Wallet shortcut while 6pm is away. */
 export const FIRST_CATCH_ID = 'first-catch';
 
-/** Each kind's id prefix: the close reminder's names its day ('close-reminder:2026-10-16'). */
+/** Each kind's id prefix. */
 const PREFIXES: Readonly<Record<NotificationKind, readonly string[]>> = {
-  // The one repeating daily reminder builds before per-day reminders used, too.
-  close: ['close-reminder'],
   payday: ['payday:'],
   capture: ['capture-quiet:'],
   reminders: ['owed-remind:', 'bill-remind:'],
@@ -30,12 +28,10 @@ export function kindOfNotification(identifier: string): NotificationKind | null 
 }
 
 /**
- * Android's channel for each kind, so the person can tune or silence one apart from the others
- * (and from 6pm's quiet caught notifications). The close reminder and reminders the person set
- * ring and show as a banner; payday and capture ring without one.
+ * Android's channel for each kind, so the person can tune or silence one apart from the others.
+ * Reminders the person set ring and show as a banner; payday and capture ring without one.
  */
 export const CHANNELS: Readonly<Record<NotificationKind, string>> = {
-  close: 'close',
   payday: 'payday',
   capture: 'capture',
   reminders: 'reminders',
@@ -48,7 +44,6 @@ async function makeChannels(
   if (Platform.OS !== 'android') return;
   const { HIGH, DEFAULT } = Notifications.AndroidImportance;
   const importance: Readonly<Record<NotificationKind, number>> = {
-    close: HIGH,
     payday: DEFAULT,
     capture: DEFAULT,
     reminders: HIGH,
@@ -86,8 +81,11 @@ async function cancelKinds(
   kinds: ReadonlySet<NotificationKind>,
 ): Promise<void> {
   const pending = await Notifications.getAllScheduledNotificationsAsync();
-  const ids = new Set<string>(kinds.has('close') ? ['close-reminder'] : []);
+  // Legacy close reminders (kind removed in 6.0.7 stage 15) are always taken back, so an old
+  // build's scheduled close reminders never fire after the update.
+  const ids = new Set<string>(['close-reminder']);
   for (const request of pending) {
+    if (request.identifier.startsWith('close-reminder')) ids.add(request.identifier);
     const kind = kindOfNotification(request.identifier);
     if (kind !== null && kinds.has(kind)) ids.add(request.identifier);
   }

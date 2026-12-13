@@ -40,7 +40,6 @@ const quiet: CloseNews = {
 };
 
 const allOn: Record<NotificationKind, boolean> = {
-  close: true,
   payday: true,
   capture: true,
   reminders: true,
@@ -49,9 +48,6 @@ const allOn: Record<NotificationKind, boolean> = {
 const plan = (over: Partial<ReminderPlanInput> = {}): ReminderPlanInput => ({
   now: new Date(2026, 10, 25, 12, 0),
   on: allOn,
-  closeAt: '18:00',
-  closedDays: new Set(),
-  news: quiet,
   payday: null,
   owed: [],
   quietWays: [],
@@ -173,69 +169,27 @@ describe('quiet hours', () => {
     expect(pastQuietHours(noon)).toBe(noon);
   });
 
-  it('still lets the close reminder ring at a late close time', () => {
-    const late = planReminders(plan({ closeAt: '23:30', now: new Date(2026, 10, 25, 22, 0) }));
-    expect(late[0]).toMatchObject({ kind: 'close', at: new Date(2026, 10, 25, 23, 30) });
-  });
-
   it('sends a reminder the person set for the night in the morning instead', () => {
     const owed = [linh(new Date(2026, 10, 28, 23, 0).toISOString())];
-    const [first] = planReminders(plan({ on: { ...allOn, close: false }, owed }));
+    const [first] = planReminders(plan({ owed }));
     expect(first).toMatchObject({ kind: 'reminders', at: new Date(2026, 10, 29, 8, 0) });
   });
 });
 
-describe('at most two a day', () => {
-  it('sends one close reminder naming the jar on a day with a jar due and the countdown', () => {
-    const news: CloseNews = {
-      ...quiet,
-      jars: [daLat, tetJar],
-      saved: { dalat: 4_000_000, tet: 7_200_000 },
-      tradition: 'tet',
-      seasonJarId: 'tet',
-    };
-    const day = planReminders(plan({ now: new Date(2027, 0, 31, 9, 0), news })).filter(
-      (n) => n.day === '2027-01-31',
-    );
-    expect(day).toHaveLength(1);
-    expect(day[0]).toMatchObject({ kind: 'close', line: { kind: 'jarReady', jarId: 'dalat' } });
-  });
-
-  it('names a ready jar on the first coming day only; the days after count down', () => {
-    const news: CloseNews = {
-      ...quiet,
-      jars: [daLat],
-      saved: { dalat: 4_000_000 },
-      tradition: 'tet',
-    };
-    const lines = planReminders(plan({ now: new Date(2027, 0, 31, 9, 0), news }))
-      .filter((n) => n.kind === 'close')
-      .slice(0, 2)
-      .map((n) => (n.kind === 'close' ? n.line.kind : null));
-    expect(lines).toEqual(['jarReady', 'countdown']);
-  });
-
-  it('keeps payday and the close reminder, and leaves that close reminder plain', () => {
-    const news = { ...quiet, waiting: [{ kind: 'pay' as const, name: null }] };
-    const all = planReminders(plan({ payday: '2026-11-30', news }));
+describe('at most one a day', () => {
+  it('keeps payday on its morning', () => {
+    const all = planReminders(plan({ payday: '2026-11-30' }));
     const payday = all.filter((n) => n.day === '2026-11-30');
-    expect(payday.map((n) => n.kind)).toEqual(['payday', 'close']);
+    expect(payday.map((n) => n.kind)).toEqual(['payday']);
     expect(payday[0]?.at).toEqual(new Date(2026, 10, 30, 8, 30));
-    expect(payday[1]).toMatchObject({ line: { kind: 'plain' } });
-    // The day before still names the pay waiting.
-    expect(all.find((n) => n.id === 'close-reminder:2026-11-29')).toMatchObject({
-      line: { kind: 'money', what: 'pay' },
-    });
   });
 
-  it('lets a reminder the person set win over payday, and the close reminder keeps its news', () => {
-    const news = { ...quiet, waiting: [{ kind: 'pay' as const, name: null }] };
+  it('lets a reminder the person set win over payday', () => {
     const owed = [linh(atClock('2026-11-30', '10:00').toISOString())];
-    const day = planReminders(plan({ payday: '2026-11-30', news, owed })).filter(
+    const day = planReminders(plan({ payday: '2026-11-30', owed })).filter(
       (n) => n.day === '2026-11-30',
     );
-    expect(day.map((n) => n.kind)).toEqual(['reminders', 'close']);
-    expect(day[1]).toMatchObject({ line: { kind: 'money', what: 'pay' } });
+    expect(day.map((n) => n.kind)).toEqual(['reminders']);
   });
 
   it('puts payday ahead of a way gone quiet', () => {
@@ -243,7 +197,7 @@ describe('at most two a day', () => {
     const day = planReminders(plan({ payday: '2026-11-30', quietWays })).filter(
       (n) => n.day === '2026-11-30',
     );
-    expect(day.map((n) => n.kind)).toEqual(['payday', 'close']);
+    expect(day.map((n) => n.kind)).toEqual(['payday']);
   });
 
   it('names everyone due a reminder on one day in one notification, most owed first', () => {
@@ -315,7 +269,7 @@ describe('a way gone quiet', () => {
     const quietWays = [
       { way: 'alert', lastCatch: '2026-11-24', bank: 'MB', told: '2026-11-27T02:00:00.000Z' },
     ];
-    const [first] = planReminders(plan({ quietWays, on: { ...allOn, close: false } }));
+    const [first] = planReminders(plan({ quietWays }));
     expect(first).toMatchObject({
       kind: 'capture',
       id: 'capture-quiet:alert',
@@ -334,24 +288,12 @@ describe('the switches', () => {
   const kinds = (input: ReminderPlanInput) => new Set(planReminders(input).map((n) => n.kind));
 
   it('sends every kind while every switch is on', () => {
-    expect(kinds(everything)).toEqual(new Set(['close', 'payday', 'reminders', 'capture']));
+    expect(kinds(everything)).toEqual(new Set(['payday', 'reminders', 'capture']));
   });
 
   it('turning Capture off stops only the capture ones', () => {
     expect(kinds({ ...everything, on: { ...allOn, capture: false } })).toEqual(
-      new Set(['close', 'payday', 'reminders']),
+      new Set(['payday', 'reminders']),
     );
-  });
-
-  it('turning the close reminder off leaves the others', () => {
-    expect(kinds({ ...everything, on: { ...allOn, close: false } })).toEqual(
-      new Set(['payday', 'reminders', 'capture']),
-    );
-  });
-
-  it('skips days already closed', () => {
-    const closed = planReminders(plan({ closedDays: new Set(['2026-11-25']) }));
-    expect(closed.some((n) => n.id === 'close-reminder:2026-11-25')).toBe(false);
-    expect(closed.some((n) => n.id === 'close-reminder:2026-11-26')).toBe(true);
   });
 });

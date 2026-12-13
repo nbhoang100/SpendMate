@@ -68,8 +68,6 @@ const planned = (store: MoneyStore) =>
     now: NOON,
     snapshot: store.getSnapshot(),
     settings: DEFAULT_NOTIFICATION_SETTINGS,
-    readyShown: new Set(),
-    tradition: null,
     quietWays: [],
   });
 

@@ -8,7 +8,7 @@ import {
 } from '@6pm/domain';
 
 import type { SqlDatabase } from '../../data/table';
-import type { FinishedClose, FollowUp } from '../close/close-follow-up';
+import type { FinishedClose, FollowUp } from '../companion/close-follow-up';
 import { readRatingHistory, recordRatingAsked } from './rating-store';
 
 function failed(error: unknown): null {

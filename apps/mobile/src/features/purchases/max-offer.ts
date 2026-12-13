@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 
 import { closedInsideNumber, maxOfferAfterClose } from '@6pm/domain';
 
-import type { FinishedClose, FollowUp } from '../close/close-follow-up';
+import type { FinishedClose, FollowUp } from '../companion/close-follow-up';
 import { readMaxOffered, recordMaxOffered } from './max-offer-store';
 
 export interface CloseForOffer extends FinishedClose {

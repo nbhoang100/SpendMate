@@ -11,7 +11,7 @@ import * as StoreReview from 'expo-store-review';
 
 import { sql as createSettings } from '../../db/migrations/0001-create-settings';
 import type { SqlDatabase, SqlValue } from '../../data/table';
-import { closeFollowUpSettled, followUpAfterClose } from '../close/close-follow-up';
+import { closeFollowUpSettled, followUpAfterClose } from '../companion/close-follow-up';
 import { askAtFirstCatch, ratingAskFor } from './rating-ask';
 import { RATING_ASKED_KEY, readRatingHistory, recordRatingAsked } from './rating-store';
 import {

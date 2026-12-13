@@ -232,7 +232,7 @@ export function SettingsContent({
           if (after !== 'granted') return;
         }
         if (notif.settings !== null) {
-          notif.update({ on: { payday: true, capture: true, close: true, reminders: true } });
+          notif.update({ on: { payday: true, capture: true, reminders: true } });
         }
         toast(t('v2.settings.notificationsOnToast'));
       } catch {
@@ -250,7 +250,7 @@ export function SettingsContent({
       }
     } else {
       if (notif.settings !== null) {
-        notif.update({ on: { payday: false, capture: false, close: false, reminders: false } });
+        notif.update({ on: { payday: false, capture: false, reminders: false } });
       }
       toast(t('v2.settings.notificationsOffToast'));
     }

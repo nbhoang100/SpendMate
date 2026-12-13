@@ -1,11 +1,4 @@
-import {
-  DEFAULT_CLOSE_AT,
-  type CloseLine,
-  type LunarTradition,
-  type MoneyFormat,
-  type PaydayPreview,
-  type PlannedNotification,
-} from '@6pm/domain';
+import type { MoneyFormat, PaydayPreview, PlannedNotification } from '@6pm/domain';
 
 import type { I18n } from '../../i18n/i18n';
 
@@ -27,62 +20,8 @@ export interface WordsContext {
   readonly tone: Tone;
   /** Amounts in the words: off, the lock screen shows none. */
   readonly amounts: boolean;
-  readonly closeAt: string;
-  /** Each jar's name, by id. */
-  readonly jarNames: Readonly<Record<string, string>>;
-  readonly tradition: LunarTradition | null;
   /** What payday's notification says, when one is planned. */
   readonly payday: PaydayPreview | null;
-}
-
-const festivalOf = (ctx: WordsContext): string =>
-  ctx.t(`season.festival.${ctx.tradition ?? 'tet'}`);
-
-/** "It's six." at 18:00, "It's 19:30." at any other close time. */
-function leadOf(ctx: WordsContext): string {
-  return ctx.closeAt === DEFAULT_CLOSE_AT
-    ? ctx.t('notify.close.leadSix')
-    : ctx.t('notify.close.leadAt', { time: ctx.closeAt });
-}
-
-/** The close reminder's one line for its day. */
-export function closeWords(line: CloseLine, ctx: WordsContext): string {
-  const { t, tone } = ctx;
-  const lead = leadOf(ctx);
-  switch (line.kind) {
-    case 'plain':
-      return ctx.closeAt === DEFAULT_CLOSE_AT
-        ? t('reminder.close.six')
-        : t('reminder.close.at', { time: ctx.closeAt });
-    case 'jarReady': {
-      const jar = ctx.jarNames[line.jarId];
-      if (jar === undefined) return closeWords({ kind: 'plain' }, ctx);
-      return t(`notify.close.jarReady.${tone}`, { lead, jar });
-    }
-    case 'countdown': {
-      const festival = festivalOf(ctx);
-      if (line.jarId !== null && ctx.amounts) {
-        return t(`notify.close.countdownJar.${tone}`, {
-          lead,
-          festival,
-          count: line.left,
-          amount: ctx.money.short(line.held),
-        });
-      }
-      return t(`notify.close.countdown.${tone}`, { lead, festival, count: line.left });
-    }
-    case 'money':
-      if (line.what === 'pay') return t(`notify.close.pay.${tone}`, { lead });
-      if (line.what === 'bonus') {
-        return t(`notify.close.bonus.${tone}`, { lead, festival: festivalOf(ctx) });
-      }
-      if (line.what === 'payback' && line.name !== null) {
-        return t(`notify.close.payback.${tone}`, { lead, name: line.name });
-      }
-      return t(`notify.close.moneyIn.${tone}`, { lead });
-    case 'yearCard':
-      return t(`notify.close.yearCard.${tone}`, { lead, year: line.year });
-  }
 }
 
 /** Payday's words: the jars and the day's line with amounts allowed, else no numbers at all. */
@@ -152,8 +91,6 @@ export function firstCatchWords(ctx: Pick<WordsContext, 't' | 'tone' | 'amounts'
 /** Every notification's words, by kind. */
 export function wordsFor(notice: PlannedNotification, ctx: WordsContext): string {
   switch (notice.kind) {
-    case 'close':
-      return closeWords(notice.line, ctx);
     case 'payday':
       return paydayWords(ctx);
     case 'reminders':

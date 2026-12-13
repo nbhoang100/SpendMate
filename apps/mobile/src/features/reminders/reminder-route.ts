@@ -12,8 +12,6 @@ export function deliveredAtOf(date: number): Date {
 
 /** Where a tapped notification leads, when it leads anywhere. */
 export type NotificationRoute =
-  | '/close'
-  | `/missed-day?day=${string}`
   | '/pots'
   | `/capture-guide?source=${'alerts' | 'wallet'}`;
 
@@ -24,12 +22,9 @@ const GUIDE_OF: Readonly<Record<string, 'alerts' | 'wallet'>> = {
 };
 
 /**
- * Where tapping a notification leads. Tonight's close reminder opens the close when there is a
- * plan and today has not been closed yet. A reminder about an earlier day (left in Notification
- * Centre and tapped the morning after) opens that missed day while it is still open, never today's
- * close. Payday opens the jars; a way gone quiet opens its set-up. Anything else (the first
- * catch, a day
- * already closed, a phone not yet set up) just opens the app where it was.
+ * Where tapping a notification leads. Payday opens the jars; a way gone quiet opens its set-up.
+ * Anything else (legacy close/owed/bill reminders, the first catch, a phone not yet set up)
+ * just opens the app where it was.
  */
 export function routeForTappedNotification(
   identifier: string,
@@ -49,16 +44,4 @@ export function routeForTappedNotification(
     return guide ? `/capture-guide?source=${guide}` : null;
   }
   return null;
-}
-
-/**
- * Whether a close reminder arriving while 6pm is open says nothing: the day it asks about is
- * already closed, or the close is open on screen.
- */
-export function closeReminderStaysQuiet(
-  _identifier: string,
-  _snapshot: Pick<MoneySnapshot, 'today' | 'closedDays'>,
-  _pathname: string,
-): boolean {
-  return true;
 }

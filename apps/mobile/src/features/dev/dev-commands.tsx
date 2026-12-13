@@ -43,11 +43,11 @@ import {
  * Documents folder (`xcrun simctl get_app_container <device> ai.sixpm.app.dev data`), then reload
  * or foreground the app. The file is read once and deleted.
  *
- *   {"seed": "friday", "at": "18:07", "route": "/close", "toast": "Line to show", "companion": "max"}
+ *   {"seed": "friday", "at": "18:07", "route": "/pots", "toast": "Line to show", "companion": "max"}
  *   {"seed": "friday", "jars": "due", "at": "18:00", "max": true}
  *   {"importFile": "momo-history.xlsx"}
- *   {"tet": "bonus", "on": "2027-01-25", "at": "18:00", "route": "/close"}
- *   {"seed": "friday", "photo": "receipt.jpg", "route": "/close"}
+ *   {"tet": "bonus", "on": "2027-01-25", "at": "18:00", "route": "/pots"}
+ *   {"seed": "friday", "photo": "receipt.jpg", "route": "/pots"}
  *   {"notify": {"amounts": true}, "dumpNotifications": true}
  */
 const commandSchema = z.object({

@@ -25,7 +25,7 @@ export interface NotificationSettings {
 }
 
 export const DEFAULT_NOTIFICATION_SETTINGS: NotificationSettings = {
-  on: { close: true, payday: true, capture: true, reminders: true },
+  on: { payday: true, capture: true, reminders: true },
   amounts: false,
 };
 

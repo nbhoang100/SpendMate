@@ -3,12 +3,7 @@ import { describe, expect, it } from '@jest/globals';
 import type { ClosedDayRow } from '@6pm/domain';
 
 import { DEFAULT_PLAN } from '../../data/plan-settings';
-import { CLOSE_REMINDER_PREFIX } from '../onboarding/close-reminder';
-import {
-  closeReminderStaysQuiet,
-  deliveredAtOf,
-  routeForTappedNotification,
-} from './reminder-route';
+import { deliveredAtOf, routeForTappedNotification } from './reminder-route';
 
 const closed = (day: string): ClosedDayRow => ({
   day,
@@ -20,8 +15,8 @@ const closed = (day: string): ClosedDayRow => ({
   note: null,
 });
 const open = { plan: DEFAULT_PLAN, today: '2026-10-11', closedDays: [closed('2026-10-09')] };
-const tonight = `${CLOSE_REMINDER_PREFIX}2026-10-11`;
-const lastNight = `${CLOSE_REMINDER_PREFIX}2026-10-10`;
+const tonight = 'close-reminder:2026-10-11';
+const lastNight = 'close-reminder:2026-10-10';
 const sixToday = new Date(2026, 9, 11, 18, 0);
 const sixYesterday = new Date(2026, 9, 10, 18, 0);
 
@@ -83,22 +78,6 @@ describe('where the other notifications lead', () => {
   it('stays on the app before a plan exists', () => {
     const none = { ...open, plan: null };
     expect(routeForTappedNotification('payday:2026-10-31', sixToday, none)).toBeNull();
-  });
-});
-
-describe('when the close reminder arrives with 6pm open', () => {
-  it('suppresses legacy close reminders', () => {
-    expect(closeReminderStaysQuiet(tonight, open, '/')).toBe(true);
-  });
-
-  it('says nothing once the day is closed', () => {
-    const done = { ...open, closedDays: [closed('2026-10-11')] };
-    expect(closeReminderStaysQuiet(tonight, done, '/')).toBe(true);
-    expect(closeReminderStaysQuiet('close-reminder', done, '/')).toBe(true);
-  });
-
-  it('says nothing while the close is open', () => {
-    expect(closeReminderStaysQuiet(tonight, open, '/close')).toBe(true);
   });
 });
 

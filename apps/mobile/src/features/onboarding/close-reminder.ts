@@ -63,7 +63,6 @@ export async function askForReminders(): Promise<boolean> {
 /** Each kind's Android channel name, in the app's language. */
 export function channelNames(language: Language): Record<NotificationKind, string> {
   return {
-    close: t(language, 'reminder.close.channel'),
     payday: t(language, 'notify.channel.payday'),
     capture: t(language, 'notify.channel.capture'),
     reminders: t(language, 'notify.channel.reminders'),

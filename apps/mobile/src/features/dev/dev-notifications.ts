@@ -15,7 +15,6 @@ import { scheduledNotifications } from '../reminders/notification-schedule';
 export const notifyCommandSchema = z
   .object({
     amounts: z.boolean(),
-    close: z.boolean(),
     payday: z.boolean(),
     capture: z.boolean(),
     reminders: z.boolean(),

@@ -1,18 +1,18 @@
-import { readyJarFor, readyKey, type JarReadyReason, type MatchableJar } from '../close/jar-match';
+import { readyJarFor, type JarReadyReason, type MatchableJar } from '../close/jar-match';
 import type { Money } from '../money/currency';
-import { closeRemindersAhead, hoursOf, type ClockTime } from './close-time';
+import { hoursOf, type ClockTime } from './close-time';
 import { addDays, diffDays, hourOf, localDateOf, parts, type LocalDate } from './local-date';
 import { seasonDay, type LunarTradition } from './lunar';
 
 /**
- * The kinds of notification 6pm sends, each with its own switch and Android channel: the close
- * reminder, payday, capture health (the first catch and a way gone quiet), and reminders the
- * person set (who owes them).
+ * The kinds of notification SpendMate sends, each with its own switch and Android channel:
+ * payday, capture health (the first catch and a way gone quiet), and reminders the person set.
+ * The manual close-day reminder was removed in 6.0.7 (stage 15).
  */
-export const NOTIFICATION_KINDS = ['close', 'payday', 'capture', 'reminders'] as const;
+export const NOTIFICATION_KINDS = ['payday', 'capture', 'reminders'] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 
-/** Nothing but the close reminder is sent from this hour… */
+/** Nothing is sent from this hour… */
 export const QUIET_FROM_HOUR = 22;
 /** …until this one. */
 export const QUIET_UNTIL_HOUR = 8;
@@ -181,13 +181,6 @@ export interface QuietWayInput {
 }
 
 export type PlannedNotification =
-  | {
-      readonly kind: 'close';
-      readonly id: string;
-      readonly day: LocalDate;
-      readonly at: Date;
-      readonly line: CloseLine;
-    }
   | { readonly kind: 'payday'; readonly id: string; readonly day: LocalDate; readonly at: Date }
   | {
       readonly kind: 'reminders';
@@ -212,10 +205,6 @@ export interface ReminderPlanInput {
   readonly now: Date;
   /** Each kind's switch. */
   readonly on: Readonly<Record<NotificationKind, boolean>>;
-  /** The close time, or null before there is a plan. */
-  readonly closeAt: ClockTime | null;
-  readonly closedDays: ReadonlySet<LocalDate>;
-  readonly news: CloseNews;
   /** The coming payday, or null when it varies (the person says when the money came). */
   readonly payday: LocalDate | null;
   /** Open owed lines; those with a `remindAt` are reminded. */
@@ -223,14 +212,14 @@ export interface ReminderPlanInput {
   readonly quietWays: readonly QuietWayInput[];
 }
 
-/** Which of a day's other notifications wins the one place beside the close reminder. */
-const RANK: Readonly<Record<Exclude<NotificationKind, 'close'>, number>> = {
+/** Which of a day's notifications wins the one place that day. */
+const RANK: Readonly<Record<NotificationKind, number>> = {
   reminders: 3,
   payday: 2,
   capture: 1,
 };
 
-type Other = Exclude<PlannedNotification, { kind: 'close' }>;
+type Other = PlannedNotification;
 
 function owedByDay(lines: readonly OwedReminderLine[], now: Date): Other[] {
   const people = new Map<string, { at: Date; reminder: OwedReminder }>();
@@ -271,12 +260,9 @@ function owedByDay(lines: readonly OwedReminderLine[], now: Date): Other[] {
 }
 
 /**
- * Everything to schedule from `now`, as a list rebuilt whole each time. One ping a day is the
- * ritual, so the close reminder (at the time the person chose, on each day not closed yet) carries
- * the day's news in its words; beside it at most one other notification a day, the most useful
- * winning: a reminder the person set, then payday, then a way gone quiet. Nothing but the close
- * reminder goes out between 22:00 and 08:00. On the day payday's notification goes, the close
- * reminder stays plain: the morning already said it. A switch turned off sends nothing of its kind.
+ * Everything to schedule from `now`, as a list rebuilt whole each time. At most one notification
+ * a day, the most useful winning: a reminder the person set, then payday, then a way gone quiet.
+ * Nothing goes out between 22:00 and 08:00. A switch turned off sends nothing of its kind.
  */
 export function planReminders(input: ReminderPlanInput): PlannedNotification[] {
   const { now, on } = input;
@@ -307,7 +293,7 @@ export function planReminders(input: ReminderPlanInput): PlannedNotification[] {
     }
   }
 
-  // At most one beside the close reminder each day: the best ranked, the earliest on a tie.
+  // At most one each day: the best ranked, the earliest on a tie.
   const kept = new Map<LocalDate, Other>();
   for (const other of others) {
     const known = kept.get(other.day);
@@ -319,23 +305,5 @@ export function planReminders(input: ReminderPlanInput): PlannedNotification[] {
   }
 
   const planned: PlannedNotification[] = [...kept.values()];
-  if (on.close && input.closeAt !== null) {
-    // A jar named ready on one day is shown by that day's close: the days after say their own news.
-    const shown = new Set(input.news.readyShown);
-    for (const slot of closeRemindersAhead(now, input.closeAt, input.closedDays)) {
-      const paydaySent = kept.get(slot.day)?.kind === 'payday';
-      const line: CloseLine = paydaySent
-        ? { kind: 'plain' }
-        : closeLineFor(slot.day, { ...input.news, readyShown: shown });
-      if (line.kind === 'jarReady') shown.add(readyKey(line.jarId, line.reason));
-      planned.push({
-        kind: 'close',
-        id: `close-reminder:${slot.day}`,
-        day: slot.day,
-        at: slot.at,
-        line,
-      });
-    }
-  }
   return planned.sort((a, b) => a.at.getTime() - b.at.getTime());
 }
