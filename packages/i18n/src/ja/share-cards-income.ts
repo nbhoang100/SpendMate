@@ -2,8 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enShareCardsIncome } from '../en-share-cards-income';
 
 export const jaShareCardsIncome: { readonly [Key in keyof typeof enShareCardsIncome]: Entry } = {
-  'shareCards.chipThanks': 'お礼を送る',
-
   'shareCards.covered.kicker': '{month} · 入るときに入る',
   'shareCards.covered.title': '{landed}{covered}',
   'shareCards.covered.oneJob': '仕事1件が入金。',
@@ -43,18 +41,6 @@ export const jaShareCardsIncome: { readonly [Key in keyof typeof enShareCardsInc
   'shareCards.thanks.asked': '{date}に依頼',
   'shareCards.thanks.landed': '{date} · {time}に入金',
   'shareCards.thanks.paid': '支払い済み',
-
-  'shareCards.workYear.kicker': '{year} · わたしの仕事の1年',
-  'shareCards.workYear.title': '{jobs}、{clients}、1年。',
-  'shareCards.workYear.jobs': { other: '仕事{count}件' },
-  'shareCards.workYear.clients': { other: '取引先{count}件' },
-  'shareCards.workYear.titleOpen': { other: '営業{count}日、1年。' },
-  'shareCards.workYear.busiest': 'いちばん忙しい月',
-  'shareCards.workYear.byCode': 'コードで支払い',
-  'shareCards.workYear.ofTotal': '{total}件中{count}件',
-  'shareCards.workYear.quiet': 'いちばん長い空白',
-  'shareCards.workYear.quietDays': { other: '{count}日' },
-  'shareCards.workYear.in': '入金',
 
   'companion.coveredCard.soft': '{count}日静かでも、大丈夫だよ。',
   'companion.coveredCard.cheeky': '静かな{count}日。まだ平気。',

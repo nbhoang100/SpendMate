@@ -5,12 +5,9 @@ import type { enIntents } from '../en-intents';
 // The shortcut file keeps its name, “Log to 6pm”; the spoken example stays as people in Vietnam
 // say it.
 export const koIntents: { readonly [Key in keyof typeof enIntents]: Entry } = {
-  'capture.settings.title': '지출을 잡는 방법',
   'capture.settings.summary': '{total}개 중 {on}개 켜짐',
   'capture.status.on': '켬',
   'capture.status.off': '끔',
-  'capture.settings.widgets': '위젯',
-  'capture.settings.widgetsValue': '홈 · 잠금 화면',
   'capture.last': '최근: {name} · {time}',
 
   'capture.guide.back': '설정',

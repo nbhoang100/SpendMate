@@ -4,8 +4,6 @@ import type { enShareCardsIncome } from './en-share-cards-income';
 // "In hand" is "dự phòng"; a job stays "job", as freelancers say it. The thank-you leaves the
 // pronoun out ("Cảm ơn cô Diệp"): who is older is not something 6pm knows.
 export const viShareCardsIncome: { readonly [Key in keyof typeof enShareCardsIncome]: Entry } = {
-  'shareCards.chipThanks': 'Gửi lời cảm ơn',
-
   'shareCards.covered.kicker': '{month} · khi có thì có',
   'shareCards.covered.title': '{landed} {covered}',
   'shareCards.covered.oneJob': 'Một job về.',
@@ -45,18 +43,6 @@ export const viShareCardsIncome: { readonly [Key in keyof typeof enShareCardsInc
   'shareCards.thanks.asked': 'Gửi {date}',
   'shareCards.thanks.landed': 'Nhận {date} · {time}',
   'shareCards.thanks.paid': 'Đã nhận',
-
-  'shareCards.workYear.kicker': '{year} · năm làm việc của mình',
-  'shareCards.workYear.title': '{jobs}, {clients}, một năm.',
-  'shareCards.workYear.jobs': { other: '{count} job' },
-  'shareCards.workYear.clients': { other: '{count} khách' },
-  'shareCards.workYear.titleOpen': { other: 'Mở hàng {count} ngày, một năm.' },
-  'shareCards.workYear.busiest': 'Tháng bận nhất',
-  'shareCards.workYear.byCode': 'Trả đúng mã',
-  'shareCards.workYear.ofTotal': '{count}/{total}',
-  'shareCards.workYear.quiet': 'Im ắng lâu nhất',
-  'shareCards.workYear.quietDays': { other: '{count} ngày' },
-  'shareCards.workYear.in': 'Tiền vào',
 
   'companion.coveredCard.soft': '{count} ngày im ắng, mà vẫn ổn.',
   'companion.coveredCard.cheeky': '{count} ngày im ắng. Vẫn ổn.',

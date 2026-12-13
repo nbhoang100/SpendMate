@@ -46,36 +46,6 @@ export const jaCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
   'capture.walk.wallet.hand2':
     '「金額」を「取引 › 金額」に、「場所」を「取引 › 加盟店」に設定します。',
 
-  'capture.walk.email.s1Title': 'パソコンでGmailの設定を開く',
-  'capture.walk.email.s1Body':
-    '転送はGmailアプリでは設定できません。ウェブ版Gmailで歯車をクリックし、「すべての設定を表示」を開きます。',
-  'capture.walk.email.s2Title': 'メール転送と POP/IMAP',
-  'capture.walk.email.s2Body': 'そのタブを開いて「転送先アドレスを追加」をクリックします。',
-  'capture.walk.email.s3Title': 'SpendMateのアドレスを貼り付け',
-  'capture.walk.email.s3Body':
-    '下のボタンでコピーして貼り付け、「次へ」→「続行」をクリックします。',
-  'capture.walk.email.s4Title': 'SpendMateに表示されたコードを入力',
-  'capture.walk.email.s4Body':
-    'GmailがSpendMateのアドレスに確認メールを送り、SpendMateがコードを表示します。「確認」の横に入力してください。',
-  'capture.walk.email.s5Title': 'レシート用のフィルタを作る',
-  'capture.walk.email.s5Body':
-    'すべてを転送しないでください。検索オプションを開き、「From」にレシートの送信元を入れます。',
-  'capture.walk.email.s6Title': 'SpendMateに転送する',
-  'capture.walk.email.s6Body':
-    '「フィルタを作成」をクリックし、「次のアドレスに転送する」にチェックしてSpendMateのアドレスを選び、もう一度「フィルタを作成」をクリックします。',
-  'capture.walk.email.otherTitle': 'ほかのメール',
-  'capture.walk.email.outlook': 'Outlook.com',
-  'capture.walk.email.outlook1': 'ウェブで「設定」→「メール」→「ルール」を開きます。',
-  'capture.walk.email.outlook2':
-    '新しいルールを追加：レシートの送信元から届いたら、SpendMateのアドレスに転送します。',
-  'capture.walk.email.outlook3': '保存します。先にもう一度サインインを求められることがあります。',
-  'capture.walk.email.icloud': 'iCloud Mail',
-  'capture.walk.email.icloud1': 'icloud.com/mailで「設定」→「ルール」→「＋」を開きます。',
-  'capture.walk.email.icloud2':
-    'メッセージの差出人がレシートの送信元なら、SpendMateのアドレスに転送します。',
-  'capture.walk.email.icloud3':
-    '送信元ごとにルールを1つ追加します。動き始めるまで15分ほどかかることがあります。',
-
   'capture.walk.share.s1Title': '銀行アプリでレシートを開く',
   'capture.walk.share.s1Body': '振込後の画面か、履歴の明細を開いて「共有」をタップします。',
   'capture.walk.share.s2Title': 'SpendMateをタップ',
@@ -136,33 +106,4 @@ export const jaCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
   'capture.walk.ios.image': 'イメージ',
   'capture.walk.ios.copy': 'コピー',
   'capture.walk.ios.saveImage': 'イメージを保存',
-
-  'capture.walk.gmail.searchMail': 'メールを検索',
-  'capture.walk.gmail.quickSettings': 'クイック設定',
-  'capture.walk.gmail.seeAll': 'すべての設定を表示',
-  'capture.walk.gmail.settings': '設定',
-  'capture.walk.gmail.general': '全般',
-  'capture.walk.gmail.labels': 'ラベル',
-  'capture.walk.gmail.filters': 'フィルタとブロック中のアドレス',
-  'capture.walk.gmail.forwarding': 'メール転送と POP/IMAP',
-  'capture.walk.gmail.forwardingHead': '転送:',
-  'capture.walk.gmail.addAddress': '転送先アドレスを追加',
-  'capture.walk.gmail.enterAddress': '新しい転送先メールアドレスを入力してください:',
-  'capture.walk.gmail.next': '次へ',
-  'capture.walk.gmail.cancel': 'キャンセル',
-  'capture.walk.gmail.proceed': '続行',
-  'capture.walk.gmail.forwardTo': '受信メールの転送先:',
-  'capture.walk.gmail.verify': '確認',
-  'capture.walk.gmail.code': '確認コード',
-  'capture.walk.gmail.disable': '転送を無効にする',
-  'capture.walk.gmail.from': 'From',
-  'capture.walk.gmail.subject': '件名',
-  'capture.walk.gmail.hasWords': '含む',
-  'capture.walk.gmail.createFilter': 'フィルタを作成',
-  'capture.walk.gmail.search': '検索',
-  'capture.walk.gmail.whenArrives': '検索条件に一致するメールが届いたとき:',
-  'capture.walk.gmail.skipInbox': '受信トレイをスキップ (アーカイブする)',
-  'capture.walk.gmail.markRead': '既読にする',
-  'capture.walk.gmail.forwardIt': '次のアドレスに転送する:',
-  'capture.walk.gmail.inbox': '受信トレイ',
 };

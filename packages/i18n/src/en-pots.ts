@@ -14,7 +14,6 @@ export const enPots = {
   'pots.list.eachAlone': 'Each payday',
   'pots.list.byHand': 'Add when you can',
   'pots.list.byHandDate': 'Add when you can · {date}',
-  'pots.list.shared': 'With {name} · shared',
   'pots.list.of': 'of {amount}',
   'pots.state.paused': 'Not this month',
   'pots.state.pastDate': '{date} passed · {saved} of {target}',
@@ -61,7 +60,6 @@ export const enPots = {
   'pots.new.noTarget': 'No target',
   'pots.new.byDate': 'By a date',
   'pots.new.eachPayday': 'Each payday',
-  'pots.new.each': 'each payday',
   'pots.new.byDateLine': {
     one: '{amount} each payday · {count} payday',
     other: '{amount} each payday · {count} paydays',

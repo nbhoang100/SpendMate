@@ -2,10 +2,8 @@ import type { Entry } from '../catalogue-types';
 import type { enPhoto } from '../en-photo';
 
 export const jaPhoto: { readonly [Key in keyof typeof enPhoto]: Entry } = {
-  'photo.empty': '写真はまだありません',
   'photo.previous': '前の写真',
   'photo.next': '次の写真',
-  'photo.kept': '写真あり',
   'photo.slot': '写真',
   'photo.add': '写真を追加',
   'photo.open': '写真を開く',
@@ -18,16 +16,6 @@ export const jaPhoto: { readonly [Key in keyof typeof enPhoto]: Entry } = {
   'photo.removed': '写真を外しました。支出はそのままです。',
   'photo.stamp.top': 'この端末',
   'photo.stamp.bottom': 'だけに保存',
-  'photo.clipOne': 'クリップする',
   'photo.cameraOff': 'SpendMate のカメラがオフです。設定でオンにしてください。',
   'photo.failed': 'この写真を保存できませんでした。',
-  'photo.menu.title': "写真",
-  'photo.menu.hint': "取引の追加方法を選択",
-  'photo.menu.camera': "支出の写真を撮る",
-  'photo.menu.cameraHint': "写真で支出を記録",
-  'photo.menu.qr': "VietQRをスキャン",
-  'photo.menu.qrHint': "銀行のQRコードを読み取る",
-  'photo.menu.library': "写真から選択",
-  'photo.menu.libraryHint': "端末内の写真を追加",
-  'photo.menu.cancel': "キャンセル",
 };

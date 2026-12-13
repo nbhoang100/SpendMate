@@ -42,33 +42,6 @@ export const viCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
   'capture.walk.wallet.hand2':
     'Đặt Số tiền là Giao dịch › Số lượng, và Ở đâu là Giao dịch › Điểm bán hàng.',
 
-  'capture.walk.email.s1Title': 'Trên máy tính, mở cài đặt Gmail',
-  'capture.walk.email.s1Body':
-    'App Gmail không cài được chuyển tiếp. Mở Gmail trên web, bấm bánh răng, rồi Xem tất cả chế độ cài đặt.',
-  'capture.walk.email.s2Title': 'Chuyển tiếp và POP/IMAP',
-  'capture.walk.email.s2Body': 'Mở tab đó và bấm Thêm địa chỉ chuyển tiếp.',
-  'capture.walk.email.s3Title': 'Dán địa chỉ SpendMate của bạn',
-  'capture.walk.email.s3Body': 'Sao chép bằng nút bên dưới, dán vào, rồi Tiếp theo và Tiếp tục.',
-  'capture.walk.email.s4Title': 'Nhập mã SpendMate đưa cho bạn',
-  'capture.walk.email.s4Body':
-    'Gmail gửi thư xác nhận tới địa chỉ SpendMate và SpendMate hiện mã cho bạn. Gõ mã vào cạnh nút Xác minh.',
-  'capture.walk.email.s5Title': 'Tạo bộ lọc cho biên lai',
-  'capture.walk.email.s5Body':
-    'Đừng chuyển tiếp mọi thư. Mở tuỳ chọn tìm kiếm và điền các nơi gửi biên lai vào ô Từ.',
-  'capture.walk.email.s6Title': 'Chuyển tiếp tới SpendMate',
-  'capture.walk.email.s6Body':
-    'Bấm Tạo bộ lọc, đánh dấu Chuyển tiếp thư tới, chọn địa chỉ SpendMate, rồi Tạo bộ lọc lần nữa.',
-  'capture.walk.email.otherTitle': 'Hộp thư khác',
-  'capture.walk.email.outlook': 'Outlook.com',
-  'capture.walk.email.outlook1': 'Trên web, mở Cài đặt, rồi Thư, rồi Quy tắc.',
-  'capture.walk.email.outlook2':
-    'Thêm quy tắc mới: thư từ các nơi gửi biên lai thì chuyển tiếp tới địa chỉ 6pm.',
-  'capture.walk.email.outlook3': 'Lưu. Outlook có thể bắt đăng nhập lại trước.',
-  'capture.walk.email.icloud': 'iCloud Mail',
-  'capture.walk.email.icloud1': 'Trên icloud.com/mail, mở Cài đặt, rồi Quy tắc, rồi +.',
-  'capture.walk.email.icloud2': 'Thư từ một nơi gửi biên lai thì chuyển tiếp tới địa chỉ 6pm.',
-  'capture.walk.email.icloud3': 'Mỗi nơi gửi một quy tắc. Có thể mất 15 phút mới chạy.',
-
   'capture.walk.share.s1Title': 'Mở biên lai trong app ngân hàng',
   'capture.walk.share.s1Body':
     'Màn hình sau khi chuyển khoản, hoặc một giao dịch cũ. Chạm Chia sẻ.',
@@ -131,33 +104,4 @@ export const viCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
   'capture.walk.ios.image': 'Hình ảnh',
   'capture.walk.ios.copy': 'Sao chép',
   'capture.walk.ios.saveImage': 'Lưu hình ảnh',
-
-  'capture.walk.gmail.searchMail': 'Tìm kiếm trong thư',
-  'capture.walk.gmail.quickSettings': 'Cài đặt nhanh',
-  'capture.walk.gmail.seeAll': 'Xem tất cả chế độ cài đặt',
-  'capture.walk.gmail.settings': 'Cài đặt',
-  'capture.walk.gmail.general': 'Chung',
-  'capture.walk.gmail.labels': 'Nhãn',
-  'capture.walk.gmail.filters': 'Bộ lọc và địa chỉ bị chặn',
-  'capture.walk.gmail.forwarding': 'Chuyển tiếp và POP/IMAP',
-  'capture.walk.gmail.forwardingHead': 'Chuyển tiếp:',
-  'capture.walk.gmail.addAddress': 'Thêm địa chỉ chuyển tiếp',
-  'capture.walk.gmail.enterAddress': 'Vui lòng nhập địa chỉ email chuyển tiếp mới:',
-  'capture.walk.gmail.next': 'Tiếp theo',
-  'capture.walk.gmail.cancel': 'Hủy',
-  'capture.walk.gmail.proceed': 'Tiếp tục',
-  'capture.walk.gmail.forwardTo': 'Chuyển tiếp email đến tới',
-  'capture.walk.gmail.verify': 'Xác minh',
-  'capture.walk.gmail.code': 'mã xác nhận',
-  'capture.walk.gmail.disable': 'Tắt chuyển tiếp',
-  'capture.walk.gmail.from': 'Từ',
-  'capture.walk.gmail.subject': 'Chủ đề',
-  'capture.walk.gmail.hasWords': 'Có các từ',
-  'capture.walk.gmail.createFilter': 'Tạo bộ lọc',
-  'capture.walk.gmail.search': 'Tìm kiếm',
-  'capture.walk.gmail.whenArrives': 'Khi thư khớp chính xác với tiêu chí tìm kiếm của bạn:',
-  'capture.walk.gmail.skipInbox': 'Bỏ qua Hộp thư đến (Lưu trữ)',
-  'capture.walk.gmail.markRead': 'Đánh dấu là đã đọc',
-  'capture.walk.gmail.forwardIt': 'Chuyển tiếp thư tới:',
-  'capture.walk.gmail.inbox': 'Hộp thư đến',
 };

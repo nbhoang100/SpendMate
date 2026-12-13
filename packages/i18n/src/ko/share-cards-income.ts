@@ -2,8 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enShareCardsIncome } from '../en-share-cards-income';
 
 export const koShareCardsIncome: { readonly [Key in keyof typeof enShareCardsIncome]: Entry } = {
-  'shareCards.chipThanks': '감사 카드 보내기',
-
   'shareCards.covered.kicker': '{month} · 들어올 때 들어와요',
   'shareCards.covered.title': '{landed} {covered}',
   'shareCards.covered.oneJob': '작업 한 건 입금.',
@@ -43,18 +41,6 @@ export const koShareCardsIncome: { readonly [Key in keyof typeof enShareCardsInc
   'shareCards.thanks.asked': '{date} 요청',
   'shareCards.thanks.landed': '{date} · {time} 입금',
   'shareCards.thanks.paid': '지급 완료',
-
-  'shareCards.workYear.kicker': '{year} · 나의 일 년',
-  'shareCards.workYear.title': '{jobs}, {clients}, 일 년.',
-  'shareCards.workYear.jobs': { other: '작업 {count}건' },
-  'shareCards.workYear.clients': { other: '고객 {count}명' },
-  'shareCards.workYear.titleOpen': { other: '{count}일 영업, 일 년.' },
-  'shareCards.workYear.busiest': '가장 바쁜 달',
-  'shareCards.workYear.byCode': '코드로 입금',
-  'shareCards.workYear.ofTotal': '{total}건 중 {count}건',
-  'shareCards.workYear.quiet': '가장 긴 공백',
-  'shareCards.workYear.quietDays': { other: '{count}일' },
-  'shareCards.workYear.in': '들어온 돈',
 
   'companion.coveredCard.soft': '조용한 {count}일, 그래도 괜찮아.',
   'companion.coveredCard.cheeky': '조용한 {count}일. 아직 멀쩡.',

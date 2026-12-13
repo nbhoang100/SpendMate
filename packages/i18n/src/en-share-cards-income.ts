@@ -5,8 +5,6 @@
  * sender, and Paid thank you names only the client it thanks.
  */
 export const enShareCardsIncome = {
-  'shareCards.chipThanks': 'Send a thank-you',
-
   'shareCards.covered.kicker': '{month} · paid when it comes',
   'shareCards.covered.title': '{landed} {covered}',
   'shareCards.covered.oneJob': 'One job landed.',
@@ -52,21 +50,6 @@ export const enShareCardsIncome = {
   'shareCards.thanks.asked': 'Asked {date}',
   'shareCards.thanks.landed': 'Landed {date} · {time}',
   'shareCards.thanks.paid': 'Paid',
-
-  'shareCards.workYear.kicker': '{year} · my work year',
-  'shareCards.workYear.title': '{jobs}, {clients}, one year.',
-  'shareCards.workYear.jobs': { one: '{count} job', other: '{count} jobs' },
-  'shareCards.workYear.clients': { one: '{count} client', other: '{count} clients' },
-  'shareCards.workYear.titleOpen': {
-    one: '{count} day open, one year.',
-    other: '{count} days open, one year.',
-  },
-  'shareCards.workYear.busiest': 'Busiest month',
-  'shareCards.workYear.byCode': 'Paid by the code',
-  'shareCards.workYear.ofTotal': '{count} of {total}',
-  'shareCards.workYear.quiet': 'Longest quiet',
-  'shareCards.workYear.quietDays': { one: '{count} day', other: '{count} days' },
-  'shareCards.workYear.in': 'In',
 
   'companion.coveredCard.soft': '{count} quiet days, and you’re fine.',
   'companion.coveredCard.cheeky': '{count} quiet days. Still fine.',

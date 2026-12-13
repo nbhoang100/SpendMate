@@ -20,8 +20,6 @@ export const jaSurfaces: { readonly [Key in keyof typeof enSurfaces]: Entry } = 
   'surfaces.activity.waiting': '支払い待ち · 済んだらタップ',
   'surfaces.activity.to': '{merchant}へ{amount}',
   'surfaces.activity.toMerchant': '{merchant}へ',
-  'surfaces.activity.toMerchantBank': '{merchant}へ · {bank}を開きました',
-  'surfaces.activity.waitingBank': '支払い待ち · {bank}',
   'surfaces.activity.paid': '支払い済み',
   'surfaces.context.today': '今日',
   'surfaces.context.yesterday': '昨日',

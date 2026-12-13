@@ -6,7 +6,6 @@ export const jaCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry 
   'captureLog.off': 'キャッチを一つずつ、順を追って',
   'captureLog.on': '{date}からオン · 14日間、この端末だけ',
   'captureLog.confirmOff': 'オフにしてログを消しますか？',
-  'captureLog.private': 'この端末で数えています。ログを送らない限り外には出ません。',
   'captureLog.send': 'ログを送る',
   'captureLog.sendNote':
     '銀行から届いた文面がそのまま入っています。名前や金額も。送る相手はあなたが選びます。',
@@ -45,8 +44,6 @@ export const jaCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry 
   'captureLog.step.failedNone': '失敗 · 取り消す支払いなし',
   'captureLog.step.reversal': '取消返金 · {time}の支払いを取り消し',
   'captureLog.step.reversalNone': '取消返金 · 元の支払いなし',
-  'diary.voided.failed': '未完了',
-  'diary.voided.reversal': '取消返金',
   'twin.ask': '{time}に入力した{amount}と同じですか？',
   'twin.same': '同じ',
   'twin.no': 'いいえ',

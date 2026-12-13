@@ -2,10 +2,8 @@ import type { Entry } from '../catalogue-types';
 import type { enPhoto } from '../en-photo';
 
 export const dePhoto: { readonly [Key in keyof typeof enPhoto]: Entry } = {
-  'photo.empty': 'Noch keine Fotos',
   'photo.previous': 'Vorheriges Foto',
   'photo.next': 'Nächstes Foto',
-  'photo.kept': 'Foto dabei',
   'photo.slot': 'FOTO',
   'photo.add': 'Foto hinzufügen',
   'photo.open': 'Foto öffnen',
@@ -18,16 +16,6 @@ export const dePhoto: { readonly [Key in keyof typeof enPhoto]: Entry } = {
   'photo.removed': 'Foto entfernt. Die Ausgabe bleibt.',
   'photo.stamp.top': 'NUR AUF',
   'photo.stamp.bottom': 'DIESEM TELEFON',
-  'photo.clipOne': 'FOTO ANKLAMMERN',
   'photo.cameraOff': 'Die Kamera ist für SpendMate aus. Schalte sie in den Einstellungen ein.',
   'photo.failed': 'Dieses Foto konnte nicht behalten werden.',
-  'photo.menu.title': "Fotos",
-  'photo.menu.hint': "Art der Transaktionserfassung wählen",
-  'photo.menu.camera': "Ausgabe fotografieren",
-  'photo.menu.cameraHint': "Eine Ausgabe per Foto erfassen",
-  'photo.menu.qr': "VietQR scannen",
-  'photo.menu.qrHint': "Bank-QR-Code scannen",
-  'photo.menu.library': "Aus Fotos wählen",
-  'photo.menu.libraryHint': "Ein vorhandenes Foto hinzufügen",
-  'photo.menu.cancel': "Abbrechen",
 };

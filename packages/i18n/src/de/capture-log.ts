@@ -6,7 +6,6 @@ export const deCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry 
   'captureLog.off': 'Jeder Fang, Schritt für Schritt',
   'captureLog.on': 'An seit {date} · 14 Tage, nur auf diesem Handy',
   'captureLog.confirmOff': 'Ausschalten und Protokoll löschen?',
-  'captureLog.private': 'Hier gezählt. Nichts geht raus, außer du sendest das Protokoll.',
   'captureLog.send': 'Protokoll senden',
   'captureLog.sendNote':
     'Es enthält die Worte deiner Bank, auch Namen und Beträge. Du wählst, wer es bekommt.',
@@ -45,8 +44,6 @@ export const deCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry 
   'captureLog.step.failedNone': 'FEHLGESCHLAGEN · NICHTS ZU STORNIEREN',
   'captureLog.step.reversal': 'ZURÜCKGEBUCHT · STORNIERT DIE VON {time}',
   'captureLog.step.reversalNone': 'ZURÜCKGEBUCHT · NICHTS GEFUNDEN',
-  'diary.voided.failed': 'NICHT DURCHGEGANGEN',
-  'diary.voided.reversal': 'ZURÜCKGEBUCHT',
   'twin.ask': 'Dasselbe wie deine {amount} um {time}?',
   'twin.same': 'Dasselbe',
   'twin.no': 'Nein',

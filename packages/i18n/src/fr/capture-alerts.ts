@@ -104,10 +104,6 @@ export const frCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
     'Laisse SpendMate tourner, pour que les alertes arrivent même quand ton téléphone dort. Certains téléphones appellent ça Démarrage auto ou Activité en arrière-plan.',
   'capture.alerts.keepRunningChip': 'Batterie → SpendMate',
   'capture.alerts.keepRunningOpen': 'Ouvrir les réglages de batterie',
-  'capture.alerts.paused.title': 'Les alertes bancaires sont en pause',
-  'capture.alerts.paused.body':
-    'SpendMate ne voit plus tes notifications. Redonne-lui l’accès et tes paiements se noteront à nouveau tout seuls.',
-  'capture.alerts.paused.action': 'Redonner l’accès',
   'capture.alerts.steps.headline':
     'Tes dépenses se notent toutes seules grâce aux alertes de ta banque.',
   'capture.alerts.steps.addTitle': 'Ajoute le raccourci',

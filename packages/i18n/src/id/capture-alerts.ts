@@ -104,10 +104,6 @@ export const idCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
     'Biarkan SpendMate tetap berjalan, supaya notifikasi tetap masuk saat ponselmu tidur. Di beberapa ponsel namanya Mulai otomatis atau Aktivitas latar belakang.',
   'capture.alerts.keepRunningChip': 'Baterai → SpendMate',
   'capture.alerts.keepRunningOpen': 'Buka pengaturan baterai',
-  'capture.alerts.paused.title': 'Notifikasi bank sedang terjeda',
-  'capture.alerts.paused.body':
-    'SpendMate tidak bisa melihat notifikasimu. Nyalakan lagi aksesnya supaya pembayaranmu tercatat sendiri lagi.',
-  'capture.alerts.paused.action': 'Nyalakan lagi akses',
   'capture.alerts.steps.headline': 'Pengeluaranmu tercatat sendiri dari notifikasi bank.',
   'capture.alerts.steps.addTitle': 'Tambahkan pintasannya',
   'capture.alerts.steps.addLine': 'Saat terbuka, ketuk Tambahkan Pintasan.',

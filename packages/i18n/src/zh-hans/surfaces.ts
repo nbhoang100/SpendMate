@@ -20,8 +20,6 @@ export const zhHansSurfaces: { readonly [Key in keyof typeof enSurfaces]: Entry 
   'surfaces.activity.waiting': '等待中 · 付完轻点',
   'surfaces.activity.to': '付给 {merchant} {amount}',
   'surfaces.activity.toMerchant': '付给 {merchant}',
-  'surfaces.activity.toMerchantBank': '付给 {merchant} · 已打开 {bank}',
-  'surfaces.activity.waitingBank': '等待中 · {bank}',
   'surfaces.activity.paid': '已付',
   'surfaces.context.today': '今天',
   'surfaces.context.yesterday': '昨天',

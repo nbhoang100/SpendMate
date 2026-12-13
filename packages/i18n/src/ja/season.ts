@@ -26,7 +26,6 @@ export const jaSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.offer.daily': '{festival}まで毎日',
   'season.offer.start': '{festival}の貯金箱を始める',
 
-  'season.bonus.kicker': '入金',
   'season.bonus.title': '{festival}のボーナスですか？',
   'season.bonus.slipJar': '{festival}の貯金箱',
   'season.bonus.jarFull': '{festival}の貯金箱 · 満杯',
@@ -38,25 +37,4 @@ export const jaSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.bonus.yes': 'はい、その分け方で',
   'season.bonus.yesAll': 'はい、貯金箱へ',
   'season.bonus.save': '代わりに{amount}を貯める',
-
-  'season.quick.keypad': 'キーパッド',
-  'season.quick.voice': '音声',
-  'season.quick.given': 'あげた',
-  'season.quick.received': 'もらった',
-  'season.quick.count': { other: 'ポチ袋{count}枚 × {each}' },
-  'season.quick.total': '= {amount}',
-  'season.quick.fromJar': '{festival}の貯金箱から',
-  'season.quick.jarLeft': '{from} → 残り{to}',
-  'season.quick.counts': '今日の分に入れる',
-  'season.quick.countsSub': '使える{festival}の貯金箱がありません',
-  'season.quick.saved': '未来の自分へ',
-  'season.quick.savedSub': 'おすすめです。今日の数字は増えません。',
-  'season.quick.keep': '残す',
-  'season.quick.less': 'ポチ袋を1枚減らす',
-  'season.quick.more': 'ポチ袋をもう1枚',
-  'season.quick.merchant': { other: '{name} · ポチ袋{count}枚' },
-
-  'season.kicker.countdown': { other: '{festival}まであと{count}日' },
-  'season.kicker.holiday': '{festival} {day}日目',
-  'season.card.saved': 'おすすめ：未来の自分へ',
 };

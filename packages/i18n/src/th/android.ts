@@ -4,31 +4,13 @@ import type { enAndroid } from '../en-android';
 // Android's own wording: “โทรศัพท์เครื่องนี้” for the phone, Google Play for purchases, the gallery
 // for pictures, and no Apple product named anywhere.
 export const thAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
-  'ask.howTo.ways':
-    'มีสามช่องทาง: เพิ่มด่วน (พิมพ์หรือพูด) สแกนคิวอาร์หรือใบเสร็จ และส่งต่ออีเมลใบเสร็จ สิ่งที่ SpendMate จับได้จะรออยู่ในกล่องขาเข้าจนถึงเวลาปิดวัน',
   'capture.share.headline': 'บันทึกใบเสร็จเป็นรูป แล้วเลือกรูปนั้นในหน้าสแกน เราจะอ่านยอดเงินให้',
   'capture.wallet.headline':
     'โทรศัพท์เครื่องนี้ไม่มี Apple Pay ส่งต่ออีเมลใบเสร็จของบัตรมา แล้วรายการจะโผล่ขึ้นมาเอง',
   'capture.widgets.headline':
     'กดค้างที่ว่างบนหน้าจอหลัก แตะวิดเจ็ต แล้วเพิ่ม SpendMate สแกนคิวอาร์และเพิ่มด่วนก็วางไว้ในการตั้งค่าด่วนได้ด้วย',
 
-  'backup.row.on': 'เข้ารหัสแล้ว · {when}',
-  'backup.status.sub': {
-    other: '{count} รายการ · เข้ารหัสแล้ว ไม่มีก็ยังใช้ SpendMate ได้ตามปกติ',
-  },
-  'backup.status.neverSub': 'เข้ารหัสแล้ว ไม่มีก็ยังใช้ SpendMate ได้ตามปกติ',
-  'backup.off.sub':
-    'ปิดผนึกบนโทรศัพท์เครื่องนี้ก่อนส่งออกไป กุญแจอยู่บนโทรศัพท์เครื่องนี้เท่านั้น เราจึงอ่านอะไรไม่ได้เลย',
   'backup.tooLarge': 'ข้อมูลสำรองครั้งล่าสุดใหญ่เกินกว่าจะส่ง ทุกอย่างยังอยู่บนโทรศัพท์เครื่องนี้',
-  'backup.note':
-    'สำรองวันละครั้งหลังคุณปิดวัน กุญแจไม่เคยออกจากโทรศัพท์เครื่องนี้ ข้อมูลสำรองจึงเปิดได้ที่นี่เท่านั้น เปิดบนโทรศัพท์เครื่องใหม่ไม่ได้',
-  'backup.paused': 'การสำรองข้อมูลหยุดไว้เมื่อไม่มี Max ข้อมูลสำรองล่าสุดยังปลอดภัยและเข้ารหัสอยู่',
-  'backup.found.title': 'มีข้อมูลสำรองของโทรศัพท์เครื่องนี้อยู่แล้ว',
-  'backup.found.sub': 'มาจากการติดตั้งครั้งก่อน ถ้าสำรองจากตรงนี้จะเขียนทับของเดิม',
-  'backup.found.restoreConfirm': 'แตะอีกครั้งเพื่อแทนที่วันต่างๆ บนโทรศัพท์เครื่องนี้',
-  'backup.found.replace': 'แทนที่ด้วยโทรศัพท์เครื่องนี้',
-  'backup.restore.sub': { other: '{count} รายการ · เข้ารหัสแล้ว' },
-  'backup.restore.none': 'ไม่พบข้อมูลสำรองของโทรศัพท์เครื่องนี้',
   'backup.restore.wrongKey': 'กุญแจบนโทรศัพท์เครื่องนี้เปิดข้อมูลสำรองนี้ไม่ได้',
   'backup.error.keychain': 'โทรศัพท์เครื่องนี้ไม่ยอมเก็บกุญแจ เลยยังไม่ได้สำรองอะไร ลองอีกครั้งนะ',
   'backup.error.tooLarge': 'ข้อมูลสำรองนี้ใหญ่เกินกว่าจะส่ง ทุกอย่างยังอยู่บนโทรศัพท์เครื่องนี้',
@@ -37,15 +19,9 @@ export const thAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
 
   'capture.email.sub': 'โทรศัพท์เครื่องนี้ยังไม่มีที่อยู่สำหรับส่งต่อ',
   'capture.scan.tip': 'ถ้าไม่มีโค้ดให้สแกน กดปุ่มสแกนค้างไว้เพื่อเพิ่มด่วน',
-  'onboarding.catch.add.body': 'กดปุ่มสแกนค้างไว้เพื่อเพิ่มด่วน แล้วพูดว่า “กาแฟ {amount}”',
-  'today.list.empty': 'ยังไม่จับได้อะไรเลย สแกนคิวอาร์หรือใบเสร็จ หรือแตะ + ตอนใช้เงิน',
 
   'looks.restore.none': 'ไม่มีอะไรให้กู้คืนในบัญชี Google นี้',
   'looks.restore.failed': 'เชื่อมต่อ Google Play ไม่ได้ ลองใหม่อีกครั้งนะ',
-  'looks.legal':
-    'ลุคเป็นการซื้อครั้งเดียวผ่านบัญชี Google ของคุณ Max เป็นการสมัครสมาชิกที่ยกเลิกได้ทุกเมื่อใน Google Play ราคาแสดงโดย Google Play',
-  'look.buying': 'กำลังรอ Google Play…',
-  'look.noteStoreOff': 'Google Play ไม่ตอบสนอง ตอนนี้เลยยังซื้อลุคนี้ไม่ได้',
   'max.cta.waiting': 'กำลังรอ Google Play…',
   'max.terms.storeOff': 'ตอนนี้ยังซื้อ Max ไม่ได้: Google Play ไม่ตอบสนอง',
   'max.sub.backup': 'สำรองข้อมูลแบบเข้ารหัส และประวัติทั้งหมด',
@@ -54,13 +30,10 @@ export const thAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
 
   'privacy.ai.device.title': 'บนโทรศัพท์เครื่องนี้เท่านั้น',
   'privacy.ai.device.unavailable': 'บน Android SpendMate ไม่มีโมเดลที่รันบนเครื่องได้',
-  'settings.ai.device': 'บนโทรศัพท์เครื่องนี้',
   'privacy.leaves.device.none': 'ไม่มีอะไรด้าน AI ทุกอย่างคำนวณบนโทรศัพท์เครื่องนี้',
   'receiptEmail.deviceMode': 'ปิดอยู่ขณะที่ AI ทำงานบนโทรศัพท์เครื่องนี้',
   'receiptEmail.deviceMode.body':
     'อีเมลใบเสร็จต้องให้เซิร์ฟเวอร์ของเราอ่านเมลของคุณ จึงปิดไว้ขณะที่ SpendMate ให้ AI ทำงานบนโทรศัพท์เครื่องนี้ สแกนใบเสร็จแทนได้',
-  'settings.privacyBody':
-    'ข้อมูลเงินของคุณอยู่บนโทรศัพท์เครื่องนี้และถูกเข้ารหัส เพื่ออ่านคำถามที่คุณถาม SpendMate และเขียนคำพูดของเพื่อนคู่ใจ SpendMate จะส่งคำถามหรือข้อมูลบางอย่างเกี่ยวกับวันของคุณไปให้ Anthropic ซึ่งเป็นบริการ AI ได้แก่ ยอดเงิน ชื่อร้าน และชื่อหมวดหมู่ โดยไม่ส่งรายการรายจ่ายทั้งหมดของคุณ รูปใบเสร็จที่โทรศัพท์อ่านไม่ออกก็ส่งไปที่นั่นด้วย Anthropic ไม่นำข้อมูลเหล่านี้ไปฝึกโมเดล และลบทิ้งภายใน 30 วัน เวลาคุณพูดรายจ่าย เสียงของคุณจะถูกส่งไปที่ Deepgram เพื่อแปลงเป็นข้อความ ในส่วน AI ด้านบน คุณเลือกเก็บทั้งหมดนี้ไว้บนโทรศัพท์เครื่องนี้ได้ ข้อมูลสำรองจะออกจากเครื่องก็ต่อเมื่อคุณเปิดใช้ และเข้ารหัสต้นทางถึงปลายทาง รายงานข้อขัดข้องส่งไปที่ Sentry โดยไม่มียอดเงิน ชื่อ หรือโน้ต และ RevenueCat ดูแลการซื้อ',
 
   'scan.handoff.store': 'โทรศัพท์เครื่องนี้ไม่มี {wallet}',
   'scan.handoff.savedQr':
@@ -69,9 +42,6 @@ export const thAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'sharing.photosOff': 'SpendMate ยังไม่ได้รับสิทธิ์เข้าถึงรูป',
 
   'startup.failedSub': 'ไม่มีอะไรหายนะ ลองใหม่อีกครั้ง ถ้ายังเป็นอยู่ ให้รีสตาร์ทโทรศัพท์',
-
-  'onboarding.privacy.phone': 'บนโทรศัพท์เครื่องนี้เท่านั้น',
-  'onboarding.privacy.backupSub': 'ล็อกด้วยกุญแจที่ไม่เคยออกจากโทรศัพท์เครื่องนี้',
 
   'capture.alerts.time': 'สิบวินาที ครั้งเดียว',
   'capture.alerts.step1': 'เปิด SpendMate ในการเข้าถึงการแจ้งเตือน',
@@ -84,8 +54,6 @@ export const thAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'capture.alerts.privacy':
     'อ่านบนเครื่องนี้ก่อน SpendMate อ่านเฉพาะการแจ้งเตือนจากธนาคารและวอลเล็ตของคุณ จากนั้นเซิร์ฟเวอร์ของเราอ่านซ้ำอีกครั้ง โดยได้รับข้อความและจำนวนเงินในแจ้งเตือน รวมถึงยอดคงเหลือถ้ามีระบุไว้ เลขยาว ๆ เช่น เลขบัญชี เลขบัตร และเบอร์โทร จะถูกซ่อนก่อนส่ง',
   // Android has no model to keep on the phone, so the step's card does not offer that.
-  'onboarding.catch.alerts.body':
-    'แจ้งเตือนจากธนาคารและวอลเล็ตบันทึกเงินที่เคลื่อนไหวให้เอง อ่านบนเครื่องนี้ก่อน แล้วเซิร์ฟเวอร์ของเราอ่านซ้ำอีกครั้ง',
   'capture.alerts.actionAdd': 'อนุญาตการเข้าถึงการแจ้งเตือน',
   'capture.alerts.actionOpen': 'ตั้งค่าการเข้าถึงการแจ้งเตือน',
 
@@ -96,12 +64,7 @@ export const thAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'widgetsGuide.home.step2': 'แตะวิดเจ็ต แล้วหา SpendMate',
   'widgetsGuide.home.step3':
     'แตะค้าง วันนี้ใช้ได้ หรือ วันนี้ แล้วลากไปวาง ขยาย วันนี้ใช้ได้ ให้กว้างขึ้นเพื่อให้มีสแกนคิวอาร์และเพิ่มด่วน',
-  'capture.settings.widgetsValue': 'หน้าจอหลักและไทล์',
   // Settings pages: the receipts read and the money kept on this phone.
-  'catch.reading.explain':
-    'ใบเสร็จที่คุณแชร์หรือสแกนจะถูกอ่านบนโทรศัพท์เครื่องนี้ จุดคือใบที่คุณต้องแก้: ยอดเงินหรือชื่อร้าน',
-  'privacyPage.headline': 'ข้อมูลเงินของคุณอยู่บนโทรศัพท์เครื่องนี้ และเข้ารหัสไว้',
-  'privacyPage.keep': 'เก็บทั้งหมดไว้บนโทรศัพท์เครื่องนี้',
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
   'notify.quiet.soft':

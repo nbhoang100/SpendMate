@@ -2,8 +2,6 @@ import type { Entry } from './catalogue-types';
 import type { enBanks } from './en-banks';
 
 export const viBanks: { readonly [Key in keyof typeof enBanks]: Entry } = {
-  'banks.title': 'Ngân hàng và ví',
-  'banks.sub': 'Để SpendMate đọc được biên lai và mã QR của tụi nó. Chọn hết cái bạn dùng.',
   'banks.search': 'Tìm ngân hàng, ví',
   'banks.clear': 'Xoá tìm kiếm',
   'banks.suggested': 'Gợi ý cho bạn',

@@ -3,7 +3,6 @@ import type { enShareCards } from '../en-share-cards';
 
 export const deShareCards: { readonly [Key in keyof typeof enShareCards]: Entry } = {
   'shareCards.chip': 'Teilen',
-  'shareCards.chipSplit': 'Deine Aufteilung teilen',
   'shareCards.sheetTitle': 'Teilen',
   'shareCards.story': 'Story',
   'shareCards.post': 'Beitrag',
@@ -11,7 +10,6 @@ export const deShareCards: { readonly [Key in keyof typeof enShareCards]: Entry 
   'shareCards.hiddenSub': 'Verborgen: nur Anteile und Anzahlen',
   'shareCards.shownSub': 'Sichtbar: jeder Betrag auf der Karte',
   'shareCards.shareImage': 'Bild teilen',
-  'shareCards.streak.reveal': { one: '{count} Abend am Stück', other: '{count} Abende am Stück' },
   'shareCards.split.kicker': 'Meine Aufteilung · {month}',
   'shareCards.split.lead': 'Gehalt',
   'shareCards.split.jars': { one: ': {count} Glas', other: ': {count} Gläser' },

@@ -1,9 +1,5 @@
 import type { Catalogue } from '../catalogue-types';
 import { jaMaxCodes } from './max-codes';
-import { jaAsk } from './ask';
-import { jaAskActions } from './ask-actions';
-import { jaAskChat } from './ask-chat';
-import { jaAskLedger } from './ask-ledger';
 import { jaBackup } from './backup';
 import { jaBanks } from './banks';
 import { jaCaptureAlerts } from './capture-alerts';
@@ -15,12 +11,9 @@ import { jaCompanions } from './companions';
 import { jaDiary } from './diary';
 import { jaDuo } from './duo';
 import { jaExport } from './export';
-import { jaInsights } from './insights';
-import { jaInsightsHabits } from './insights-habits';
 import { jaIntents } from './intents';
 import { jaLooks } from './looks';
 import { jaMoneyIn } from './money-in';
-import { jaQuickAdd } from './quick-add';
 import { jaPotsClose } from './pots-close';
 import { jaPotsPlan } from './pots-plan';
 import { jaPots } from './pots';
@@ -37,10 +30,8 @@ import { jaShareCardsIncome } from './share-cards-income';
 import { jaSurfaces } from './surfaces';
 import { jaWidgets } from './widgets';
 import { jaToday } from './today';
-import { jaTogether } from './together';
 import { jaTravel } from './travel';
 import { jaWidgetsGuide } from './widgets-guide';
-import { jaYearBook } from './year-book';
 import { jaFirstCatch } from './first-catch';
 import { jaCaptureLog } from './capture-log';
 import { jaSettingsPages } from './settings-pages';
@@ -48,12 +39,9 @@ import { jaPhoto } from './photo';
 import { jaMoneyReaches } from './money-reaches';
 import { jaIncome } from './income';
 import { jaWork } from './work';
-import { jaRequests } from './requests';
-import { jaWorkYear } from './work-year';
 import { jaImport } from './import';
 import { jaOwed } from './owed';
 import { jaNotifications } from './notifications';
-import { jaFunnel } from './funnel';
 import { jaSeason } from './season';
 import { importSketchEnglish, importSketchMomo } from '../en-import';
 
@@ -66,7 +54,6 @@ export const ja: Catalogue = {
   ...jaMaxCodes,
   ...jaOnboarding,
   ...jaDiary,
-  ...jaYearBook,
   ...jaPlan,
   ...jaClose,
   ...jaToday,
@@ -75,14 +62,8 @@ export const ja: Catalogue = {
   ...jaBanks,
   ...jaLooks,
   ...jaCompanion,
-  ...jaInsights,
-  ...jaInsightsHabits,
   ...jaBackup,
   ...jaExport,
-  ...jaAsk,
-  ...jaAskLedger,
-  ...jaAskChat,
-  ...jaAskActions,
   ...jaPrivacyAi,
   ...jaNative,
   ...jaSharing,
@@ -94,14 +75,12 @@ export const ja: Catalogue = {
   ...jaCaptureAlerts,
   ...jaSurfaces,
   ...jaWidgets,
-  ...jaTogether,
   ...jaReceiptEmail,
   ...jaTravel,
   ...jaCompanions,
   ...jaWidgetsGuide,
   ...jaDuo,
   ...jaMoneyIn,
-  ...jaQuickAdd,
   ...jaPotsClose,
   ...jaPotsPlan,
   ...jaPots,
@@ -112,14 +91,11 @@ export const ja: Catalogue = {
   ...jaMoneyReaches,
   ...jaIncome,
   ...jaWork,
-  ...jaRequests,
-  ...jaWorkYear,
   ...jaImport,
   ...jaOwed,
   ...importSketchMomo,
   ...jaSeason,
   ...jaNotifications,
-  ...jaFunnel,
   ...jaV2,
 };
 
@@ -128,16 +104,10 @@ export const ja: Catalogue = {
  * beyond the list every language shares.
  */
 export const jaSameAsEnglish: readonly string[] = [
-  'work-{year}.csv',
-  'work-costs-{year}.csv',
   ...importSketchEnglish,
   'App',
-  'From',
   'Log to 6pm',
   'QR',
-  'iCloud · {when}',
-  'you@at6pm.app',
-  '{who} · {day}',
   '— SpendMate',
   '≈ {amount}',
 ];

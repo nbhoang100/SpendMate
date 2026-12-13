@@ -1,7 +1,6 @@
 /** Export: the Settings row, the CSV file's header row and its words, and what can go wrong. */
 export const enExport = {
   'export.title': 'Export',
-  'export.row.value': 'CSV · Sheets',
   'export.empty': 'Nothing to export yet. Add a spend first.',
   'export.failed': 'Couldn’t make the file. Try again.',
 
@@ -12,7 +11,6 @@ export const enExport = {
   'export.csv.amount': 'Amount ({code})',
   'export.csv.status': 'Status',
   'export.csv.source': 'Source',
-  'export.csv.wallet': 'Wallet',
   'export.csv.note': 'Note',
   'export.csv.detail': 'Details',
   'export.csv.forWork': 'For work',

@@ -88,7 +88,6 @@ export const viCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.walk.ios.now': 'bây giờ',
   'capture.walk.test.alertRow': 'Thông báo ngân hàng · chờ duyệt',
 
-
   'capture.backTap.name': 'Chạm vào mặt sau',
   'capture.backTap.sub': 'Gõ hai lần vào mặt sau iPhone để ghi khoản chi',
   'capture.backTap.headline': 'Gõ hai lần sau lưng máy, Thêm nhanh mở ngay.',
@@ -110,10 +109,6 @@ export const viCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
     'Cho SpendMate chạy nền để thông báo vẫn về khi điện thoại ngủ. Một số máy gọi mục này là Tự khởi động hoặc Hoạt động nền.',
   'capture.alerts.keepRunningChip': 'Pin → SpendMate',
   'capture.alerts.keepRunningOpen': 'Mở cài đặt pin',
-  'capture.alerts.paused.title': 'Thông báo ngân hàng đang tạm dừng',
-  'capture.alerts.paused.body':
-    'SpendMate không xem được thông báo của bạn. Bật lại quyền truy cập để các khoản tự ghi như trước.',
-  'capture.alerts.paused.action': 'Bật lại quyền truy cập',
   'capture.alerts.steps.headline': 'Chi tiêu tự ghi lại từ thông báo ngân hàng.',
   'capture.alerts.steps.addTitle': 'Thêm phím tắt',
   'capture.alerts.steps.addLine': 'Khi phím tắt mở ra, chạm Thêm phím tắt.',

@@ -24,7 +24,6 @@ export const viSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.offer.daily': 'Mỗi ngày đến {festival}',
   'season.offer.start': 'Bắt đầu hũ {festival}',
 
-  'season.bonus.kicker': 'TIỀN VÀO',
   'season.bonus.title': 'Thưởng {festival} của bạn hả?',
   'season.bonus.slipJar': 'Hũ {festival}',
   'season.bonus.jarFull': 'Hũ {festival} · đầy',
@@ -36,25 +35,4 @@ export const viSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.bonus.yes': 'Đúng, chia vậy đi',
   'season.bonus.yesAll': 'Đúng, bỏ vào hũ',
   'season.bonus.save': 'Để dành {amount}',
-
-  'season.quick.keypad': 'Bàn phím',
-  'season.quick.voice': 'Giọng nói',
-  'season.quick.given': 'Mừng',
-  'season.quick.received': 'Được lì xì',
-  'season.quick.count': { other: '{count} bao × {each}' },
-  'season.quick.total': '= {amount}',
-  'season.quick.fromJar': 'Từ hũ {festival}',
-  'season.quick.jarLeft': '{from} → còn {to}',
-  'season.quick.counts': 'Tính vào hôm nay',
-  'season.quick.countsSub': 'Chưa có hũ {festival} để lấy ra',
-  'season.quick.saved': 'Để dành cho tương lai',
-  'season.quick.savedSub': 'Gợi ý. Không làm tăng con số hôm nay.',
-  'season.quick.keep': 'Ghi lại',
-  'season.quick.less': 'Bớt một bao',
-  'season.quick.more': 'Thêm một bao',
-  'season.quick.merchant': { other: '{name} · {count} bao' },
-
-  'season.kicker.countdown': { other: 'Còn {count} ngày nữa là {festival}' },
-  'season.kicker.holiday': 'Mùng {day} {festival}',
-  'season.card.saved': 'Gợi ý: để dành cho tương lai',
 } as const;

@@ -26,7 +26,6 @@ export const thSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.offer.daily': 'ทุกวันจนถึง{festival}',
   'season.offer.start': 'เริ่มกระปุก{festival}',
 
-  'season.bonus.kicker': 'เงินเข้า',
   'season.bonus.title': 'โบนัส{festival}ของคุณใช่ไหม?',
   'season.bonus.slipJar': 'กระปุก{festival}',
   'season.bonus.jarFull': 'กระปุก{festival} · เต็ม',
@@ -38,25 +37,4 @@ export const thSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.bonus.yes': 'ใช่ แบ่งแบบนี้เลย',
   'season.bonus.yesAll': 'ใช่ ใส่กระปุกเลย',
   'season.bonus.save': 'เก็บ {amount} แทน',
-
-  'season.quick.keypad': 'แป้นตัวเลข',
-  'season.quick.voice': 'เสียง',
-  'season.quick.given': 'ให้ไป',
-  'season.quick.received': 'ได้รับ',
-  'season.quick.count': { other: '{count} ซอง × {each}' },
-  'season.quick.total': '= {amount}',
-  'season.quick.fromJar': 'จากกระปุก{festival}',
-  'season.quick.jarLeft': '{from} → เหลือ {to}',
-  'season.quick.counts': 'นับรวมวันนี้',
-  'season.quick.countsSub': 'ยังไม่มีกระปุก{festival}ให้หักออก',
-  'season.quick.saved': 'เก็บให้ตัวคุณในอนาคต',
-  'season.quick.savedSub': 'คำแนะนำ ยอดวันนี้จะไม่เพิ่มขึ้น',
-  'season.quick.keep': 'เก็บไว้',
-  'season.quick.less': 'ลดหนึ่งซอง',
-  'season.quick.more': 'เพิ่มอีกซอง',
-  'season.quick.merchant': { other: '{name} · {count} ซอง' },
-
-  'season.kicker.countdown': { other: 'อีก {count} วันถึง{festival}' },
-  'season.kicker.holiday': '{festival} วันที่ {day}',
-  'season.card.saved': 'แนะนำ: เก็บให้ตัวคุณในอนาคต',
 };

@@ -4,8 +4,6 @@ import type { enShareCardsIncome } from '../en-share-cards-income';
 // The work year's head reads "42 missions pour 9 clients, en un an.": the client count carries
 // its "pour", so it never reads word for word as the English.
 export const frShareCardsIncome: { readonly [Key in keyof typeof enShareCardsIncome]: Entry } = {
-  'shareCards.chipThanks': 'Envoyer un merci',
-
   'shareCards.covered.kicker': '{month} · ça tombe quand ça tombe',
   'shareCards.covered.title': '{landed} {covered}',
   'shareCards.covered.oneJob': 'Une mission payée.',
@@ -54,21 +52,6 @@ export const frShareCardsIncome: { readonly [Key in keyof typeof enShareCardsInc
   'shareCards.thanks.asked': 'Demandé le {date}',
   'shareCards.thanks.landed': 'Arrivé le {date} · {time}',
   'shareCards.thanks.paid': 'Payé',
-
-  'shareCards.workYear.kicker': '{year} · mon année de travail',
-  'shareCards.workYear.title': '{jobs} {clients}, en un an.',
-  'shareCards.workYear.jobs': { one: '{count} mission', other: '{count} missions' },
-  'shareCards.workYear.clients': { one: 'pour {count} client', other: 'pour {count} clients' },
-  'shareCards.workYear.titleOpen': {
-    one: '{count} jour d’ouverture, en un an.',
-    other: '{count} jours d’ouverture, en un an.',
-  },
-  'shareCards.workYear.busiest': 'Mois le plus chargé',
-  'shareCards.workYear.byCode': 'Payé par le code',
-  'shareCards.workYear.ofTotal': '{count} sur {total}',
-  'shareCards.workYear.quiet': 'Plus long calme',
-  'shareCards.workYear.quietDays': { one: '{count} jour', other: '{count} jours' },
-  'shareCards.workYear.in': 'Rentré',
 
   'companion.coveredCard.soft': '{count} jours calmes, et tout va bien.',
   'companion.coveredCard.cheeky': '{count} jours calmes. Toujours tranquille.',

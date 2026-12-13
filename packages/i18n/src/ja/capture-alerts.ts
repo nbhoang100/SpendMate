@@ -104,10 +104,6 @@ export const jaCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
     'SpendMateが動き続けられるようにすると、スマホがスリープ中でも通知が届きます。機種によっては「自動起動」や「バックグラウンドアクティビティ」という名前です。',
   'capture.alerts.keepRunningChip': 'バッテリー → SpendMate',
   'capture.alerts.keepRunningOpen': 'バッテリー設定を開く',
-  'capture.alerts.paused.title': '銀行の通知が止まっています',
-  'capture.alerts.paused.body':
-    'SpendMateが通知を読めません。アクセスを戻すと、支払いがまた自動で記録されます。',
-  'capture.alerts.paused.action': 'アクセスを戻す',
   'capture.alerts.steps.headline': '銀行の通知から、支出がひとりでに記録されます。',
   'capture.alerts.steps.addTitle': 'ショートカットを追加',
   'capture.alerts.steps.addLine': '開いたら「ショートカットを追加」をタップ。',

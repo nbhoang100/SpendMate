@@ -2,8 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enBanks } from '../en-banks';
 
 export const jaBanks: { readonly [Key in keyof typeof enBanks]: Entry } = {
-  'banks.title': '銀行とウォレット',
-  'banks.sub': 'SpendMateがレシートやQRコードを読めるように。使っているものを全部選んでください。',
   'banks.search': '銀行・ウォレットを検索',
   'banks.clear': '検索をクリア',
   'banks.suggested': 'おすすめ',

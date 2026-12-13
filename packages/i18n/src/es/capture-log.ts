@@ -6,7 +6,6 @@ export const esCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry 
   'captureLog.off': 'Cada captura, paso a paso',
   'captureLog.on': 'Activado desde el {date} · 14 días, solo en este móvil',
   'captureLog.confirmOff': '¿Desactivar y borrar el registro?',
-  'captureLog.private': 'Contado aquí. Nada sale, salvo que envíes el registro.',
   'captureLog.send': 'Enviar el registro',
   'captureLog.sendNote':
     'Incluye las palabras que envió tu banco, también nombres e importes. Tú eliges quién lo recibe.',
@@ -45,8 +44,6 @@ export const esCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry 
   'captureLog.step.failedNone': 'FALLIDO · NADA QUE ANULAR',
   'captureLog.step.reversal': 'REVERTIDO · ANULA EL DE LAS {time}',
   'captureLog.step.reversalNone': 'REVERTIDO · NADA ENCONTRADO',
-  'diary.voided.failed': 'NO SE COMPLETÓ',
-  'diary.voided.reversal': 'REVERTIDO',
   'twin.ask': '¿Es el mismo que tu gasto de {amount} a las {time}?',
   'twin.same': 'Es el mismo',
   'twin.no': 'No',

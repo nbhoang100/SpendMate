@@ -19,8 +19,6 @@ export const thSurfaces: { readonly [Key in keyof typeof enSurfaces]: Entry } = 
   'surfaces.activity.waiting': 'กำลังรอ · แตะเมื่อจ่ายแล้ว',
   'surfaces.activity.to': '{amount} ให้ {merchant}',
   'surfaces.activity.toMerchant': 'ให้ {merchant}',
-  'surfaces.activity.toMerchantBank': 'ให้ {merchant} · เปิด {bank} แล้ว',
-  'surfaces.activity.waitingBank': 'กำลังรอ · {bank}',
   'surfaces.activity.paid': 'จ่ายแล้ว',
   'surfaces.context.today': 'วันนี้',
   'surfaces.context.yesterday': 'เมื่อวาน',

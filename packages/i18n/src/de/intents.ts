@@ -4,12 +4,9 @@ import type { enIntents } from '../en-intents';
 // iPhone labels follow German iOS (Kurzbefehle, Sperrbildschirm, Aktionstaste) and sit in „ “ in steps.
 // “Log to 6pm” is the shortcut’s own name and stays as it is.
 export const deIntents: { readonly [Key in keyof typeof enIntents]: Entry } = {
-  'capture.settings.title': 'Wie Ausgaben erwischt werden',
   'capture.settings.summary': '{on} von {total} an',
   'capture.status.on': 'An',
   'capture.status.off': 'Aus',
-  'capture.settings.widgets': 'Widgets',
-  'capture.settings.widgetsValue': 'Home & Sperrbildschirm',
   'capture.last': 'Zuletzt: {name} · {time}',
 
   'capture.guide.back': 'Einstellungen',

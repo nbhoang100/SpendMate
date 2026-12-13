@@ -7,7 +7,6 @@ export const enCaptureLog = {
   'captureLog.off': 'Every catch, step by step',
   'captureLog.on': 'On since {date} · 14 days, this phone only',
   'captureLog.confirmOff': 'Turn off and clear the log?',
-  'captureLog.private': 'Counted here. Nothing leaves unless you send the log.',
   'captureLog.send': 'Send the log',
   'captureLog.sendNote':
     'It holds the words your bank sent, names and amounts too. You pick who gets it.',
@@ -46,8 +45,6 @@ export const enCaptureLog = {
   'captureLog.step.failedNone': 'FAILED · NOTHING TO VOID',
   'captureLog.step.reversal': 'REVERSED · VOIDS THE ONE AT {time}',
   'captureLog.step.reversalNone': 'REVERSED · NOTHING FOUND',
-  'diary.voided.failed': 'DIDN’T GO THROUGH',
-  'diary.voided.reversal': 'REVERSED',
   'twin.ask': 'Same as your {amount} at {time}?',
   'twin.same': 'Same',
   'twin.no': 'No',

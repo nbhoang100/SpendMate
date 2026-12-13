@@ -5,7 +5,6 @@
  */
 export const enShareCards = {
   'shareCards.chip': 'Share',
-  'shareCards.chipSplit': 'Share your split',
   'shareCards.sheetTitle': 'Share',
   'shareCards.story': 'Story',
   'shareCards.post': 'Post',
@@ -13,10 +12,6 @@ export const enShareCards = {
   'shareCards.hiddenSub': 'Hidden: only shares and counts',
   'shareCards.shownSub': 'Shown: every amount on the card',
   'shareCards.shareImage': 'Share image',
-  'shareCards.streak.reveal': {
-    one: '{count} evening in a row',
-    other: '{count} evenings in a row',
-  },
   'shareCards.split.kicker': 'My split · {month}',
   'shareCards.split.lead': 'Pay',
   'shareCards.split.jars': { one: ': {count} jar', other: ': {count} jars' },

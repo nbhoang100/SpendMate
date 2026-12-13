@@ -2,10 +2,8 @@ import type { Entry } from '../catalogue-types';
 import type { enPhoto } from '../en-photo';
 
 export const idPhoto: { readonly [Key in keyof typeof enPhoto]: Entry } = {
-  'photo.empty': 'Belum ada foto',
   'photo.previous': 'Foto sebelumnya',
   'photo.next': 'Foto berikutnya',
-  'photo.kept': 'Ada foto',
   'photo.slot': 'FOTO',
   'photo.add': 'Tambah foto',
   'photo.open': 'Buka foto',
@@ -18,16 +16,6 @@ export const idPhoto: { readonly [Key in keyof typeof enPhoto]: Entry } = {
   'photo.removed': 'Foto dilepas. Pengeluarannya tetap ada.',
   'photo.stamp.top': 'DISIMPAN',
   'photo.stamp.bottom': 'DI HP INI SAJA',
-  'photo.clipOne': 'JEPIT FOTO',
   'photo.cameraOff': 'Kamera untuk SpendMate mati. Nyalakan di Pengaturan.',
   'photo.failed': 'Foto itu tidak bisa disimpan.',
-  'photo.menu.title': "Foto",
-  'photo.menu.hint': "Pilih cara menambahkan transaksi",
-  'photo.menu.camera': "Ambil foto pengeluaran",
-  'photo.menu.cameraHint': "Catat pengeluaran dengan foto",
-  'photo.menu.qr': "Pindai VietQR",
-  'photo.menu.qrHint': "Pindai kode QR bank",
-  'photo.menu.library': "Pilih dari galeri",
-  'photo.menu.libraryHint': "Tambahkan foto dari perangkat",
-  'photo.menu.cancel': "Batal",
 };

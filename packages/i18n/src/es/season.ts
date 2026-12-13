@@ -33,7 +33,6 @@ export const esSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.offer.daily': 'Cada día hasta {festival}',
   'season.offer.start': 'Empezar la hucha de {festival}',
 
-  'season.bonus.kicker': 'DINERO QUE ENTRA',
   'season.bonus.title': '¿Tu paga extra de {festival}?',
   'season.bonus.slipJar': 'Hucha de {festival}',
   'season.bonus.jarFull': 'Hucha de {festival} · llena',
@@ -45,34 +44,4 @@ export const esSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.bonus.yes': 'Sí, repártelo así',
   'season.bonus.yesAll': 'Sí, a la hucha',
   'season.bonus.save': 'Mejor guardar {amount}',
-
-  'season.quick.keypad': 'Teclado',
-  'season.quick.voice': 'Voz',
-  'season.quick.given': 'Dado',
-  'season.quick.received': 'Recibido',
-  'season.quick.count': {
-    one: '1 sobre × {each}',
-    other: '{count} sobres × {each}',
-  },
-  'season.quick.total': '= {amount}',
-  'season.quick.fromJar': 'De la hucha de {festival}',
-  'season.quick.jarLeft': '{from} → quedan {to}',
-  'season.quick.counts': 'Cuenta para hoy',
-  'season.quick.countsSub': 'No hay hucha de {festival} de la que sacarlo',
-  'season.quick.saved': 'Para tu yo del futuro',
-  'season.quick.savedSub': 'Sugerido. No sube el número del día.',
-  'season.quick.keep': 'Guardar',
-  'season.quick.less': 'Un sobre menos',
-  'season.quick.more': 'Un sobre más',
-  'season.quick.merchant': {
-    one: '{name} · 1 sobre',
-    other: '{name} · {count} sobres',
-  },
-
-  'season.kicker.countdown': {
-    one: 'Falta 1 día para {festival}',
-    other: 'Faltan {count} días para {festival}',
-  },
-  'season.kicker.holiday': '{festival}, día {day}',
-  'season.card.saved': 'Sugerido: guárdalo para tu yo del futuro',
 };

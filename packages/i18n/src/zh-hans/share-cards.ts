@@ -3,7 +3,6 @@ import type { enShareCards } from '../en-share-cards';
 
 export const zhHansShareCards: { readonly [Key in keyof typeof enShareCards]: Entry } = {
   'shareCards.chip': '分享',
-  'shareCards.chipSplit': '分享你的分配',
   'shareCards.sheetTitle': '分享',
   'shareCards.story': '快拍',
   'shareCards.post': '帖子',
@@ -11,7 +10,6 @@ export const zhHansShareCards: { readonly [Key in keyof typeof enShareCards]: En
   'shareCards.hiddenSub': '已隐藏：只显示比例和次数',
   'shareCards.shownSub': '已显示：卡片上的每个金额',
   'shareCards.shareImage': '分享图片',
-  'shareCards.streak.reveal': { other: '连续{count}个晚上' },
   'shareCards.split.kicker': '我的分配 · {month}',
   'shareCards.split.lead': '工资',
   'shareCards.split.jars': { other: '：{count}个存钱罐' },

@@ -4,12 +4,9 @@ import type { enIntents } from '../en-intents';
 // iOS names are the Japanese iPhone's own (ショートカット, ロック画面, アクションボタン). The shared
 // shortcut keeps its name “Log to 6pm”.
 export const jaIntents: { readonly [Key in keyof typeof enIntents]: Entry } = {
-  'capture.settings.title': '支出をキャッチする方法',
   'capture.settings.summary': '{total}個中{on}個がオン',
   'capture.status.on': 'オン',
   'capture.status.off': 'オフ',
-  'capture.settings.widgets': 'ウィジェット',
-  'capture.settings.widgetsValue': 'ホーム画面とロック画面',
   'capture.last': '最新：{name} · {time}',
 
   'capture.guide.back': '設定',

@@ -2,8 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enBanks } from '../en-banks';
 
 export const esBanks: { readonly [Key in keyof typeof enBanks]: Entry } = {
-  'banks.title': 'Bancos y monederos',
-  'banks.sub': 'Así SpendMate reconoce sus tickets y sus códigos QR. Elige todos los que uses.',
   'banks.search': 'Busca bancos y monederos',
   'banks.clear': 'Borrar búsqueda',
   'banks.suggested': 'Sugeridos para ti',

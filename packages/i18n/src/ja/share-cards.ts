@@ -3,7 +3,6 @@ import type { enShareCards } from '../en-share-cards';
 
 export const jaShareCards: { readonly [Key in keyof typeof enShareCards]: Entry } = {
   'shareCards.chip': '共有',
-  'shareCards.chipSplit': 'わたしの分け方を共有',
   'shareCards.sheetTitle': '共有',
   'shareCards.story': 'ストーリー',
   'shareCards.post': '投稿',
@@ -11,7 +10,6 @@ export const jaShareCards: { readonly [Key in keyof typeof enShareCards]: Entry 
   'shareCards.hiddenSub': '非表示：割合と回数だけ',
   'shareCards.shownSub': '表示：カードのすべての金額',
   'shareCards.shareImage': '画像を共有',
-  'shareCards.streak.reveal': { other: '{count}晩連続' },
   'shareCards.split.kicker': 'わたしの分け方 · {month}',
   'shareCards.split.lead': '給料',
   'shareCards.split.jars': { other: '：貯金びん{count}個' },

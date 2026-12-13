@@ -2,12 +2,9 @@ import type { Entry } from './catalogue-types';
 import type { enIntents } from './en-intents';
 
 export const viIntents: { readonly [Key in keyof typeof enIntents]: Entry } = {
-  'capture.settings.title': 'Cách SpendMate bắt khoản chi',
   'capture.settings.summary': '{on}/{total} đang bật',
   'capture.status.on': 'Bật',
   'capture.status.off': 'Tắt',
-  'capture.settings.widgets': 'Tiện ích',
-  'capture.settings.widgetsValue': 'Màn hình chính & khoá',
   'capture.last': 'Gần nhất: {name} · {time}',
 
   'capture.guide.back': 'Cài đặt',

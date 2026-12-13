@@ -1,24 +1,4 @@
 import type { Entry } from './catalogue-types';
 import type { enQuickAdd } from './en-quick-add';
 
-export const viQuickAdd: { readonly [Key in keyof typeof enQuickAdd]: Entry } = {
-  'quick.face.out': 'Đã chi',
-  'quick.face.in': 'Nhận tiền',
-  'quick.tool.photo': 'Kẹp ảnh',
-  'quick.tool.split': 'Chia',
-  'quick.tool.jar': 'Từ hũ',
-  'quick.tool.noJar': 'Không lấy từ hũ',
-  'quick.todayStays': 'HÔM NAY CÒN {amount}',
-  'quick.in.ticket': 'SpendMate · Tiền vào',
-  'quick.in.whoFrom': 'Ai trả',
-  'quick.in.name': 'Tên',
-  'quick.in.who': 'Tiền của ai?',
-  'quick.in.into': 'Vào ví',
-  'quick.in.days': 'Vào các ngày',
-  'quick.in.daysLast': 'Vào các ngày, như lần trước',
-  'quick.in.jarLast': 'Vào {jar}, như lần trước',
-  'quick.in.pay': 'Tiền lương',
-  'quick.in.payLast': 'Tiền lương, như lần trước',
-  'quick.in.landing': { other: '+{count} NGÀY · ĐỦ ĐẾN {date}' },
-  'quick.in.work': 'VIỆC',
-};
+export const viQuickAdd: { readonly [Key in keyof typeof enQuickAdd]: Entry } = {};

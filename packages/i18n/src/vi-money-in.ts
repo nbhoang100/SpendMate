@@ -4,24 +4,16 @@ import type { enMoneyIn } from './en-money-in';
 // A jar is a "hũ"; Future you is "Tương lai" (see vi-pots.ts).
 export const viMoneyIn: { readonly [Key in keyof typeof enMoneyIn]: Entry } = {
   'moneyIn.name': 'Tiền vào',
-  'moneyIn.hint': 'Phải để chia đều · lên để để dành',
-  'moneyIn.hintNoSave': 'Phải để chia đều · xuống nếu không phải của bạn',
   'moneyIn.card.asIs': 'NGÀY MAI NHƯ CŨ',
   'moneyIn.card.spread': { other: 'CHIA ĐỀU {count} NGÀY' },
   'moneyIn.stamp.spread': 'CHIA ĐỀU',
   'moneyIn.stamp.futureYou': 'ĐỂ DÀNH',
-  'moneyIn.btn.spread': 'Chia đều',
-  'moneyIn.btn.futureYou': 'Tương lai',
   'moneyIn.undoSpread': 'Đã chia đều {name}',
   'moneyIn.undoSaved': 'Đã để dành {name}',
   'moneyIn.pill': 'TƯƠNG LAI',
 
-  'moneyIn.extra.kicker': '{date} · NGÀY LƯƠNG',
-  'moneyIn.extra.title': 'Lương về nhiều hơn rồi',
   'moneyIn.extra.category': 'Phần dư ngày lương',
   'moneyIn.extra.counted': '{amount} được tính là lương',
-  'moneyIn.extra.plan': 'Tháng nào cũng vậy?',
-  'moneyIn.extra.planTo': 'Đổi thành {amount}',
 
   'moneyIn.pay.title': 'Đây là lương của bạn?',
   'moneyIn.pay.sub':
@@ -49,7 +41,6 @@ export const viMoneyIn: { readonly [Key in keyof typeof enMoneyIn]: Entry } = {
   'moneyIn.remembered.sub': 'Lần trước tiền từ {from} đã đi đúng như vậy.',
   'moneyIn.remembered.subNoName': 'Lần trước khoản này đã đi đúng như vậy.',
   'moneyIn.remembered.yes': 'Ừ, như lần trước',
-  'moneyIn.remembered.line': 'NHƯ LẦN TRƯỚC',
 
   'moneyIn.goesTo.label': 'Để vào đâu',
   'moneyIn.goesTo.spread': 'Chia đều',
@@ -66,12 +57,6 @@ export const viMoneyIn: { readonly [Key in keyof typeof enMoneyIn]: Entry } = {
   'moneyIn.goesTo.effectPayback': 'Con số giữ nguyên.',
   'moneyIn.goesTo.done': 'Xong',
 
-  'moneyIn.diary.spread': 'CHIA ĐỀU · +{amount} MỖI NGÀY',
-  'moneyIn.diary.saved': 'ĐỂ DÀNH · {pot}',
-  'moneyIn.diary.pay': 'LƯƠNG',
-  'moneyIn.diary.refund': 'HOÀN TIỀN',
-  'moneyIn.diary.payback': 'TRẢ LẠI',
-  'moneyIn.diary.back': 'HOÀN {date}',
   'moneyIn.row.tag': 'Tiền vào',
 
   'plan.month.countOn': 'Khoản chắc chắn có',

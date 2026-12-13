@@ -89,7 +89,6 @@ export const enCaptureAlerts = {
   'capture.walk.ios.now': 'now',
   'capture.walk.test.alertRow': 'Bank alert · to review',
 
-
   'capture.backTap.name': 'Back Tap',
   'capture.backTap.sub': 'Tap the back of your iPhone twice to log a spend',
   'capture.backTap.headline': 'Two taps on the back, and Quick add is open.',
@@ -111,10 +110,6 @@ export const enCaptureAlerts = {
     'Let SpendMate keep running, so alerts still arrive while your phone sleeps. Some phones call this Autostart or Background activity.',
   'capture.alerts.keepRunningChip': 'Battery → SpendMate',
   'capture.alerts.keepRunningOpen': 'Open battery settings',
-  'capture.alerts.paused.title': 'Bank alerts are paused',
-  'capture.alerts.paused.body':
-    'SpendMate can’t see your notifications. Turn access back on and your payments log themselves again.',
-  'capture.alerts.paused.action': 'Turn access back on',
   // The iPhone guide in three steps: add the shortcut, turn Automation on, send a test.
   'capture.alerts.steps.headline': 'Your spending logs itself from your bank’s alerts.',
   'capture.alerts.steps.addTitle': 'Add the shortcut',

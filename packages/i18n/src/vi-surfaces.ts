@@ -19,8 +19,6 @@ export const viSurfaces: { readonly [Key in keyof typeof enSurfaces]: Entry } = 
   'surfaces.activity.waiting': 'Đang chờ · bấm khi đã trả',
   'surfaces.activity.to': '{amount} cho {merchant}',
   'surfaces.activity.toMerchant': 'cho {merchant}',
-  'surfaces.activity.toMerchantBank': 'cho {merchant} · đã mở {bank}',
-  'surfaces.activity.waitingBank': 'Đang chờ · {bank}',
   'surfaces.activity.paid': 'Đã trả',
   'surfaces.context.today': 'Hôm nay',
   'surfaces.context.yesterday': 'Hôm qua',

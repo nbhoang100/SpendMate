@@ -104,10 +104,6 @@ export const thCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
     'ให้ SpendMate ทำงานต่อไปได้ การแจ้งเตือนจะยังเข้ามาแม้โทรศัพท์พักหน้าจอ บางเครื่องเรียกว่า เริ่มอัตโนมัติ หรือ กิจกรรมเบื้องหลัง',
   'capture.alerts.keepRunningChip': 'แบตเตอรี่ → SpendMate',
   'capture.alerts.keepRunningOpen': 'เปิดการตั้งค่าแบตเตอรี่',
-  'capture.alerts.paused.title': 'แจ้งเตือนธนาคารหยุดชั่วคราว',
-  'capture.alerts.paused.body':
-    'SpendMate มองไม่เห็นการแจ้งเตือนของคุณ เปิดสิทธิ์เข้าถึงอีกครั้ง แล้วรายการจ่ายจะบันทึกเองเหมือนเดิม',
-  'capture.alerts.paused.action': 'เปิดสิทธิ์อีกครั้ง',
   'capture.alerts.steps.headline': 'รายจ่ายของคุณจดเองจากแจ้งเตือนธนาคาร',
   'capture.alerts.steps.addTitle': 'เพิ่มคำสั่งลัด',
   'capture.alerts.steps.addLine': 'เมื่อเปิดขึ้นมา แตะ เพิ่มคำสั่งลัด',

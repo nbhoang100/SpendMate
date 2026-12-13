@@ -1,11 +1,8 @@
 /** Shortcuts, the Wallet automation and Control Center controls. */
 export const enIntents = {
-  'capture.settings.title': 'How spending gets caught',
   'capture.settings.summary': '{on} of {total} on',
   'capture.status.on': 'On',
   'capture.status.off': 'Off',
-  'capture.settings.widgets': 'Widgets',
-  'capture.settings.widgetsValue': 'Home & Lock',
   'capture.last': 'Last: {name} · {time}',
 
   'capture.guide.back': 'Settings',

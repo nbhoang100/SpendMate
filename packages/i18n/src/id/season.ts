@@ -26,7 +26,6 @@ export const idSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.offer.daily': 'Tiap hari sampai {festival}',
   'season.offer.start': 'Mulai celengan {festival}',
 
-  'season.bonus.kicker': 'UANG MASUK',
   'season.bonus.title': 'Bonus {festival}-mu?',
   'season.bonus.slipJar': 'Celengan {festival}',
   'season.bonus.jarFull': 'Celengan {festival} · penuh',
@@ -38,25 +37,4 @@ export const idSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.bonus.yes': 'Ya, bagi seperti itu',
   'season.bonus.yesAll': 'Ya, masuk celengan',
   'season.bonus.save': 'Simpan {amount} saja',
-
-  'season.quick.keypad': 'Papan angka',
-  'season.quick.voice': 'Suara',
-  'season.quick.given': 'Memberi',
-  'season.quick.received': 'Menerima',
-  'season.quick.count': { other: '{count} amplop × {each}' },
-  'season.quick.total': '= {amount}',
-  'season.quick.fromJar': 'Dari celengan {festival}',
-  'season.quick.jarLeft': '{from} → sisa {to}',
-  'season.quick.counts': 'Dihitung hari ini',
-  'season.quick.countsSub': 'Belum ada celengan {festival} untuk diambil',
-  'season.quick.saved': 'Untuk kamu di masa depan',
-  'season.quick.savedSub': 'Saran. Tidak menaikkan angka hari ini.',
-  'season.quick.keep': 'Simpan',
-  'season.quick.less': 'Kurangi satu amplop',
-  'season.quick.more': 'Tambah satu amplop',
-  'season.quick.merchant': { other: '{name} · {count} amplop' },
-
-  'season.kicker.countdown': { other: '{count} hari lagi {festival}' },
-  'season.kicker.holiday': '{festival}, hari ke-{day}',
-  'season.card.saved': 'Saran: simpan untuk kamu di masa depan',
 };

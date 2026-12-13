@@ -20,8 +20,6 @@ export const idSurfaces: { readonly [Key in keyof typeof enSurfaces]: Entry } = 
   'surfaces.activity.waiting': 'Menunggu · ketuk kalau sudah bayar',
   'surfaces.activity.to': '{amount} ke {merchant}',
   'surfaces.activity.toMerchant': 'ke {merchant}',
-  'surfaces.activity.toMerchantBank': 'ke {merchant} · {bank} dibuka',
-  'surfaces.activity.waitingBank': 'Menunggu · {bank}',
   'surfaces.activity.paid': 'Dibayar',
   'surfaces.context.today': 'Hari ini',
   'surfaces.context.yesterday': 'Kemarin',

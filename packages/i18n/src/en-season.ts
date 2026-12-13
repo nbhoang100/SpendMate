@@ -36,7 +36,6 @@ export const enSeason = {
   'season.offer.daily': 'Each day until {festival}',
   'season.offer.start': 'Start the {festival} jar',
 
-  'season.bonus.kicker': 'MONEY IN',
   'season.bonus.title': 'Your {festival} bonus?',
   'season.bonus.slipJar': '{festival} jar',
   'season.bonus.jarFull': '{festival} jar · full',
@@ -48,34 +47,4 @@ export const enSeason = {
   'season.bonus.yes': 'Yes, split it like that',
   'season.bonus.yesAll': 'Yes, into the jar',
   'season.bonus.save': 'Save the {amount} instead',
-
-  'season.quick.keypad': 'Keypad',
-  'season.quick.voice': 'Voice',
-  'season.quick.given': 'Given',
-  'season.quick.received': 'Received',
-  'season.quick.count': {
-    one: '1 envelope × {each}',
-    other: '{count} envelopes × {each}',
-  },
-  'season.quick.total': '= {amount}',
-  'season.quick.fromJar': 'From the {festival} jar',
-  'season.quick.jarLeft': '{from} → {to} left',
-  'season.quick.counts': 'Counts today',
-  'season.quick.countsSub': 'No {festival} jar to take it from',
-  'season.quick.saved': 'Saved for Future you',
-  'season.quick.savedSub': 'Suggested. Won’t raise today’s number.',
-  'season.quick.keep': 'Keep it',
-  'season.quick.less': 'One envelope fewer',
-  'season.quick.more': 'One more envelope',
-  'season.quick.merchant': {
-    one: '{name} · 1 envelope',
-    other: '{name} · {count} envelopes',
-  },
-
-  'season.kicker.countdown': {
-    one: '1 day to {festival}',
-    other: '{count} days to {festival}',
-  },
-  'season.kicker.holiday': '{festival}, day {day}',
-  'season.card.saved': 'Suggested: save it for Future you',
 } as const;

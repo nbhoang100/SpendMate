@@ -4,12 +4,9 @@ import type { enIntents } from '../en-intents';
 // iOS names as the French iPhone shows them: Raccourcis, Cartes, écran verrouillé, bouton Action.
 // "Log to 6pm" is the shared shortcut's own name and stays as it is.
 export const frIntents: { readonly [Key in keyof typeof enIntents]: Entry } = {
-  'capture.settings.title': 'Comment tes dépenses sont repérées',
   'capture.settings.summary': '{on} sur {total} activés',
   'capture.status.on': 'Activé',
   'capture.status.off': 'Désactivé',
-  'capture.settings.widgets': 'Widgets',
-  'capture.settings.widgetsValue': 'Accueil & verrouillage',
   'capture.last': 'Dernier : {name} · {time}',
 
   'capture.guide.back': 'Réglages',

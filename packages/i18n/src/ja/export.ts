@@ -3,7 +3,6 @@ import type { enExport } from '../en-export';
 
 export const jaExport: { readonly [Key in keyof typeof enExport]: Entry } = {
   'export.title': 'エクスポート',
-  'export.row.value': 'CSV · Sheets',
   'export.empty': 'まだエクスポートするものがありません。まず支出を追加してください。',
   'export.failed': 'ファイルを作成できませんでした。もう一度お試しください。',
 
@@ -14,7 +13,6 @@ export const jaExport: { readonly [Key in keyof typeof enExport]: Entry } = {
   'export.csv.amount': '金額（{code}）',
   'export.csv.status': '状態',
   'export.csv.source': '入力元',
-  'export.csv.wallet': '支払い方法',
   'export.csv.note': 'メモ',
   'export.csv.detail': '詳細',
   'export.csv.forWork': '仕事用',

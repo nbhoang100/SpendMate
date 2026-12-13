@@ -20,8 +20,6 @@ export const koSurfaces: { readonly [Key in keyof typeof enSurfaces]: Entry } = 
   'surfaces.activity.waiting': '대기 중 · 결제하면 탭',
   'surfaces.activity.to': '{merchant}에 {amount}',
   'surfaces.activity.toMerchant': '받는 곳: {merchant}',
-  'surfaces.activity.toMerchantBank': '받는 곳: {merchant} · {bank} 열림',
-  'surfaces.activity.waitingBank': '대기 중 · {bank}',
   'surfaces.activity.paid': '결제 완료',
   'surfaces.context.today': '오늘',
   'surfaces.context.yesterday': '어제',

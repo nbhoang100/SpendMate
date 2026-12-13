@@ -2,10 +2,8 @@ import type { Entry } from '../catalogue-types';
 import type { enPhoto } from '../en-photo';
 
 export const thPhoto: { readonly [Key in keyof typeof enPhoto]: Entry } = {
-  'photo.empty': 'ยังไม่มีรูปภาพ',
   'photo.previous': 'รูปก่อนหน้า',
   'photo.next': 'รูปถัดไป',
-  'photo.kept': 'มีรูปแนบ',
   'photo.slot': 'รูป',
   'photo.add': 'เพิ่มรูป',
   'photo.open': 'เปิดรูป',
@@ -18,16 +16,6 @@ export const thPhoto: { readonly [Key in keyof typeof enPhoto]: Entry } = {
   'photo.removed': 'เอารูปออกแล้ว รายจ่ายยังอยู่',
   'photo.stamp.top': 'เก็บไว้',
   'photo.stamp.bottom': 'ในเครื่องนี้เท่านั้น',
-  'photo.clipOne': 'หนีบรูป',
   'photo.cameraOff': 'กล้องของ SpendMate ปิดอยู่ เปิดได้ในการตั้งค่า',
   'photo.failed': 'เก็บรูปนี้ไม่ได้',
-  'photo.menu.title': "ถ่ายภาพ",
-  'photo.menu.hint': "เลือกวิธีเพิ่มรายการ",
-  'photo.menu.camera': "ถ่ายภาพรายจ่าย",
-  'photo.menu.cameraHint': "บันทึกรายจ่ายด้วยภาพถ่าย",
-  'photo.menu.qr': "สแกน VietQR",
-  'photo.menu.qrHint': "สแกนคิวอาร์โค้ดธนาคาร",
-  'photo.menu.library': "เลือกจากคลังภาพ",
-  'photo.menu.libraryHint': "เพิ่มภาพที่มีอยู่ในโทรศัพท์",
-  'photo.menu.cancel': "ยกเลิก",
 };

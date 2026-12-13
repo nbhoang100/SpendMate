@@ -16,7 +16,6 @@ export const frPots: { readonly [Key in keyof typeof enPots]: Entry } = {
   'pots.list.eachAlone': 'À chaque paie',
   'pots.list.byHand': 'Ajoute quand tu peux',
   'pots.list.byHandDate': 'Ajoute quand tu peux · {date}',
-  'pots.list.shared': 'Avec {name} · partagé',
   'pots.list.of': 'sur {amount}',
   'pots.state.paused': 'Pas ce mois-ci',
   'pots.state.pastDate': '{date} passé · {saved} sur {target}',
@@ -63,7 +62,6 @@ export const frPots: { readonly [Key in keyof typeof enPots]: Entry } = {
   'pots.new.noTarget': 'Sans objectif',
   'pots.new.byDate': 'Pour une date',
   'pots.new.eachPayday': 'À chaque paie',
-  'pots.new.each': 'à chaque paie',
   'pots.new.byDateLine': {
     one: '{amount} à chaque paie · {count} paie',
     other: '{amount} à chaque paie · {count} paies',

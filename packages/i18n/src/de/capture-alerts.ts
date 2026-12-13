@@ -105,10 +105,6 @@ export const deCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
     'Lass SpendMate weiterlaufen, damit Mitteilungen auch ankommen, während dein Handy schläft. Manche Handys nennen das Autostart oder Hintergrundaktivität.',
   'capture.alerts.keepRunningChip': 'Akku → SpendMate',
   'capture.alerts.keepRunningOpen': 'Akku-Einstellungen öffnen',
-  'capture.alerts.paused.title': 'Bankmitteilungen sind pausiert',
-  'capture.alerts.paused.body':
-    'SpendMate sieht deine Mitteilungen nicht mehr. Erlaub den Zugriff wieder, dann tragen sich deine Zahlungen wieder von selbst ein.',
-  'capture.alerts.paused.action': 'Zugriff wieder erlauben',
   'capture.alerts.steps.headline':
     'Deine Ausgaben tragen sich selbst ein, aus den Mitteilungen deiner Bank.',
   'capture.alerts.steps.addTitle': 'Kurzbefehl hinzufügen',

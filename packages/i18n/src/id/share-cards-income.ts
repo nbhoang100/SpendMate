@@ -2,8 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enShareCardsIncome } from '../en-share-cards-income';
 
 export const idShareCardsIncome: { readonly [Key in keyof typeof enShareCardsIncome]: Entry } = {
-  'shareCards.chipThanks': 'Kirim terima kasih',
-
   'shareCards.covered.kicker': '{month} · datang kapan saja',
   'shareCards.covered.title': '{landed} {covered}',
   'shareCards.covered.oneJob': 'Satu pekerjaan dibayar.',
@@ -43,18 +41,6 @@ export const idShareCardsIncome: { readonly [Key in keyof typeof enShareCardsInc
   'shareCards.thanks.asked': 'Ditagih {date}',
   'shareCards.thanks.landed': 'Masuk {date} · {time}',
   'shareCards.thanks.paid': 'Lunas',
-
-  'shareCards.workYear.kicker': '{year} · tahun kerjaku',
-  'shareCards.workYear.title': '{jobs}, {clients}, satu tahun.',
-  'shareCards.workYear.jobs': { other: '{count} pekerjaan' },
-  'shareCards.workYear.clients': { other: '{count} klien' },
-  'shareCards.workYear.titleOpen': { other: '{count} hari buka, satu tahun.' },
-  'shareCards.workYear.busiest': 'Bulan tersibuk',
-  'shareCards.workYear.byCode': 'Dibayar lewat kode',
-  'shareCards.workYear.ofTotal': '{count} dari {total}',
-  'shareCards.workYear.quiet': 'Sepi terlama',
-  'shareCards.workYear.quietDays': { other: '{count} hari' },
-  'shareCards.workYear.in': 'Masuk',
 
   'companion.coveredCard.soft': '{count} hari sepi, dan kamu baik-baik saja.',
   'companion.coveredCard.cheeky': '{count} hari sepi. Masih aman.',

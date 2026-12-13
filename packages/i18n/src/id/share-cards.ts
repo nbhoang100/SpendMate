@@ -3,7 +3,6 @@ import type { enShareCards } from '../en-share-cards';
 
 export const idShareCards: { readonly [Key in keyof typeof enShareCards]: Entry } = {
   'shareCards.chip': 'Bagikan',
-  'shareCards.chipSplit': 'Bagikan pembagianmu',
   'shareCards.sheetTitle': 'Bagikan',
   'shareCards.story': 'Cerita',
   'shareCards.post': 'Postingan',
@@ -11,7 +10,6 @@ export const idShareCards: { readonly [Key in keyof typeof enShareCards]: Entry 
   'shareCards.hiddenSub': 'Disembunyikan: hanya porsi dan hitungan',
   'shareCards.shownSub': 'Ditampilkan: semua jumlah di kartu',
   'shareCards.shareImage': 'Bagikan gambar',
-  'shareCards.streak.reveal': { other: '{count} malam berturut-turut' },
   'shareCards.split.kicker': 'Pembagianku · {month}',
   'shareCards.split.lead': 'Gaji',
   'shareCards.split.jars': { other: ': {count} celengan' },

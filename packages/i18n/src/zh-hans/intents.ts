@@ -4,12 +4,9 @@ import type { enIntents } from '../en-intents';
 // iOS names are Apple's Simplified Chinese ones (快捷指令, 钱包, 锁定屏幕, 控制中心, 操作按钮).
 // The shortcut file keeps its English name, “Log to 6pm”.
 export const zhHansIntents: { readonly [Key in keyof typeof enIntents]: Entry } = {
-  'capture.settings.title': '支出是怎么记下的',
   'capture.settings.summary': '已开启 {on}/{total}',
   'capture.status.on': '开',
   'capture.status.off': '关',
-  'capture.settings.widgets': '小组件',
-  'capture.settings.widgetsValue': '主屏幕与锁定屏幕',
   'capture.last': '最近：{name} · {time}',
 
   'capture.guide.back': '设置',

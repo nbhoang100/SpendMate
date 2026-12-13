@@ -16,7 +16,6 @@ export const dePots: { readonly [Key in keyof typeof enPots]: Entry } = {
   'pots.list.eachAlone': 'Pro Zahltag',
   'pots.list.byHand': 'Rein, wenn’s passt',
   'pots.list.byHandDate': 'Rein, wenn’s passt · {date}',
-  'pots.list.shared': 'Mit {name} · geteilt',
   'pots.list.of': 'von {amount}',
   'pots.state.paused': 'Diesen Monat nicht',
   'pots.state.pastDate': '{date} vorbei · {saved} von {target}',
@@ -63,7 +62,6 @@ export const dePots: { readonly [Key in keyof typeof enPots]: Entry } = {
   'pots.new.noTarget': 'Kein Ziel',
   'pots.new.byDate': 'Bis zu einem Datum',
   'pots.new.eachPayday': 'Pro Zahltag',
-  'pots.new.each': 'pro Zahltag',
   'pots.new.byDateLine': {
     one: '{amount} pro Zahltag · {count} Zahltag',
     other: '{amount} pro Zahltag · {count} Zahltage',

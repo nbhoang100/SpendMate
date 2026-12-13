@@ -7,7 +7,6 @@ export const viCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry 
   'captureLog.off': 'Mỗi khoản SpendMate nhận được gì, và đã làm gì',
   'captureLog.on': 'Bật từ {date} · 14 ngày, chỉ trên máy này',
   'captureLog.confirmOff': 'Tắt và xoá nhật ký?',
-  'captureLog.private': 'Đếm trên máy. Không gì rời máy, trừ khi bạn gửi nhật ký.',
   'captureLog.send': 'Gửi nhật ký',
   'captureLog.sendNote':
     'Nhật ký có nguyên văn tin ngân hàng gửi, cả tên và số tiền. Bạn chọn ai nhận.',
@@ -46,8 +45,6 @@ export const viCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry 
   'captureLog.step.failedNone': 'KHÔNG THÀNH CÔNG · KHÔNG CÓ GÌ ĐỂ HUỶ',
   'captureLog.step.reversal': 'ĐÃ HOÀN TRẢ · HUỶ KHOẢN LÚC {time}',
   'captureLog.step.reversalNone': 'ĐÃ HOÀN TRẢ · KHÔNG TÌM THẤY KHOẢN GỐC',
-  'diary.voided.failed': 'KHÔNG THÀNH CÔNG',
-  'diary.voided.reversal': 'ĐÃ HOÀN TRẢ',
   'twin.ask': 'Trùng với khoản {amount} lúc {time}?',
   'twin.same': 'Trùng',
   'twin.no': 'Không',

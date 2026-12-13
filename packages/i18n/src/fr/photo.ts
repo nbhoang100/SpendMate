@@ -2,10 +2,8 @@ import type { Entry } from '../catalogue-types';
 import type { enPhoto } from '../en-photo';
 
 export const frPhoto: { readonly [Key in keyof typeof enPhoto]: Entry } = {
-  'photo.empty': 'Pas encore de photos',
   'photo.previous': 'Photo précédente',
   'photo.next': 'Photo suivante',
-  'photo.kept': 'Photo jointe',
   'photo.slot': 'PHOTO',
   'photo.add': 'Ajouter une photo',
   'photo.open': 'Ouvrir la photo',
@@ -18,16 +16,6 @@ export const frPhoto: { readonly [Key in keyof typeof enPhoto]: Entry } = {
   'photo.removed': 'Photo retirée. La dépense reste.',
   'photo.stamp.top': 'GARDÉE',
   'photo.stamp.bottom': 'SUR CE TÉLÉPHONE SEULEMENT',
-  'photo.clipOne': 'ATTACHE-EN UNE',
   'photo.cameraOff': 'L’appareil photo est désactivé pour 6pm. Active-le dans Réglages.',
   'photo.failed': 'Impossible de garder cette photo.',
-  'photo.menu.title': "Ajouter une photo",
-  'photo.menu.hint': "Choisir comment ajouter une transaction",
-  'photo.menu.camera': "Photographier une dépense",
-  'photo.menu.cameraHint': "Enregistrer une dépense en photo",
-  'photo.menu.qr': "Scanner VietQR",
-  'photo.menu.qrHint': "Scanner un QR code bancaire",
-  'photo.menu.library': "Choisir dans la galerie",
-  'photo.menu.libraryHint': "Ajouter une photo du téléphone",
-  'photo.menu.cancel': "Annuler",
 };

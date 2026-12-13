@@ -2,10 +2,8 @@ import type { Entry } from '../catalogue-types';
 import type { enPhoto } from '../en-photo';
 
 export const zhHansPhoto: { readonly [Key in keyof typeof enPhoto]: Entry } = {
-  'photo.empty': '暂无照片',
   'photo.previous': '上一张照片',
   'photo.next': '下一张照片',
-  'photo.kept': '已附照片',
   'photo.slot': '照片',
   'photo.add': '添加照片',
   'photo.open': '打开照片',
@@ -18,16 +16,6 @@ export const zhHansPhoto: { readonly [Key in keyof typeof enPhoto]: Entry } = {
   'photo.removed': '照片已移除，这笔支出还在。',
   'photo.stamp.top': '只存在',
   'photo.stamp.bottom': '这台手机上',
-  'photo.clipOne': '夹一张',
   'photo.cameraOff': 'SpendMate 的相机权限已关闭，请在设置中打开。',
   'photo.failed': '这张照片没能保存。',
-  'photo.menu.title': "拍照",
-  'photo.menu.hint': "选择添加交易的方式",
-  'photo.menu.camera': "拍摄支出照片",
-  'photo.menu.cameraHint': "用照片记录支出",
-  'photo.menu.qr': "扫描 VietQR",
-  'photo.menu.qrHint': "扫描银行二维码",
-  'photo.menu.library': "从相册选择",
-  'photo.menu.libraryHint': "添加手机中的照片",
-  'photo.menu.cancel': "取消",
 };

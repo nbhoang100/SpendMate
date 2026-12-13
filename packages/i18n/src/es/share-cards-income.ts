@@ -2,8 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enShareCardsIncome } from '../en-share-cards-income';
 
 export const esShareCardsIncome: { readonly [Key in keyof typeof enShareCardsIncome]: Entry } = {
-  'shareCards.chipThanks': 'Enviar las gracias',
-
   'shareCards.covered.kicker': '{month} · llega cuando llega',
   'shareCards.covered.title': '{landed} {covered}',
   'shareCards.covered.oneJob': 'Un trabajo cobrado.',
@@ -52,21 +50,6 @@ export const esShareCardsIncome: { readonly [Key in keyof typeof enShareCardsInc
   'shareCards.thanks.asked': 'Pedido el {date}',
   'shareCards.thanks.landed': 'Llegó el {date} · {time}',
   'shareCards.thanks.paid': 'Pagado',
-
-  'shareCards.workYear.kicker': '{year} · mi año de trabajo',
-  'shareCards.workYear.title': '{jobs}, {clients}, un año.',
-  'shareCards.workYear.jobs': { one: '{count} trabajo', other: '{count} trabajos' },
-  'shareCards.workYear.clients': { one: '{count} cliente', other: '{count} clientes' },
-  'shareCards.workYear.titleOpen': {
-    one: '{count} día abierto, un año.',
-    other: '{count} días abiertos, un año.',
-  },
-  'shareCards.workYear.busiest': 'Mes más movido',
-  'shareCards.workYear.byCode': 'Pagado por el código',
-  'shareCards.workYear.ofTotal': '{count} de {total}',
-  'shareCards.workYear.quiet': 'Pausa más larga',
-  'shareCards.workYear.quietDays': { one: '{count} día', other: '{count} días' },
-  'shareCards.workYear.in': 'Entró',
 
   'companion.coveredCard.soft': '{count} días tranquilos, y estás bien.',
   'companion.coveredCard.cheeky': '{count} días tranquilos. Todo bien.',

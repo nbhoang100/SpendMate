@@ -6,7 +6,6 @@ export const koCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry 
   'captureLog.off': '잡은 내역을 하나하나 단계별로',
   'captureLog.on': '{date}부터 켜짐 · 14일, 이 휴대폰에만',
   'captureLog.confirmOff': '끄고 기록을 지울까요?',
-  'captureLog.private': '이 휴대폰에서 세요. 기록을 보내지 않으면 아무것도 나가지 않아요.',
   'captureLog.send': '기록 보내기',
   'captureLog.sendNote':
     '은행이 보낸 문구가 그대로 담겨 있어요. 이름과 금액도요. 받을 사람은 직접 고르세요.',
@@ -45,8 +44,6 @@ export const koCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry 
   'captureLog.step.failedNone': '실패 · 취소할 결제 없음',
   'captureLog.step.reversal': '거래 취소 · {time} 결제 취소',
   'captureLog.step.reversalNone': '거래 취소 · 원래 결제 없음',
-  'diary.voided.failed': '결제 실패',
-  'diary.voided.reversal': '거래 취소됨',
   'twin.ask': '{time}에 입력한 {amount}와 같은 결제인가요?',
   'twin.same': '같아요',
   'twin.no': '아니요',

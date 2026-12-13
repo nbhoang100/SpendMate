@@ -20,8 +20,6 @@ export const frSurfaces: { readonly [Key in keyof typeof enSurfaces]: Entry } = 
   'surfaces.activity.waiting': 'En attente · touche une fois payé',
   'surfaces.activity.to': '{amount} à {merchant}',
   'surfaces.activity.toMerchant': 'à {merchant}',
-  'surfaces.activity.toMerchantBank': 'à {merchant} · {bank} ouverte',
-  'surfaces.activity.waitingBank': 'En attente · {bank}',
   'surfaces.activity.paid': 'Payé',
   'surfaces.context.today': 'Aujourd’hui',
   'surfaces.context.yesterday': 'Hier',

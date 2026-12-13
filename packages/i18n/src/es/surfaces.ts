@@ -19,8 +19,6 @@ export const esSurfaces: { readonly [Key in keyof typeof enSurfaces]: Entry } = 
   'surfaces.activity.waiting': 'Esperando · toca al pagar',
   'surfaces.activity.to': '{amount} a {merchant}',
   'surfaces.activity.toMerchant': 'a {merchant}',
-  'surfaces.activity.toMerchantBank': 'a {merchant} · {bank} abierto',
-  'surfaces.activity.waitingBank': 'Esperando · {bank}',
   'surfaces.activity.paid': 'Pagado',
   'surfaces.context.today': 'Hoy',
   'surfaces.context.yesterday': 'Ayer',

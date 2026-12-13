@@ -4,7 +4,6 @@ import type { enShareCards } from './en-share-cards';
 // A jar is "hũ" (the founder's word, not "lọ"); the salary split reads "Lương 15tr: 5 hũ".
 export const viShareCards: { readonly [Key in keyof typeof enShareCards]: Entry } = {
   'shareCards.chip': 'Chia sẻ',
-  'shareCards.chipSplit': 'Chia sẻ cách chia lương',
   'shareCards.sheetTitle': 'Chia sẻ',
   'shareCards.story': 'Tin',
   'shareCards.post': 'Bài đăng',
@@ -12,7 +11,6 @@ export const viShareCards: { readonly [Key in keyof typeof enShareCards]: Entry 
   'shareCards.hiddenSub': 'Đang ẩn: chỉ hiện tỉ lệ và số lần',
   'shareCards.shownSub': 'Đang hiện: mọi số tiền trên thẻ',
   'shareCards.shareImage': 'Chia sẻ ảnh',
-  'shareCards.streak.reveal': { other: '{count} tối liên tiếp' },
   'shareCards.split.kicker': 'Cách chia lương · {month}',
   'shareCards.split.lead': 'Lương',
   'shareCards.split.jars': { other: ': {count} hũ' },

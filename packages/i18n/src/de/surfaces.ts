@@ -19,8 +19,6 @@ export const deSurfaces: { readonly [Key in keyof typeof enSurfaces]: Entry } = 
   'surfaces.activity.waiting': 'Wartet · tippen, wenn bezahlt',
   'surfaces.activity.to': '{amount} an {merchant}',
   'surfaces.activity.toMerchant': 'an {merchant}',
-  'surfaces.activity.toMerchantBank': 'an {merchant} · {bank} geöffnet',
-  'surfaces.activity.waitingBank': 'Wartet · {bank}',
   'surfaces.activity.paid': 'Bezahlt',
   'surfaces.context.today': 'Heute',
   'surfaces.context.yesterday': 'Gestern',

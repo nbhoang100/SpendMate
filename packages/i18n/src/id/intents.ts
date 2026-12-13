@@ -4,12 +4,9 @@ import type { enIntents } from '../en-intents';
 // iOS names as the Indonesian iPhone shows them: Pintasan, Dompet, Layar Terkunci, Pusat Kontrol,
 // Tombol Tindakan. The shortcut keeps its installed name, “Log to 6pm”.
 export const idIntents: { readonly [Key in keyof typeof enIntents]: Entry } = {
-  'capture.settings.title': 'Cara pengeluaran tertangkap',
   'capture.settings.summary': '{on} dari {total} menyala',
   'capture.status.on': 'Nyala',
   'capture.status.off': 'Mati',
-  'capture.settings.widgets': 'Widget',
-  'capture.settings.widgetsValue': 'Utama & Terkunci',
   'capture.last': 'Terakhir: {name} · {time}',
 
   'capture.guide.back': 'Pengaturan',

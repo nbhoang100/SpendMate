@@ -26,7 +26,6 @@ export const koSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.offer.daily': '{festival}까지 매일',
   'season.offer.start': '{festival} 저금통 시작',
 
-  'season.bonus.kicker': '들어온 돈',
   'season.bonus.title': '{festival} 상여금이에요?',
   'season.bonus.slipJar': '{festival} 저금통',
   'season.bonus.jarFull': '{festival} 저금통 · 가득',
@@ -38,25 +37,4 @@ export const koSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.bonus.yes': '네, 그렇게 나눠요',
   'season.bonus.yesAll': '네, 저금통에 넣어요',
   'season.bonus.save': '대신 {amount} 모아 두기',
-
-  'season.quick.keypad': '키패드',
-  'season.quick.voice': '음성',
-  'season.quick.given': '줬어요',
-  'season.quick.received': '받았어요',
-  'season.quick.count': { other: '봉투 {count}개 × {each}' },
-  'season.quick.total': '= {amount}',
-  'season.quick.fromJar': '{festival} 저금통에서',
-  'season.quick.jarLeft': '{from} → {to} 남음',
-  'season.quick.counts': '오늘 쓴 돈으로',
-  'season.quick.countsSub': '꺼내 쓸 {festival} 저금통이 없어요',
-  'season.quick.saved': '미래의 나에게',
-  'season.quick.savedSub': '추천이에요. 오늘 금액이 늘지는 않아요.',
-  'season.quick.keep': '저장',
-  'season.quick.less': '봉투 하나 빼기',
-  'season.quick.more': '봉투 하나 더',
-  'season.quick.merchant': { other: '{name} · 봉투 {count}개' },
-
-  'season.kicker.countdown': { other: '{festival}까지 {count}일' },
-  'season.kicker.holiday': '{festival} {day}일째',
-  'season.card.saved': '추천: 미래의 나에게 모아 두기',
 };

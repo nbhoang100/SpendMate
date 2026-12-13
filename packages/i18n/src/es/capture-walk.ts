@@ -45,36 +45,6 @@ export const esCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
   'capture.walk.wallet.hand2':
     'Pon Importe en Transacción › Importe, y Dónde en Transacción › Comercio.',
 
-  'capture.walk.email.s1Title': 'En un ordenador, abre los ajustes de Gmail',
-  'capture.walk.email.s1Body':
-    'El reenvío no se puede configurar en la app de Gmail. En Gmail para web, haz clic en la rueda dentada y luego en Ver todos los ajustes.',
-  'capture.walk.email.s2Title': 'Reenvío y correo POP/IMAP',
-  'capture.walk.email.s2Body': 'Abre esa pestaña y haz clic en Añadir una dirección de reenvío.',
-  'capture.walk.email.s3Title': 'Pega tu dirección de SpendMate',
-  'capture.walk.email.s3Body':
-    'Cópiala con el botón de abajo, pégala y luego Siguiente y Continuar.',
-  'capture.walk.email.s4Title': 'Escribe el código que te muestra SpendMate',
-  'capture.walk.email.s4Body':
-    'Gmail envía una confirmación a tu dirección de SpendMate y SpendMate te muestra el código. Escríbelo junto a Verificar.',
-  'capture.walk.email.s5Title': 'Crea un filtro para los recibos',
-  'capture.walk.email.s5Body':
-    'No lo reenvíes todo. Abre las opciones de búsqueda y pon en De los remitentes de tus recibos.',
-  'capture.walk.email.s6Title': 'Reenvíalo a SpendMate',
-  'capture.walk.email.s6Body':
-    'Haz clic en Crear filtro, marca Reenviarlo a, elige tu dirección de SpendMate y vuelve a hacer clic en Crear filtro.',
-  'capture.walk.email.otherTitle': 'Otro correo',
-  'capture.walk.email.outlook': 'Outlook.com',
-  'capture.walk.email.outlook1': 'En la web, abre Configuración, luego Correo y luego Reglas.',
-  'capture.walk.email.outlook2':
-    'Agregar nueva regla: si viene de los remitentes de tus recibos, reenvíalo a tu dirección de 6pm.',
-  'capture.walk.email.outlook3': 'Guarda. Puede que Outlook te pida iniciar sesión otra vez.',
-  'capture.walk.email.icloud': 'iCloud Mail',
-  'capture.walk.email.icloud1': 'En icloud.com/mail, abre Ajustes, luego Reglas y luego +.',
-  'capture.walk.email.icloud2':
-    'Si un mensaje viene de un remitente de recibos, reenvíalo a tu dirección de 6pm.',
-  'capture.walk.email.icloud3':
-    'Añade una regla por remitente. Puede tardar 15 minutos en empezar a funcionar.',
-
   'capture.walk.share.s1Title': 'Abre el comprobante en la app de tu banco',
   'capture.walk.share.s1Body':
     'La pantalla que sale tras una transferencia, o una de tu historial. Toca Compartir.',
@@ -137,34 +107,4 @@ export const esCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
   'capture.walk.ios.image': 'Imagen',
   'capture.walk.ios.copy': 'Copiar',
   'capture.walk.ios.saveImage': 'Guardar imagen',
-
-  'capture.walk.gmail.searchMail': 'Buscar en el correo',
-  'capture.walk.gmail.quickSettings': 'Configuración rápida',
-  'capture.walk.gmail.seeAll': 'Ver todos los ajustes',
-  'capture.walk.gmail.settings': 'Ajustes',
-  'capture.walk.gmail.general': 'General',
-  'capture.walk.gmail.labels': 'Etiquetas',
-  'capture.walk.gmail.filters': 'Filtros y direcciones bloqueadas',
-  'capture.walk.gmail.forwarding': 'Reenvío y correo POP/IMAP',
-  'capture.walk.gmail.forwardingHead': 'Reenvío:',
-  'capture.walk.gmail.addAddress': 'Añadir una dirección de reenvío',
-  'capture.walk.gmail.enterAddress': 'Introduce una nueva dirección de correo de reenvío:',
-  'capture.walk.gmail.next': 'Siguiente',
-  'capture.walk.gmail.cancel': 'Cancelar',
-  'capture.walk.gmail.proceed': 'Continuar',
-  'capture.walk.gmail.forwardTo': 'Reenviar una copia del correo entrante a',
-  'capture.walk.gmail.verify': 'Verificar',
-  'capture.walk.gmail.code': 'código de confirmación',
-  'capture.walk.gmail.disable': 'Inhabilitar el reenvío',
-  'capture.walk.gmail.from': 'De',
-  'capture.walk.gmail.subject': 'Asunto',
-  'capture.walk.gmail.hasWords': 'Contiene las palabras',
-  'capture.walk.gmail.createFilter': 'Crear filtro',
-  'capture.walk.gmail.search': 'Buscar',
-  'capture.walk.gmail.whenArrives':
-    'Cuando llegue un mensaje que coincida exactamente con tus criterios de búsqueda:',
-  'capture.walk.gmail.skipInbox': 'Omitir Recibidos (Archivarlo)',
-  'capture.walk.gmail.markRead': 'Marcar como leído',
-  'capture.walk.gmail.forwardIt': 'Reenviarlo a:',
-  'capture.walk.gmail.inbox': 'Recibidos',
 };

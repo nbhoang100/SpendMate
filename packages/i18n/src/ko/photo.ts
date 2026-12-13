@@ -2,10 +2,8 @@ import type { Entry } from '../catalogue-types';
 import type { enPhoto } from '../en-photo';
 
 export const koPhoto: { readonly [Key in keyof typeof enPhoto]: Entry } = {
-  'photo.empty': '아직 사진이 없어요',
   'photo.previous': '이전 사진',
   'photo.next': '다음 사진',
-  'photo.kept': '사진 있음',
   'photo.slot': '사진',
   'photo.add': '사진 추가',
   'photo.open': '사진 열기',
@@ -18,16 +16,6 @@ export const koPhoto: { readonly [Key in keyof typeof enPhoto]: Entry } = {
   'photo.removed': '사진을 뺐어요. 지출은 그대로예요.',
   'photo.stamp.top': '이 폰에만',
   'photo.stamp.bottom': '보관',
-  'photo.clipOne': '사진 끼우기',
   'photo.cameraOff': 'SpendMate의 카메라 접근이 꺼져 있어요. 설정에서 켜 주세요.',
   'photo.failed': '이 사진을 보관하지 못했어요.',
-  'photo.menu.title': "사진",
-  'photo.menu.hint': "거래 추가 방법 선택",
-  'photo.menu.camera': "지출 사진 촬영",
-  'photo.menu.cameraHint': "사진으로 지출 기록",
-  'photo.menu.qr': "VietQR 스캔",
-  'photo.menu.qrHint': "은행 QR 코드 스캔",
-  'photo.menu.library': "사진 선택",
-  'photo.menu.libraryHint': "기기에 저장된 사진 추가",
-  'photo.menu.cancel': "취소",
 };

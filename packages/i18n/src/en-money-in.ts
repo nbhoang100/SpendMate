@@ -1,8 +1,6 @@
 /** Money that came in: its cards and questions in the close, and where it shows after. */
 export const enMoneyIn = {
   'moneyIn.name': 'Money in',
-  'moneyIn.hint': 'Right to spread it · up to save it',
-  'moneyIn.hintNoSave': 'Right to spread it · down if not yours',
   'moneyIn.card.asIs': 'TOMORROW AS IT IS',
   'moneyIn.card.spread': {
     one: 'SPREAD OVER {count} DAY',
@@ -10,18 +8,12 @@ export const enMoneyIn = {
   },
   'moneyIn.stamp.spread': 'SPREAD',
   'moneyIn.stamp.futureYou': 'FUTURE YOU',
-  'moneyIn.btn.spread': 'Spread it',
-  'moneyIn.btn.futureYou': 'Future you',
   'moneyIn.undoSpread': 'Spread {name}',
   'moneyIn.undoSaved': 'Saved {name}',
   'moneyIn.pill': 'FUTURE YOU',
 
-  'moneyIn.extra.kicker': '{date} · PAYDAY',
-  'moneyIn.extra.title': 'Your pay came in bigger',
   'moneyIn.extra.category': 'Extra on payday',
   'moneyIn.extra.counted': '{amount} counted as your pay',
-  'moneyIn.extra.plan': 'Every month now?',
-  'moneyIn.extra.planTo': 'Make it {amount}',
 
   'moneyIn.pay.title': 'Is this your pay?',
   'moneyIn.pay.sub': 'Your plan counts on {income}. If this is it, it’s in your days already.',
@@ -48,7 +40,6 @@ export const enMoneyIn = {
   'moneyIn.remembered.sub': 'That’s where money from {from} went last time.',
   'moneyIn.remembered.subNoName': 'That’s where this went last time.',
   'moneyIn.remembered.yes': 'Yes, same as last time',
-  'moneyIn.remembered.line': 'LIKE LAST TIME',
 
   'moneyIn.goesTo.label': 'Where it goes',
   'moneyIn.goesTo.spread': 'Spread it',
@@ -65,12 +56,6 @@ export const enMoneyIn = {
   'moneyIn.goesTo.effectPayback': 'Your number stays as it is.',
   'moneyIn.goesTo.done': 'Done',
 
-  'moneyIn.diary.spread': 'SPREAD · +{amount} A DAY',
-  'moneyIn.diary.saved': 'SAVED · {pot}',
-  'moneyIn.diary.pay': 'PAY',
-  'moneyIn.diary.refund': 'REFUND',
-  'moneyIn.diary.payback': 'PAID BACK',
-  'moneyIn.diary.back': 'BACK {date}',
   'moneyIn.row.tag': 'Money in',
 
   'plan.month.countOn': 'What you can count on',

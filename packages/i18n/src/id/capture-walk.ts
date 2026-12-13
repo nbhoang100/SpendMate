@@ -44,35 +44,6 @@ export const idCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
   'capture.walk.wallet.hand2':
     'Atur Jumlah ke Transaksi › Jumlah, dan Tempat ke Transaksi › Pedagang.',
 
-  'capture.walk.email.s1Title': 'Di komputer, buka setelan Gmail',
-  'capture.walk.email.s1Body':
-    'Penerusan tidak bisa diatur di app Gmail. Di Gmail versi web, klik ikon roda gigi, lalu Lihat semua setelan.',
-  'capture.walk.email.s2Title': 'Penerusan dan POP/IMAP',
-  'capture.walk.email.s2Body': 'Buka tab itu dan klik Tambahkan alamat penerusan.',
-  'capture.walk.email.s3Title': 'Tempel alamat 6pm-mu',
-  'capture.walk.email.s3Body':
-    'Salin dengan tombol di bawah, tempel, lalu Berikutnya dan Lanjutkan.',
-  'capture.walk.email.s4Title': 'Masukkan kode dari SpendMate',
-  'capture.walk.email.s4Body':
-    'Gmail mengirim konfirmasi ke alamat 6pm-mu dan 6pm menampilkan kodenya. Ketik di samping Verifikasi.',
-  'capture.walk.email.s5Title': 'Buat filter untuk struk',
-  'capture.walk.email.s5Body':
-    'Jangan teruskan semuanya. Buka opsi penelusuran dan isi pengirim struk di kolom Dari.',
-  'capture.walk.email.s6Title': 'Teruskan ke SpendMate',
-  'capture.walk.email.s6Body':
-    'Klik Buat filter, centang Teruskan ke, pilih alamat 6pm-mu, lalu Buat filter sekali lagi.',
-  'capture.walk.email.otherTitle': 'Layanan email lain',
-  'capture.walk.email.outlook': 'Outlook.com',
-  'capture.walk.email.outlook1': 'Di web, buka Pengaturan, lalu Email, lalu Aturan.',
-  'capture.walk.email.outlook2':
-    'Tambahkan aturan baru: kalau dari pengirim struk, teruskan ke alamat 6pm-mu.',
-  'capture.walk.email.outlook3': 'Simpan. Outlook mungkin minta kamu masuk lagi dulu.',
-  'capture.walk.email.icloud': 'iCloud Mail',
-  'capture.walk.email.icloud1': 'Di icloud.com/mail, buka Pengaturan, lalu Aturan, lalu +.',
-  'capture.walk.email.icloud2':
-    'Jika pesan berasal dari pengirim struk, teruskan ke alamat 6pm-mu.',
-  'capture.walk.email.icloud3': 'Satu aturan per pengirim. Bisa butuh 15 menit sampai berjalan.',
-
   'capture.walk.share.s1Title': 'Buka struk di app bankmu',
   'capture.walk.share.s1Body': 'Layar setelah transfer, atau satu dari riwayat. Ketuk Bagikan.',
   'capture.walk.share.s2Title': 'Ketuk SpendMate',
@@ -134,33 +105,4 @@ export const idCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
   'capture.walk.ios.image': 'Gambar',
   'capture.walk.ios.copy': 'Salin',
   'capture.walk.ios.saveImage': 'Simpan Gambar',
-
-  'capture.walk.gmail.searchMail': 'Telusuri email',
-  'capture.walk.gmail.quickSettings': 'Setelan cepat',
-  'capture.walk.gmail.seeAll': 'Lihat semua setelan',
-  'capture.walk.gmail.settings': 'Setelan',
-  'capture.walk.gmail.general': 'Umum',
-  'capture.walk.gmail.labels': 'Label',
-  'capture.walk.gmail.filters': 'Filter dan Alamat yang Diblokir',
-  'capture.walk.gmail.forwarding': 'Penerusan dan POP/IMAP',
-  'capture.walk.gmail.forwardingHead': 'Penerusan:',
-  'capture.walk.gmail.addAddress': 'Tambahkan alamat penerusan',
-  'capture.walk.gmail.enterAddress': 'Masukkan alamat email penerusan baru:',
-  'capture.walk.gmail.next': 'Berikutnya',
-  'capture.walk.gmail.cancel': 'Batal',
-  'capture.walk.gmail.proceed': 'Lanjutkan',
-  'capture.walk.gmail.forwardTo': 'Teruskan salinan email masuk ke',
-  'capture.walk.gmail.verify': 'Verifikasi',
-  'capture.walk.gmail.code': 'kode konfirmasi',
-  'capture.walk.gmail.disable': 'Nonaktifkan penerusan',
-  'capture.walk.gmail.from': 'Dari',
-  'capture.walk.gmail.subject': 'Subjek',
-  'capture.walk.gmail.hasWords': 'Mengandung kata',
-  'capture.walk.gmail.createFilter': 'Buat filter',
-  'capture.walk.gmail.search': 'Telusuri',
-  'capture.walk.gmail.whenArrives': 'Saat pesan sama persis dengan kriteria penelusuran:',
-  'capture.walk.gmail.skipInbox': 'Lewati Kotak Masuk (Arsipkan)',
-  'capture.walk.gmail.markRead': 'Tandai sebagai sudah dibaca',
-  'capture.walk.gmail.forwardIt': 'Teruskan ke:',
-  'capture.walk.gmail.inbox': 'Kotak Masuk',
 };

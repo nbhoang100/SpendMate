@@ -6,7 +6,6 @@ export const frCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry 
   'captureLog.off': 'Chaque prise, étape par étape',
   'captureLog.on': 'Activé depuis le {date} · 14 jours, sur ce téléphone seulement',
   'captureLog.confirmOff': 'Désactiver et effacer le journal ?',
-  'captureLog.private': 'Compté ici. Rien ne sort, sauf si tu envoies le journal.',
   'captureLog.send': 'Envoyer le journal',
   'captureLog.sendNote':
     'Il contient les mots envoyés par ta banque, noms et montants compris. Tu choisis qui le reçoit.',
@@ -45,8 +44,6 @@ export const frCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry 
   'captureLog.step.failedNone': 'ÉCHOUÉ · RIEN À ANNULER',
   'captureLog.step.reversal': 'EXTOURNÉ · ANNULE CELUI DE {time}',
   'captureLog.step.reversalNone': 'EXTOURNÉ · RIEN TROUVÉ',
-  'diary.voided.failed': 'NON ABOUTI',
-  'diary.voided.reversal': 'EXTOURNÉ',
   'twin.ask': 'La même que ta dépense de {amount} à {time} ?',
   'twin.same': 'La même',
   'twin.no': 'Non',

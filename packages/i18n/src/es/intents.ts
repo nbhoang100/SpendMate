@@ -4,12 +4,9 @@ import type { enIntents } from '../en-intents';
 // iOS's own Spanish names (Atajos, Cartera, pantalla de bloqueo, centro de control, botón de
 // acción). The shared shortcut keeps its name “Log to 6pm”; spoken examples stay in Vietnamese.
 export const esIntents: { readonly [Key in keyof typeof enIntents]: Entry } = {
-  'capture.settings.title': 'Cómo se pillan los gastos',
   'capture.settings.summary': '{on} de {total} activados',
   'capture.status.on': 'Sí',
   'capture.status.off': 'No',
-  'capture.settings.widgets': 'Widgets',
-  'capture.settings.widgetsValue': 'Inicio y bloqueo',
   'capture.last': 'Último: {name} · {time}',
 
   'capture.guide.back': 'Ajustes',

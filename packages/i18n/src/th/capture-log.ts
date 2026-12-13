@@ -6,7 +6,6 @@ export const thCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry 
   'captureLog.off': 'ทุกรายการที่จับได้ ทีละขั้น',
   'captureLog.on': 'เปิดตั้งแต่ {date} · 14 วัน เฉพาะเครื่องนี้',
   'captureLog.confirmOff': 'ปิดและล้างบันทึกไหม',
-  'captureLog.private': 'นับบนเครื่องนี้ ไม่มีอะไรออกไป เว้นแต่คุณส่งบันทึก',
   'captureLog.send': 'ส่งบันทึก',
   'captureLog.sendNote':
     'ในบันทึกมีข้อความที่ธนาคารส่งมา รวมทั้งชื่อและจำนวนเงิน คุณเลือกเองว่าจะส่งให้ใคร',
@@ -45,8 +44,6 @@ export const thCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry 
   'captureLog.step.failedNone': 'ไม่สำเร็จ · ไม่มีอะไรให้ยกเลิก',
   'captureLog.step.reversal': 'ถูกคืนรายการ · ยกเลิกรายการ {time}',
   'captureLog.step.reversalNone': 'ถูกคืนรายการ · ไม่พบรายการเดิม',
-  'diary.voided.failed': 'ไม่สำเร็จ',
-  'diary.voided.reversal': 'ถูกคืนรายการ',
   'twin.ask': 'เป็นรายการเดียวกับ {amount} ตอน {time} ไหม',
   'twin.same': 'ใช่ รายการเดียวกัน',
   'twin.no': 'ไม่ใช่',

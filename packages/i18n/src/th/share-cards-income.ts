@@ -2,8 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enShareCardsIncome } from '../en-share-cards-income';
 
 export const thShareCardsIncome: { readonly [Key in keyof typeof enShareCardsIncome]: Entry } = {
-  'shareCards.chipThanks': 'ส่งคำขอบคุณ',
-
   'shareCards.covered.kicker': '{month} · มาเมื่อไหร่ก็เมื่อนั้น',
   'shareCards.covered.title': '{landed} {covered}',
   'shareCards.covered.oneJob': 'เงินงานเข้า 1 งาน',
@@ -43,18 +41,6 @@ export const thShareCardsIncome: { readonly [Key in keyof typeof enShareCardsInc
   'shareCards.thanks.asked': 'ขอเมื่อ {date}',
   'shareCards.thanks.landed': 'เข้า {date} · {time}',
   'shareCards.thanks.paid': 'ชำระแล้ว',
-
-  'shareCards.workYear.kicker': '{year} · ปีการทำงานของฉัน',
-  'shareCards.workYear.title': '{jobs} {clients} ในหนึ่งปี',
-  'shareCards.workYear.jobs': { other: '{count} งาน' },
-  'shareCards.workYear.clients': { other: 'ลูกค้า {count} ราย' },
-  'shareCards.workYear.titleOpen': { other: 'เปิดร้าน {count} วัน ในหนึ่งปี' },
-  'shareCards.workYear.busiest': 'เดือนที่ยุ่งสุด',
-  'shareCards.workYear.byCode': 'จ่ายผ่านโค้ด',
-  'shareCards.workYear.ofTotal': '{count} จาก {total}',
-  'shareCards.workYear.quiet': 'เงียบนานสุด',
-  'shareCards.workYear.quietDays': { other: '{count} วัน' },
-  'shareCards.workYear.in': 'เงินเข้า',
 
   'companion.coveredCard.soft': 'เงียบมา {count} วัน แต่ก็ยังโอเคนะ',
   'companion.coveredCard.cheeky': 'เงียบ {count} วัน ยังสบาย',

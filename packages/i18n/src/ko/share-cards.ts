@@ -3,7 +3,6 @@ import type { enShareCards } from '../en-share-cards';
 
 export const koShareCards: { readonly [Key in keyof typeof enShareCards]: Entry } = {
   'shareCards.chip': '공유',
-  'shareCards.chipSplit': '내 월급 나누기 공유',
   'shareCards.sheetTitle': '공유',
   'shareCards.story': '스토리',
   'shareCards.post': '게시물',
@@ -11,7 +10,6 @@ export const koShareCards: { readonly [Key in keyof typeof enShareCards]: Entry 
   'shareCards.hiddenSub': '숨김: 비율과 횟수만',
   'shareCards.shownSub': '표시: 카드의 모든 금액',
   'shareCards.shareImage': '이미지 공유',
-  'shareCards.streak.reveal': { other: '{count}일 연속 저녁' },
   'shareCards.split.kicker': '내 월급 나누기 · {month}',
   'shareCards.split.lead': '월급',
   'shareCards.split.jars': { other: ': 저금통 {count}개' },

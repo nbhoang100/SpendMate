@@ -49,11 +49,6 @@ export const frWidgets: { readonly [Key in keyof typeof enWidgets]: Entry } = {
   'widgets.jar.of': '{amount} sur {goal}',
   'widgets.jar.full': 'plein',
   'widgets.jar.saved': 'mis de côté',
-  'widgets.jar.today': 'aujourd’hui',
-  'widgets.close.title': 'Il est six heures. Clôture ta journée.',
-  'widgets.close.waiting': { one: '{count} en attente', other: '{count} en attente' },
-  'widgets.close.none': 'Rien en attente',
-  'widgets.close.start': 'Commencer',
   'widgets.stamp': 'Clôturé',
   'widgets.week.title': 'Cette semaine',
   'widgets.week.next': {

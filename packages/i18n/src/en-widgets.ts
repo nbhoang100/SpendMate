@@ -48,11 +48,6 @@ export const enWidgets = {
   'widgets.jar.of': '{amount} of {goal}',
   'widgets.jar.full': 'full',
   'widgets.jar.saved': 'saved',
-  'widgets.jar.today': 'today',
-  'widgets.close.title': 'It’s six. Close your day.',
-  'widgets.close.waiting': { one: '{count} waiting', other: '{count} waiting' },
-  'widgets.close.none': 'Nothing waiting',
-  'widgets.close.start': 'Start',
   'widgets.stamp': 'Closed',
   'widgets.week.title': 'This week',
   'widgets.week.next': {

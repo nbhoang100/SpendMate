@@ -33,7 +33,6 @@ export const deSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.offer.daily': 'Jeden Tag bis {festival}',
   'season.offer.start': 'Spartopf für {festival} starten',
 
-  'season.bonus.kicker': 'EINNAHMEN',
   'season.bonus.title': 'Dein Bonus für {festival}?',
   'season.bonus.slipJar': 'Spartopf {festival}',
   'season.bonus.jarFull': 'Spartopf {festival} · voll',
@@ -45,34 +44,4 @@ export const deSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.bonus.yes': 'Ja, so aufteilen',
   'season.bonus.yesAll': 'Ja, in den Spartopf',
   'season.bonus.save': 'Lieber {amount} sparen',
-
-  'season.quick.keypad': 'Ziffernblock',
-  'season.quick.voice': 'Sprache',
-  'season.quick.given': 'Gegeben',
-  'season.quick.received': 'Bekommen',
-  'season.quick.count': {
-    one: '1 Umschlag × {each}',
-    other: '{count} Umschläge × {each}',
-  },
-  'season.quick.total': '= {amount}',
-  'season.quick.fromJar': 'Aus dem Spartopf für {festival}',
-  'season.quick.jarLeft': '{from} → {to} übrig',
-  'season.quick.counts': 'Zählt für heute',
-  'season.quick.countsSub': 'Kein Spartopf für {festival}, aus dem es kommen kann',
-  'season.quick.saved': 'Fürs Zukunfts-Ich',
-  'season.quick.savedSub': 'Vorschlag. Hebt die Tageszahl nicht an.',
-  'season.quick.keep': 'Behalten',
-  'season.quick.less': 'Ein Umschlag weniger',
-  'season.quick.more': 'Noch ein Umschlag',
-  'season.quick.merchant': {
-    one: '{name} · 1 Umschlag',
-    other: '{name} · {count} Umschläge',
-  },
-
-  'season.kicker.countdown': {
-    one: 'Noch 1 Tag bis {festival}',
-    other: 'Noch {count} Tage bis {festival}',
-  },
-  'season.kicker.holiday': '{festival}, Tag {day}',
-  'season.card.saved': 'Vorschlag: fürs Zukunfts-Ich sparen',
 };

@@ -4,12 +4,9 @@ import type { enIntents } from '../en-intents';
 // Apple's names are the Thai iPhone's own: คำสั่งลัด, กระเป๋าสตางค์, หน้าจอล็อค, หน้าจอโฮม,
 // ศูนย์ควบคุม, ปุ่มการทำงาน, แชร์. “Log to 6pm” is the shared shortcut's own name and stays as it is.
 export const thIntents: { readonly [Key in keyof typeof enIntents]: Entry } = {
-  'capture.settings.title': 'SpendMate จับรายจ่ายได้ยังไง',
   'capture.settings.summary': 'เปิดอยู่ {on} จาก {total}',
   'capture.status.on': 'เปิด',
   'capture.status.off': 'ปิด',
-  'capture.settings.widgets': 'วิดเจ็ต',
-  'capture.settings.widgetsValue': 'หน้าจอโฮมและล็อค',
   'capture.last': 'ล่าสุด: {name} · {time}',
 
   'capture.guide.back': 'การตั้งค่า',

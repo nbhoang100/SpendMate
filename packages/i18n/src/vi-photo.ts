@@ -2,10 +2,8 @@ import type { Entry } from './catalogue-types';
 import type { enPhoto } from './en-photo';
 
 export const viPhoto: { readonly [Key in keyof typeof enPhoto]: Entry } = {
-  'photo.empty': 'Chưa có ảnh',
   'photo.previous': 'Ảnh trước',
   'photo.next': 'Ảnh tiếp theo',
-  'photo.kept': 'Có ảnh kèm',
   'photo.slot': 'ẢNH',
   'photo.add': 'Thêm ảnh',
   'photo.open': 'Mở ảnh',
@@ -18,16 +16,6 @@ export const viPhoto: { readonly [Key in keyof typeof enPhoto]: Entry } = {
   'photo.removed': 'Đã gỡ ảnh. Khoản chi vẫn còn.',
   'photo.stamp.top': 'CHỈ LƯU',
   'photo.stamp.bottom': 'TRÊN MÁY NÀY',
-  'photo.clipOne': 'KẸP ẢNH',
   'photo.cameraOff': 'Camera đang tắt với 6pm. Bật lại trong Cài đặt.',
   'photo.failed': 'Không giữ được ảnh này.',
-  'photo.menu.title': "Chụp ảnh",
-  'photo.menu.hint': "Chọn cách thêm giao dịch",
-  'photo.menu.camera': "Chụp ảnh khoản chi",
-  'photo.menu.cameraHint': "Ghi lại khoản chi bằng hình ảnh",
-  'photo.menu.qr': "Quét VietQR",
-  'photo.menu.qrHint': "Quét mã QR ngân hàng",
-  'photo.menu.library': "Chọn ảnh từ thư viện",
-  'photo.menu.libraryHint': "Thêm ảnh có sẵn trên điện thoại",
-  'photo.menu.cancel': "Hủy",
 };

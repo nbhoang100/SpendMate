@@ -3,7 +3,6 @@ import type { enExport } from '../en-export';
 
 export const frExport: { readonly [Key in keyof typeof enExport]: Entry } = {
   'export.title': 'Exporter',
-  'export.row.value': 'CSV · Sheets',
   'export.empty': 'Rien à exporter pour l’instant. Ajoute d’abord une dépense.',
   'export.failed': 'Impossible de créer le fichier. Réessaie.',
 
@@ -14,7 +13,6 @@ export const frExport: { readonly [Key in keyof typeof enExport]: Entry } = {
   'export.csv.amount': 'Montant ({code})',
   'export.csv.status': 'Statut',
   'export.csv.source': 'Origine',
-  'export.csv.wallet': 'Moyen de paiement',
   'export.csv.note': 'Remarque',
   'export.csv.detail': 'Détails',
   'export.csv.forWork': 'Pour le travail',

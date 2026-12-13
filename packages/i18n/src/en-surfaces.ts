@@ -17,8 +17,6 @@ export const enSurfaces = {
   'surfaces.activity.waiting': 'Waiting · tap when paid',
   'surfaces.activity.to': '{amount} to {merchant}',
   'surfaces.activity.toMerchant': 'to {merchant}',
-  'surfaces.activity.toMerchantBank': 'to {merchant} · opened {bank}',
-  'surfaces.activity.waitingBank': 'Waiting · {bank}',
   'surfaces.activity.paid': 'Paid',
   'surfaces.context.today': 'Today',
   'surfaces.context.yesterday': 'Yesterday',

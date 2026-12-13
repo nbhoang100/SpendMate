@@ -24,7 +24,6 @@ export const zhHansSeason: { readonly [Key in keyof typeof enSeason]: Entry } = 
   'season.offer.daily': '到{festival}前每天',
   'season.offer.start': '开始存{festival}罐',
 
-  'season.bonus.kicker': '进账',
   'season.bonus.title': '这是你的{festival}奖金吗？',
   'season.bonus.slipJar': '{festival}罐',
   'season.bonus.jarFull': '{festival}罐 · 已满',
@@ -36,25 +35,4 @@ export const zhHansSeason: { readonly [Key in keyof typeof enSeason]: Entry } = 
   'season.bonus.yes': '好，就这样分',
   'season.bonus.yesAll': '好，存进罐里',
   'season.bonus.save': '改为存下 {amount}',
-
-  'season.quick.keypad': '键盘',
-  'season.quick.voice': '语音',
-  'season.quick.given': '发出',
-  'season.quick.received': '收到',
-  'season.quick.count': { other: '{count}个红包 × {each}' },
-  'season.quick.total': '= {amount}',
-  'season.quick.fromJar': '从{festival}罐里出',
-  'season.quick.jarLeft': '{from} → 剩 {to}',
-  'season.quick.counts': '算进今天',
-  'season.quick.countsSub': '还没有{festival}罐可以出这笔钱',
-  'season.quick.saved': '存给未来的你',
-  'season.quick.savedSub': '建议。不会提高今天的额度。',
-  'season.quick.keep': '保留',
-  'season.quick.less': '少一个红包',
-  'season.quick.more': '再加一个红包',
-  'season.quick.merchant': { other: '{name} · {count}个红包' },
-
-  'season.kicker.countdown': { other: '距离{festival}还有{count}天' },
-  'season.kicker.holiday': '{festival}第{day}天',
-  'season.card.saved': '建议：存给未来的你',
 };

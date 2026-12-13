@@ -44,38 +44,6 @@ export const deCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
   'capture.walk.wallet.hand2':
     'Setze „Betrag“ auf „Transaktion › Betrag“ und „Wo“ auf „Transaktion › Händler“.',
 
-  'capture.walk.email.s1Title': 'Gmail-Einstellungen am Computer öffnen',
-  'capture.walk.email.s1Body':
-    'In der Gmail-App lässt sich keine Weiterleitung einrichten. Klicke in Gmail im Browser auf das Zahnrad, dann auf „Alle Einstellungen aufrufen“.',
-  'capture.walk.email.s2Title': 'Weiterleitung und POP/IMAP',
-  'capture.walk.email.s2Body':
-    'Öffne diesen Tab und klicke auf „Weiterleitungsadresse hinzufügen“.',
-  'capture.walk.email.s3Title': 'Deine 6pm-Adresse einfügen',
-  'capture.walk.email.s3Body':
-    'Kopiere sie mit dem Button unten, füge sie ein, dann „Weiter“ und „Fortfahren“.',
-  'capture.walk.email.s4Title': 'Den Code aus SpendMate eingeben',
-  'capture.walk.email.s4Body':
-    'Gmail schickt eine Bestätigung an deine 6pm-Adresse, und SpendMate zeigt dir den Code. Gib ihn neben „Bestätigen“ ein.',
-  'capture.walk.email.s5Title': 'Einen Filter für Belege anlegen',
-  'capture.walk.email.s5Body':
-    'Leite nicht alles weiter. Öffne die Suchoptionen und trag deine Beleg-Absender bei „Von“ ein.',
-  'capture.walk.email.s6Title': 'An SpendMate weiterleiten',
-  'capture.walk.email.s6Body':
-    'Klicke auf „Filter erstellen“, hake „Weiterleiten an“ an, wähle deine 6pm-Adresse und klicke noch mal auf „Filter erstellen“.',
-  'capture.walk.email.otherTitle': 'Andere Mail-Dienste',
-  'capture.walk.email.outlook': 'Outlook.com',
-  'capture.walk.email.outlook1': 'Öffne im Browser „Einstellungen“, dann „E-Mail“, dann „Regeln“.',
-  'capture.walk.email.outlook2':
-    'Neue Regel hinzufügen: Kommt sie von deinen Beleg-Absendern, wird sie an deine 6pm-Adresse weitergeleitet.',
-  'capture.walk.email.outlook3':
-    'Speichern. Outlook bittet dich eventuell vorher, dich erneut anzumelden.',
-  'capture.walk.email.icloud': 'iCloud Mail',
-  'capture.walk.email.icloud1': 'Öffne auf icloud.com/mail „Einstellungen“, dann „Regeln“, dann +.',
-  'capture.walk.email.icloud2':
-    'Kommt eine Nachricht von einem Beleg-Absender, leite sie an deine 6pm-Adresse weiter.',
-  'capture.walk.email.icloud3':
-    'Eine Regel pro Absender. Bis sie greift, können 15 Minuten vergehen.',
-
   'capture.walk.share.s1Title': 'Den Beleg in deiner Banking-App öffnen',
   'capture.walk.share.s1Body':
     'Der Bildschirm nach einer Überweisung oder einer aus deinem Verlauf. Tippe auf „Teilen“.',
@@ -138,33 +106,4 @@ export const deCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
   'capture.walk.ios.image': 'Bild',
   'capture.walk.ios.copy': 'Kopieren',
   'capture.walk.ios.saveImage': 'Bild sichern',
-
-  'capture.walk.gmail.searchMail': 'In E-Mails suchen',
-  'capture.walk.gmail.quickSettings': 'Schnelleinstellungen',
-  'capture.walk.gmail.seeAll': 'Alle Einstellungen aufrufen',
-  'capture.walk.gmail.settings': 'Einstellungen',
-  'capture.walk.gmail.general': 'Allgemein',
-  'capture.walk.gmail.labels': 'Labels',
-  'capture.walk.gmail.filters': 'Filter und blockierte Adressen',
-  'capture.walk.gmail.forwarding': 'Weiterleitung und POP/IMAP',
-  'capture.walk.gmail.forwardingHead': 'Weiterleitung:',
-  'capture.walk.gmail.addAddress': 'Weiterleitungsadresse hinzufügen',
-  'capture.walk.gmail.enterAddress': 'Neue Weiterleitungsadresse eingeben:',
-  'capture.walk.gmail.next': 'Weiter',
-  'capture.walk.gmail.cancel': 'Abbrechen',
-  'capture.walk.gmail.proceed': 'Fortfahren',
-  'capture.walk.gmail.forwardTo': 'Eingehende E-Mails weiterleiten an',
-  'capture.walk.gmail.verify': 'Bestätigen',
-  'capture.walk.gmail.code': 'Bestätigungscode',
-  'capture.walk.gmail.disable': 'Weiterleitung deaktivieren',
-  'capture.walk.gmail.from': 'Von',
-  'capture.walk.gmail.subject': 'Betreff',
-  'capture.walk.gmail.hasWords': 'Enthält die Wörter',
-  'capture.walk.gmail.createFilter': 'Filter erstellen',
-  'capture.walk.gmail.search': 'Suchen',
-  'capture.walk.gmail.whenArrives': 'Wenn eine Nachricht genau den Suchkriterien entspricht:',
-  'capture.walk.gmail.skipInbox': 'Posteingang überspringen (archivieren)',
-  'capture.walk.gmail.markRead': 'Als gelesen markieren',
-  'capture.walk.gmail.forwardIt': 'Weiterleiten an:',
-  'capture.walk.gmail.inbox': 'Posteingang',
 };

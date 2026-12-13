@@ -4,8 +4,6 @@ import type { enShareCardsIncome } from '../en-share-cards-income';
 export const zhHansShareCardsIncome: {
   readonly [Key in keyof typeof enShareCardsIncome]: Entry;
 } = {
-  'shareCards.chipThanks': '发送感谢',
-
   'shareCards.covered.kicker': '{month} · 有钱就来',
   'shareCards.covered.title': '{landed}{covered}',
   'shareCards.covered.oneJob': '一单到账。',
@@ -45,18 +43,6 @@ export const zhHansShareCardsIncome: {
   'shareCards.thanks.asked': '{date}请款',
   'shareCards.thanks.landed': '{date} · {time}到账',
   'shareCards.thanks.paid': '已付清',
-
-  'shareCards.workYear.kicker': '{year} · 我的工作年',
-  'shareCards.workYear.title': '{jobs}，{clients}，一年。',
-  'shareCards.workYear.jobs': { other: '{count}单' },
-  'shareCards.workYear.clients': { other: '{count}位客户' },
-  'shareCards.workYear.titleOpen': { other: '开店{count}天，一年。' },
-  'shareCards.workYear.busiest': '最忙的月份',
-  'shareCards.workYear.byCode': '靠代码对上',
-  'shareCards.workYear.ofTotal': '{count}/{total}',
-  'shareCards.workYear.quiet': '最长安静期',
-  'shareCards.workYear.quietDays': { other: '{count}天' },
-  'shareCards.workYear.in': '收入',
 
   'companion.coveredCard.soft': '安静了{count}天，你还好好的。',
   'companion.coveredCard.cheeky': '安静{count}天。照样没事。',

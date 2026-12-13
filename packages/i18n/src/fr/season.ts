@@ -33,7 +33,6 @@ export const frSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.offer.daily': 'Chaque jour jusqu’à {festival}',
   'season.offer.start': 'Lancer la cagnotte {festival}',
 
-  'season.bonus.kicker': 'RENTRÉES',
   'season.bonus.title': 'Ta prime de {festival} ?',
   'season.bonus.slipJar': 'Cagnotte {festival}',
   'season.bonus.jarFull': 'Cagnotte {festival} · pleine',
@@ -45,34 +44,4 @@ export const frSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.bonus.yes': 'Oui, répartis comme ça',
   'season.bonus.yesAll': 'Oui, dans la cagnotte',
   'season.bonus.save': 'Plutôt mettre {amount} de côté',
-
-  'season.quick.keypad': 'Clavier',
-  'season.quick.voice': 'Voix',
-  'season.quick.given': 'Donné',
-  'season.quick.received': 'Reçu',
-  'season.quick.count': {
-    one: '1 enveloppe × {each}',
-    other: '{count} enveloppes × {each}',
-  },
-  'season.quick.total': '= {amount}',
-  'season.quick.fromJar': 'De la cagnotte {festival}',
-  'season.quick.jarLeft': '{from} → {to} restants',
-  'season.quick.counts': 'Compte pour aujourd’hui',
-  'season.quick.countsSub': 'Pas de cagnotte {festival} où le prendre',
-  'season.quick.saved': 'Pour toi du futur',
-  'season.quick.savedSub': 'Suggéré. Ne fait pas monter le chiffre du jour.',
-  'season.quick.keep': 'Garder',
-  'season.quick.less': 'Une enveloppe de moins',
-  'season.quick.more': 'Une enveloppe de plus',
-  'season.quick.merchant': {
-    one: '{name} · 1 enveloppe',
-    other: '{name} · {count} enveloppes',
-  },
-
-  'season.kicker.countdown': {
-    one: '{festival} dans 1 jour',
-    other: '{festival} dans {count} jours',
-  },
-  'season.kicker.holiday': '{festival}, jour {day}',
-  'season.card.saved': 'Suggéré : garde-le pour toi du futur',
 };

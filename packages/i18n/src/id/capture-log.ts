@@ -6,7 +6,6 @@ export const idCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry 
   'captureLog.off': 'Setiap tangkapan, langkah demi langkah',
   'captureLog.on': 'Aktif sejak {date} · 14 hari, hanya di ponsel ini',
   'captureLog.confirmOff': 'Matikan dan hapus log?',
-  'captureLog.private': 'Dihitung di sini. Tidak ada yang keluar kecuali kamu kirim log-nya.',
   'captureLog.send': 'Kirim log',
   'captureLog.sendNote':
     'Isinya kata-kata dari bankmu, termasuk nama dan jumlah. Kamu yang pilih siapa penerimanya.',
@@ -45,8 +44,6 @@ export const idCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry 
   'captureLog.step.failedNone': 'GAGAL · TIDAK ADA YANG DIBATALKAN',
   'captureLog.step.reversal': 'DIBALIKKAN · MEMBATALKAN YANG {time}',
   'captureLog.step.reversalNone': 'DIBALIKKAN · TIDAK DITEMUKAN',
-  'diary.voided.failed': 'TIDAK BERHASIL',
-  'diary.voided.reversal': 'DIBALIKKAN',
   'twin.ask': 'Sama dengan {amount} kamu pukul {time}?',
   'twin.same': 'Sama',
   'twin.no': 'Bukan',

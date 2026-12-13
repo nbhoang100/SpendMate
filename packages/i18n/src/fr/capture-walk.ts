@@ -44,35 +44,6 @@ export const frCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
   'capture.walk.wallet.hand2':
     'Règle Montant sur Transaction › Montant, et Où sur Transaction › Commerçant.',
 
-  'capture.walk.email.s1Title': 'Sur un ordinateur, ouvre les paramètres de Gmail',
-  'capture.walk.email.s1Body':
-    'Le transfert ne se règle pas dans l’app Gmail. Dans Gmail sur le Web, clique sur la roue dentée, puis Voir tous les paramètres.',
-  'capture.walk.email.s2Title': 'Transfert et POP/IMAP',
-  'capture.walk.email.s2Body': 'Ouvre cet onglet et clique sur Ajouter une adresse de transfert.',
-  'capture.walk.email.s3Title': 'Colle ton adresse SpendMate',
-  'capture.walk.email.s3Body':
-    'Copie-la avec le bouton ci-dessous, colle-la, puis Suivant et Continuer.',
-  'capture.walk.email.s4Title': 'Saisis le code que SpendMate t’affiche',
-  'capture.walk.email.s4Body':
-    'Gmail envoie une confirmation à ton adresse SpendMate, et SpendMate t’affiche le code. Tape-le à côté de Valider.',
-  'capture.walk.email.s5Title': 'Crée un filtre pour les tickets',
-  'capture.walk.email.s5Body':
-    'Ne transfère pas tout. Ouvre les options de recherche et mets les expéditeurs de tes tickets dans De.',
-  'capture.walk.email.s6Title': 'Transfère-les à SpendMate',
-  'capture.walk.email.s6Body':
-    'Clique sur Créer un filtre, coche Transférer à, choisis ton adresse SpendMate, puis Créer un filtre à nouveau.',
-  'capture.walk.email.otherTitle': 'Autres messageries',
-  'capture.walk.email.outlook': 'Outlook.com',
-  'capture.walk.email.outlook1': 'Sur le Web, ouvre Paramètres, puis Courrier, puis Règles.',
-  'capture.walk.email.outlook2':
-    'Ajoute une règle : si le message vient d’un expéditeur de tickets, transfère-le à ton adresse 6pm.',
-  'capture.walk.email.outlook3': 'Enregistre. Outlook peut d’abord te demander de te reconnecter.',
-  'capture.walk.email.icloud': 'iCloud Mail',
-  'capture.walk.email.icloud1': 'Sur icloud.com/mail, ouvre Réglages, puis Règles, puis +.',
-  'capture.walk.email.icloud2':
-    'Si un message vient d’un expéditeur de tickets, transfère-le à ton adresse 6pm.',
-  'capture.walk.email.icloud3': 'Une règle par expéditeur. Ça peut mettre 15 minutes à démarrer.',
-
   'capture.walk.share.s1Title': 'Ouvre le ticket dans ton app bancaire',
   'capture.walk.share.s1Body':
     'L’écran qui suit un virement, ou un ticket de ton historique. Touche Partager.',
@@ -135,34 +106,4 @@ export const frCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
   'capture.walk.ios.image': 'Image',
   'capture.walk.ios.copy': 'Copier',
   'capture.walk.ios.saveImage': 'Enregistrer l’image',
-
-  'capture.walk.gmail.searchMail': 'Rechercher dans les messages',
-  'capture.walk.gmail.quickSettings': 'Configuration rapide',
-  'capture.walk.gmail.seeAll': 'Voir tous les paramètres',
-  'capture.walk.gmail.settings': 'Paramètres',
-  'capture.walk.gmail.general': 'Général',
-  'capture.walk.gmail.labels': 'Libellés',
-  'capture.walk.gmail.filters': 'Filtres et adresses bloquées',
-  'capture.walk.gmail.forwarding': 'Transfert et POP/IMAP',
-  'capture.walk.gmail.forwardingHead': 'Transfert :',
-  'capture.walk.gmail.addAddress': 'Ajouter une adresse de transfert',
-  'capture.walk.gmail.enterAddress': 'Veuillez saisir une nouvelle adresse e-mail de transfert :',
-  'capture.walk.gmail.next': 'Suivant',
-  'capture.walk.gmail.cancel': 'Annuler',
-  'capture.walk.gmail.proceed': 'Continuer',
-  'capture.walk.gmail.forwardTo': 'Transférer une copie des messages entrants à',
-  'capture.walk.gmail.verify': 'Valider',
-  'capture.walk.gmail.code': 'code de validation',
-  'capture.walk.gmail.disable': 'Désactiver le transfert',
-  'capture.walk.gmail.from': 'De',
-  'capture.walk.gmail.subject': 'Objet',
-  'capture.walk.gmail.hasWords': 'Contient les mots',
-  'capture.walk.gmail.createFilter': 'Créer un filtre',
-  'capture.walk.gmail.search': 'Rechercher',
-  'capture.walk.gmail.whenArrives':
-    'Lorsqu’un message correspond exactement à vos critères de recherche :',
-  'capture.walk.gmail.skipInbox': 'Ignorer la boîte de réception (archiver)',
-  'capture.walk.gmail.markRead': 'Marquer comme lu',
-  'capture.walk.gmail.forwardIt': 'Transférer à :',
-  'capture.walk.gmail.inbox': 'Boîte de réception',
 };

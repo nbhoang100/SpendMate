@@ -116,27 +116,23 @@ describe('translatorFor', () => {
     expect(translatorFor('ios')('en', 'scan.handoff.store', { wallet: 'MB Bank' })).toBe(
       'MB Bank isn’t on this iPhone',
     );
-    expect(android('vi', 'today.meterUsed', { spent: '302k', line: '351k' })).toBe(
-      'Đã dùng 302k / 351k',
-    );
+    expect(android('vi', 'v2.today.dayCell', { day: 5, month: 12 })).toBe('Ngày 5 tháng 12');
   });
 
   it('picks an Android plural form from the count', () => {
-    expect(translatorFor('android')('en', 'backup.restore.sub', { count: 1 })).toBe(
-      '1 item · encrypted.',
-    );
+    expect(translatorFor('android')('en', 'v2.settings.countItems', { count: 1 })).toBe('1 item');
   });
 });
 
 describe('t', () => {
   it('fills placeholders in the asked language', () => {
-    expect(t('en', 'today.meterUsed', { spent: '302k', line: '351k' })).toBe('302k of 351k used');
-    expect(t('vi', 'today.meterUsed', { spent: '302k', line: '351k' })).toBe('Đã dùng 302k / 351k');
+    expect(t('en', 'v2.today.dayCell', { day: 5, month: 12 })).toBe('Day 5 of month 12');
+    expect(t('vi', 'v2.today.dayCell', { day: 5, month: 12 })).toBe('Ngày 5 tháng 12');
   });
 
   it('picks plural forms from the count', () => {
-    expect(t('en', 'today.inbox.waiting', { count: 1 })).toBe('1 waiting in Inbox');
-    expect(t('vi', 'today.inbox.waiting', { count: 4 })).toBe('4 khoản đang chờ trong Inbox');
+    expect(t('en', 'v2.settings.countItems', { count: 1 })).toBe('1 item');
+    expect(t('vi', 'v2.settings.countItems', { count: 4 })).toBe('4 mục');
   });
 
   it('reads French one for none and one, and other from two', () => {

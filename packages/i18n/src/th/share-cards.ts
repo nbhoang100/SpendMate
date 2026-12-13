@@ -3,7 +3,6 @@ import type { enShareCards } from '../en-share-cards';
 
 export const thShareCards: { readonly [Key in keyof typeof enShareCards]: Entry } = {
   'shareCards.chip': 'แชร์',
-  'shareCards.chipSplit': 'แชร์การแบ่งเงินเดือน',
   'shareCards.sheetTitle': 'แชร์',
   'shareCards.story': 'สตอรี่',
   'shareCards.post': 'โพสต์',
@@ -11,7 +10,6 @@ export const thShareCards: { readonly [Key in keyof typeof enShareCards]: Entry 
   'shareCards.hiddenSub': 'ซ่อนอยู่: เห็นแค่สัดส่วนและจำนวนครั้ง',
   'shareCards.shownSub': 'แสดงอยู่: ยอดเงินทุกยอดบนการ์ด',
   'shareCards.shareImage': 'แชร์รูป',
-  'shareCards.streak.reveal': { other: '{count} คืนติดกัน' },
   'shareCards.split.kicker': 'การแบ่งเงินของฉัน · {month}',
   'shareCards.split.lead': 'เงินเดือน',
   'shareCards.split.jars': { other: ': {count} กระปุก' },

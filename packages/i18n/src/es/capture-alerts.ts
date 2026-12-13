@@ -104,10 +104,6 @@ export const esCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
     'Deja que SpendMate siga funcionando para que los avisos lleguen aunque el móvil esté en reposo. Algunos móviles lo llaman Inicio automático o Actividad en segundo plano.',
   'capture.alerts.keepRunningChip': 'Batería → SpendMate',
   'capture.alerts.keepRunningOpen': 'Abrir ajustes de batería',
-  'capture.alerts.paused.title': 'Los avisos del banco están en pausa',
-  'capture.alerts.paused.body':
-    'SpendMate no puede ver tus notificaciones. Vuelve a darle acceso y tus pagos se anotarán solos otra vez.',
-  'capture.alerts.paused.action': 'Volver a dar acceso',
   'capture.alerts.steps.headline': 'Tus gastos se apuntan solos con los avisos de tu banco.',
   'capture.alerts.steps.addTitle': 'Añade el atajo',
   'capture.alerts.steps.addLine': 'Cuando se abra, toca Añadir atajo.',
