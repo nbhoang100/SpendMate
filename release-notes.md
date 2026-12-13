@@ -1,8 +1,23 @@
-# SpendMate 6.0.5
+# SpendMate 6.1.0
 
-Bản sửa theo list Boss duyệt sau khi test 6.0.2 trên iPhone thật. Cơ chế bắt cập nhật được giữ nguyên — bản 6.0.2 đang cài sẽ hiện màn hình bắt cập nhật lên 6.0.5.
+Bản dọn dẹp và bổ sung lớn sau 6.0.6.
 
-- Mở đầu: cụm chào mừng hạ xuống, thẻ biểu đồ demo 2.450.000đ to lên kèm animation nhún nhẹ; màn "Bạn tên gì" chỉ hiện hộp hổ phách xem trước khi đã gõ tên; 3 màn tên / Hóa đơn cố định / Sẵn sàng đồng bộ cùng cao độ.
-- Hôm nay: thẻ vàng "Đồng hành chi tiêu cùng bạn" to hơn, nổi bật hơn, animation thu gọn sống động hơn; cụm "GHI GẦN NHẤT" kéo dài xuống gần thanh tab; tờ Thêm chi tiêu về lại lưới danh mục 4×2 như bản trước, bỏ hẳn code kéo-đổi-thứ-tự gây lỗi animation bay icon.
-- Cài đặt: tờ sửa tên / thêm danh mục không còn giật khi bàn phím hiện (focus trễ 500ms); màn Tiện ích SpendMate giữ nguyên phía dưới khi mở QR thanh toán / Giao diện / Đơn vị tiền / Cài đặt widget (dạng stack); animation các màn con đồng bộ nhau; 2 nút dưới màn QR thanh toán và màn Phân tích chi tiêu hết bị thanh tab che; màn Danh mục đồng bộ UI.
-- Widget: thư viện tiện ích hiện xem trước có dữ liệu thật (hôm nay 185.000đ / 4 giao dịch, tháng 2.450.000đ, còn lại 315.000đ) thay cho thẻ "Mở SpendMate để cài đặt"; xoá 7 widget cũ của 6pm và 2 file Postcard phụ trợ, chỉ còn 3 kiểu Hôm nay / Tháng này / Nhanh.
+## Mới
+- Khoá app bằng Face ID hoặc mã PIN 4 số, bật/tắt trong Cài đặt.
+- Sao lưu và khôi phục bằng file, ngay trong Cài đặt và màn mở đầu.
+- Thông báo nhắc ngày lương và hoá đơn cố định chạy thật.
+- Bấm khoản chi trong Nhật ký hoặc chi tiết ngày để mở chi tiết đầy đủ, sửa/xoá được.
+- Danh mục chi tiêu dạng danh sách dài: ấn giữ kéo sắp xếp, xoá cả mục, đồng bộ mọi nơi chọn danh mục.
+- QR thanh toán hiện logo thật của 61 ngân hàng, có tìm kiếm.
+- Mèo cam vẫy tay ở Báo cáo, bấm vào có tương tác.
+- Tuỳ chọn theme thành mục riêng, nút chuyển sáng/tối mặt trời mặt trăng.
+- Chia sẻ hoá đơn và Phím tắt giờ vào sổ thật khi mở app.
+
+## Đã bỏ
+- Thu nhập, chia tiền/nợ, hũ chung, du lịch/tỷ giá, hộp thư đến, giao diện và font cũ.
+- Thông báo nhắc ghi chi tiêu.
+- Hàng nghìn dòng code chết không còn chức năng.
+
+## Khác
+- Bảng màu đồng bộ giấy ấm/hổ phách, chế độ Tối phủ cả các màn cũ.
+- Sửa lỗi vuốt chọn danh mục bị chồng/cắt ô.

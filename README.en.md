@@ -8,7 +8,7 @@
 
 A personal expense-management app for iPhone
 
-![Version](https://img.shields.io/badge/Version-6.0.6-005548)
+![Version](https://img.shields.io/badge/Version-6.1.0-005548)
 ![Platform](https://img.shields.io/badge/Platform-iOS-black)
 ![iOS](https://img.shields.io/badge/iOS-17%2B-blue)
 ![License](https://img.shields.io/badge/License-Apache%202.0-orange)
@@ -165,7 +165,8 @@ workflow builds and publishes the IPA. Current release branch: `spendmate`.
 
 ## Versions
 
-- **6.0.6** (2026-12-12) — current release.
+- **6.1.0** (2026-12-13) — current release: Face ID/PIN lock, file backup, drag-reorder categories, 61 bank logos, dead-code cleanup.
+- **6.0.6** (2026-12-12).
 - **6.0.5** (2026-12-11) — fixes after testing 6.0.2 — lower welcome
   cluster, bigger demo chart; Today gold card more prominent, Recent list stretched
   toward the tab bar, Add Expense categories back to a 2-row grid; Settings animations
