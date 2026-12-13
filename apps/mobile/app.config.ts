@@ -28,23 +28,11 @@ const APP_ID = 'com.nbhoang.spendmate';
 const APP_GROUP = 'group.com.nbhoang.spendmate';
 const APP_SCHEME = 'spendmate';
 
-const DEV: VariantConfig = {
-  name: APP_NAME,
-  bundleIdentifier: APP_ID,
-  androidPackage: APP_ID,
-  appGroup: APP_GROUP,
-  scheme: APP_SCHEME,
-  host: 'dev.at6pm.app',
-  legacyHost: '6pm-dev.oddeggs.studio',
-  updates: false,
-  increasedMemory: false,
-};
-
 /**
  * The release configuration: no server at all. `apiBase` is null and there are no upstream
  * associated domains, so backup/together/FX/funnel have nowhere to send anything (ADR-0001).
- * The build workflow sets APP_VARIANT=e2e-test, so that variant resolves here too and the
- * shipped IPA can never reach the upstream 6pm hosts.
+ * Every variant name (dev/prd/e2e-test/spendmate) resolves here, so no build
+ * can ever reach the upstream 6pm hosts.
  */
 const SPENDMATE: VariantConfig = {
   name: APP_NAME,
@@ -59,20 +47,10 @@ const SPENDMATE: VariantConfig = {
 };
 
 const VARIANTS: Record<AppVariant, VariantConfig> = {
-  dev: DEV,
+  dev: SPENDMATE,
   spendmate: SPENDMATE,
   'e2e-test': SPENDMATE,
-  prd: {
-    name: APP_NAME,
-    bundleIdentifier: APP_ID,
-    androidPackage: APP_ID,
-    appGroup: APP_GROUP,
-    scheme: APP_SCHEME,
-    host: 'at6pm.app',
-    legacyHost: '6pm.oddeggs.studio',
-    updates: false,
-    increasedMemory: false,
-  },
+  prd: SPENDMATE,
 };
 
 function resolveVariant(): AppVariant {
@@ -360,15 +338,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         : {},
     ],
 
-    [
-      '@sentry/react-native/expo',
-      {
-        organization: 'quocs',
-        project: '6pm',
-        url: 'https://sentry.io/',
-        disableAutoUpload: true,
-      },
-    ],
 
 
     './plugins/with-app-intents',
