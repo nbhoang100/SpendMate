@@ -193,9 +193,12 @@ export const V2_CURRENCIES: readonly V2CurrencyOption[] = [
 /* ------------------------------------------------------------------ */
 
 /**
- * The 16 banks on the QR thanh toán screen, in the sketch's order: the codes
- * `findBank` in `@6pm/domain` knows (VietinBank is ICB, Agribank is VBA).
- * The badge shows the code — "MoMo" for the wallet — on the bank's own color.
+ * Every bank and wallet on the QR thanh toán screen: all 61 with a bundled logo in
+ * `assets/banks`, by the codes `findBank` in `@6pm/domain` knows (VietinBank is ICB,
+ * Agribank is VBA). The sketch's 16 come first in its order; the rest follow by short
+ * name, and the panel's search covers the whole list. A bank 6pm has no app link for
+ * still opens gracefully: the payment QR is saved to photos and the amount copied, for
+ * the user to open that app themselves.
  */
 export const QR_BANK_IDS: readonly string[] = [
   'VCB',
@@ -214,6 +217,51 @@ export const QR_BANK_IDS: readonly string[] = [
   'SHB',
   'OCB',
   'LPB',
+  'ABB',
+  'BAB',
+  'BVB',
+  'CAKE',
+  'CBB',
+  'CIMB',
+  'CITIBANK',
+  'COOPBANK',
+  'DBS',
+  'EIB',
+  'GPB',
+  'HLBVN',
+  'HSBC',
+  'IBK-HCM',
+  'IBK-HN',
+  'IVB',
+  'KBANK',
+  'KLB',
+  'MAFC',
+  'MBV',
+  'MSB',
+  'NAB',
+  'NCB',
+  'PGB',
+  'PBVN',
+  'PVCB',
+  'PVDB',
+  'SGICB',
+  'SCB',
+  'SEAB',
+  'SHBVN',
+  'SCVN',
+  'TIMO',
+  'UBANK',
+  'UOB',
+  'VBSP',
+  'VAB',
+  'VIETBANK',
+  'VCCB',
+  'VTLMONEY',
+  'VIKKI',
+  'VNPTMONEY',
+  'VRB',
+  'WVN',
+  'ZALOPAY',
 ];
 
 /* ------------------------------------------------------------------ */

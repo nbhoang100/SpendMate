@@ -38,6 +38,7 @@ import { accountReady } from '../../data/receiving-account';
 import { setWidgetStyle, useWidgetStyle, type WidgetStyle } from '../../data/widget-style';
 import { useI18n, type I18n } from '../../i18n/i18n';
 import { useHomeCurrency, useMoneyFormat } from '../../money/use-money-format';
+import { BankLogo } from '../../ui/bank-logo/bank-logo';
 import { haptics } from '../../ui/haptics';
 import { Symbol } from '../../ui/icons/symbol';
 import { useDesignInsets } from '../../ui/layout/design-insets';
@@ -46,6 +47,8 @@ import { Switch } from '../../ui/primitives/switch';
 import { PaperEdge } from '../../ui/paper-edge';
 import { useToast } from '../../ui/toast/toast-host';
 import { body } from '../../ui/type/fonts';
+import { SearchField } from '../banks/bank-picker-parts';
+import { searchBanks } from '../banks/bank-search';
 import { V2Cat, CancelSaveRow, type V2Pal } from '../today/spendmate-v2-ui';
 import { widgetDataOf, type WidgetData } from '../surfaces/widget-data';
 import { useReceivingAccount } from '../owed/use-owed';
@@ -962,43 +965,27 @@ export function AnalysisPanel({
 /* QR thanh toán: pick the three bank apps, in the order they show. */
 /* ------------------------------------------------------------------ */
 
-/** The badge monogram: the sketch's code, not the domain's ("VTB", "AGR", "MoMo"). */
-function bankMonogram(bank: BankInfo): string {
-  if (bank.id === 'MOMO') return 'MoMo';
-  if (bank.id === 'ICB') return 'VTB';
-  if (bank.id === 'VBA') return 'AGR';
-  return bank.id;
-}
-
+/** The bank's real bundled logo (a monogram only if it ever has none), edged for white logos. */
 function BankAvatar({
+  pal,
   bank,
   size,
   radius,
 }: {
+  readonly pal: V2Pal;
   readonly bank: BankInfo;
   readonly size: number;
   readonly radius: number;
 }) {
-  const { t } = useI18n();
   return (
-    <View
-      style={{
-        width: size,
-        height: size,
-        borderRadius: radius,
-        backgroundColor: bank.color ?? '#E8DFD2',
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}
-    >
-      <Text
-        numberOfLines={1}
-        adjustsFontSizeToFit
-        style={{ ...body(12, 800), color: bank.color ? '#fff' : '#5B4A2F' }}
-      >
-        {bankMonogram(bank)}
-      </Text>
-    </View>
+    <BankLogo
+      id={bank.id}
+      size={size}
+      radius={radius}
+      neutral={pal.chip}
+      neutralInk={pal.ink}
+      edge={pal.line}
+    />
   );
 }
 
@@ -1018,10 +1005,12 @@ export function QrBanksPanel({
   const stored = useQrBankIds();
   const { sheetBottom } = useDesignInsets();
   const [draft, setDraft] = useState<readonly string[]>(stored);
+  const [query, setQuery] = useState('');
   const banks = useMemo(
     () => QR_BANK_IDS.map((id) => findBank(id)).filter((bank): bank is BankInfo => bank !== null),
     [],
   );
+  const shown = query.trim() === '' ? banks : searchBanks(banks, query);
   const chosen = draft
     .map((id) => banks.find((bank) => bank.id === id) ?? null)
     .filter((bank): bank is BankInfo => bank !== null);
@@ -1098,7 +1087,7 @@ export function QrBanksPanel({
                         <Text style={{ ...body(10, 800), letterSpacing: 1, color: pal.amberDeep }}>
                           {`APP ${slot + 1}`}
                         </Text>
-                        <BankAvatar bank={bank} size={36} radius={12} />
+                        <BankAvatar pal={pal} bank={bank} size={40} radius={13} />
                         <Text
                           numberOfLines={1}
                           adjustsFontSizeToFit
@@ -1123,6 +1112,23 @@ export function QrBanksPanel({
             <Text style={{ ...body(11, 800), letterSpacing: 1.2, color: pal.ink3 }}>
               {t('v2.settings.qrBanksLabel')}
             </Text>
+            <SearchField
+              inks={{
+                ink: pal.ink,
+                inkSoft: pal.ink2,
+                cell: pal.surface,
+                cardShadow: pal.shadow,
+                chipBg: pal.chip,
+                hair: pal.line,
+                accent: pal.amber,
+                accentClear: 'rgba(221,138,11,0)',
+                onAccent: '#ffffff',
+              }}
+              value={query}
+              placeholder={t('v2.settings.qrSearchPlaceholder')}
+              clearLabel={t('v2.settings.qrSearchClear')}
+              onChange={setQuery}
+            />
             <View
               style={{
                 backgroundColor: pal.surface,
@@ -1133,7 +1139,20 @@ export function QrBanksPanel({
                 boxShadow: '0 4px 16px rgba(120,80,10,.05)',
               }}
             >
-              {banks.map((bank, index) => {
+              {shown.length === 0 ? (
+                <Text
+                  style={{
+                    ...body(13.5, 600),
+                    color: pal.ink2,
+                    textAlign: 'center',
+                    paddingHorizontal: 18,
+                    paddingVertical: 22,
+                  }}
+                >
+                  {t('v2.settings.qrNoResults', { query: query.trim() })}
+                </Text>
+              ) : null}
+              {shown.map((bank, index) => {
                 const on = draft.includes(bank.id);
                 return (
                   <PressScale
@@ -1155,16 +1174,17 @@ export function QrBanksPanel({
                       backgroundColor: on ? pal.amberSoft : pal.surface,
                     }}
                   >
-                    <BankAvatar bank={bank} size={42} radius={13} />
+                    <BankAvatar pal={pal} bank={bank} size={42} radius={13} />
                     <View style={{ flex: 1, minWidth: 0 }}>
                       <Text numberOfLines={1} style={{ ...body(15, 700), color: pal.ink }}>
                         {bank.shortName}
                       </Text>
-                      {bank.id === 'MOMO' ? (
-                        <Text style={{ ...body(12), color: pal.ink2, marginTop: 2 }}>
-                          {t('v2.settings.qrWallet')}
-                        </Text>
-                      ) : null}
+                      <Text
+                        numberOfLines={1}
+                        style={{ ...body(12), color: pal.ink2, marginTop: 2 }}
+                      >
+                        {bank.kind === 'wallet' ? t('v2.settings.qrWallet') : bank.name}
+                      </Text>
                     </View>
                     <View
                       style={{

@@ -10,6 +10,7 @@ import { useQrBankIds } from '../../data/qr-banks';
 import { useI18n } from '../../i18n/i18n';
 import { moneyFormatFor } from '../../money/use-money-format';
 import { findBank, VND } from '@6pm/domain';
+import { BankLogo } from '../../ui/bank-logo/bank-logo';
 import { haptics } from '../../ui/haptics';
 import { PressScale } from '../../ui/primitives/press-scale';
 import { body } from '../../ui/type/fonts';
@@ -204,24 +205,14 @@ export function ScanPreview({
                     borderColor: selected ? pal.amber : pal.line,
                   }}
                 >
-                  <View
-                    style={{
-                      width: 34,
-                      height: 34,
-                      borderRadius: 12,
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      backgroundColor: bank.color ?? pal.surface3,
-                    }}
-                  >
-                    <Text
-                      numberOfLines={1}
-                      adjustsFontSizeToFit
-                      style={{ ...body(11, 800), color: bank.color ? '#fff' : pal.ink }}
-                    >
-                      {bank.id === 'MOMO' ? 'MoMo' : bank.id}
-                    </Text>
-                  </View>
+                  <BankLogo
+                    id={bank.id}
+                    size={38}
+                    radius={13}
+                    neutral={pal.chip}
+                    neutralInk={pal.ink}
+                    edge={pal.line}
+                  />
                   <Text
                     numberOfLines={1}
                     adjustsFontSizeToFit
