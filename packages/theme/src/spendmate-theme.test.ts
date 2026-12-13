@@ -49,14 +49,14 @@ describe('SpendMate Clean White', () => {
     expect(t.accent).toBe('#F0A832');
   });
 
-  it('keeps Noel and gives it snow-cream light and navy dark tokens', () => {
+  it('keeps Noel and gives it blue-green light and deep blue-green dark tokens', () => {
     expect(migrateThemeId('noel')).toBe('noel');
-    expect(themeTokens('noel').background).toBe('#F4EFE0');
-    expect(themeTokens('noel').accent).toBe('#C1272D');
+    expect(themeTokens('noel').background).toBe('#E4F1EC');
+    expect(themeTokens('noel').accent).toBe('#177245');
     const dark = themeTokens('noel', true);
     expect(dark.dark).toBe(true);
-    expect(dark.background).toBe('#0D1B33');
-    expect(dark.accent).toBe('#E9B44C');
+    expect(dark.background).toBe('#0A2530');
+    expect(dark.accent).toBe('#35B26F');
   });
 
   it('provides valid colour tokens', () => {

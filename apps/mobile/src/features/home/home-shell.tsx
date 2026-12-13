@@ -155,8 +155,6 @@ function Shell({ day, initialTab }: { readonly day: DailyNumber; readonly initia
         <OpenSpendProvider value={spread ? page.openSpend : null}>
           <DiaryBridgeProvider value={spread ? page.setDiaryDay : null}>
             <View style={{ flex: 1, backgroundColor: palette.st[2] }}>
-              <NoelSnow dark={dark} />
-
               <View
                 collapsable={false}
                 style={[
@@ -211,6 +209,7 @@ function Shell({ day, initialTab }: { readonly day: DailyNumber; readonly initia
                 </HomePage>
               </View>
 
+              <NoelSnow dark={dark} />
               {spread ? (
                 <View
                   style={{

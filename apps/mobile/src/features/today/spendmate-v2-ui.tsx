@@ -79,45 +79,45 @@ export const V2_DARK = {
 };
 export type V2Pal = typeof V2_LIGHT;
 
-/** Noel by day: snow cream, pine ink, cranberry accent, gold highlights. */
+/** Noel by day: icy blue-green, pine ink, green accent, red/gold highlights. Seasonal pattern: docs/adr/0002-seasonal-themes.md. */
 export const V2_NOEL_LIGHT: V2Pal = {
-  bg: '#F4EFE0',
-  surface: '#FFFDF4',
-  surface2: '#E3EAD9',
-  surface3: '#F3EAD2',
-  ink: '#17352A',
-  ink2: '#5C7263',
-  ink3: '#93A894',
-  line: '#D8DFC8',
-  track: '#E2E8D2',
-  amber: '#C1272D',
+  bg: '#E4F1EC',
+  surface: '#F7FCF8',
+  surface2: '#D8EBE0',
+  surface3: '#EAF5F0',
+  ink: '#0E2E2B',
+  ink2: '#3D6058',
+  ink3: '#7A9A92',
+  line: '#C4DDD2',
+  track: '#D2E7DC',
+  amber: '#177245',
   amber2: '#E9B44C',
-  amberDeep: '#8F1D22',
-  amberSoft: '#F9E3D8',
+  amberDeep: '#0E5A35',
+  amberSoft: '#DDF0E4',
   red: '#C1272D',
-  chip: '#EAF0DC',
-  gradient: 'linear-gradient(140deg,#1E5B43,#173F5F 60%,#122C4A)',
-  cardGradient: 'linear-gradient(145deg,#FFFDF4,#EAF0DC 58%,#F9E3D8)',
-  shadow: '0 14px 32px rgba(23,53,42,.14)',
+  chip: '#DCEFE6',
+  gradient: 'linear-gradient(140deg,#1E7A4F,#145C46 52%,#175E7A)',
+  cardGradient: 'linear-gradient(145deg,#EAF6EE,#D8EBE0 58%,#DCEBF2)',
+  shadow: '0 14px 32px rgba(14,60,50,.16)',
 };
-/** Noel by night: navy sky, cream ink, gold accent, cranberry warmth. */
+/** Noel by night: deep blue-green, mint ink, green accent, red hat warmth. */
 export const V2_NOEL_DARK: V2Pal = {
   ...V2_NOEL_LIGHT,
-  bg: '#0D1B33',
-  surface: '#16263F',
-  surface2: '#1E3350',
-  surface3: '#12233C',
-  ink: '#F7EFDA',
-  ink2: '#B9C4CE',
-  ink3: '#7E93A8',
-  line: '#2A4060',
-  track: '#24395A',
-  amber: '#E9B44C',
-  amberDeep: '#F2C96B',
-  amberSoft: '#3A2A18',
-  chip: '#1E3350',
-  gradient: 'linear-gradient(140deg,#1E5B43,#122C4A 60%,#0D1B33)',
-  cardGradient: 'linear-gradient(145deg,#1E3350,#16263F 58%,#12233C)',
+  bg: '#0A2530',
+  surface: '#10333A',
+  surface2: '#16404A',
+  surface3: '#0E2C3E',
+  ink: '#EAF6F0',
+  ink2: '#A9CFC2',
+  ink3: '#6E9A94',
+  line: '#1E4A52',
+  track: '#1A4250',
+  amber: '#35B26F',
+  amberDeep: '#7ED6A5',
+  amberSoft: '#143D33',
+  chip: '#16404A',
+  gradient: 'linear-gradient(140deg,#1E7A4F,#0F4A3E 52%,#14486E)',
+  cardGradient: 'linear-gradient(145deg,#16404A,#10333A 58%,#0E2C3E)',
   shadow: '0 14px 32px rgba(0,0,0,.4)',
 };
 
@@ -160,25 +160,77 @@ const SNOWFLAKES = [
   [80, 72, 3],
 ] as const;
 
-/** Gentle static snow over a Noel screen; pointer-transparent, reduce-motion safe. */
+/** Falling snow over every tab in a seasonal theme; pointer-transparent, reduce-motion safe. */
+function Snowflake({
+  left,
+  size,
+  delay,
+  duration,
+  dark,
+}: {
+  readonly left: number;
+  readonly size: number;
+  readonly delay: number;
+  readonly duration: number;
+  readonly dark: boolean;
+}) {
+  const reduce = useReducedMotion();
+  const fall = useSharedValue(0);
+  useEffect(() => {
+    if (reduce) return;
+    fall.value = withDelay(
+      delay,
+      withRepeat(withTiming(1, { duration, easing: Easing.linear }), -1),
+    );
+    return () => cancelAnimation(fall);
+  }, [delay, duration, fall, reduce]);
+  const style = useAnimatedStyle(() => ({
+    opacity: reduce
+      ? 0.7
+      : fall.value < 0.08
+        ? fall.value / 0.08
+        : 1 - Math.max(0, fall.value - 0.9) / 0.1,
+    transform: [
+      { translateY: reduce ? 0 : -40 + fall.value * 900 },
+      { translateX: reduce ? 0 : Math.sin(fall.value * 12.56) * 14 },
+    ],
+  }));
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={[
+        {
+          position: 'absolute',
+          left: `${left}%`,
+          top: 0,
+          width: size,
+          height: size,
+          borderRadius: size,
+          backgroundColor: dark ? 'rgba(255,255,255,.85)' : 'rgba(255,255,255,.95)',
+          boxShadow: '0 0 5px rgba(255,255,255,.9)',
+        },
+        style,
+      ]}
+    />
+  );
+}
+
 export function NoelSnow({ dark }: { readonly dark: boolean }) {
   const noel = useNoel();
   if (!noel) return null;
   return (
-    <View pointerEvents="none" style={{ position: 'absolute', inset: 0, zIndex: 2 }}>
+    <View
+      pointerEvents="none"
+      style={{ position: 'absolute', inset: 0, zIndex: 2, overflow: 'hidden' }}
+    >
       {SNOWFLAKES.map(([left, top, size], index) => (
-        <View
+        <Snowflake
           key={index}
-          style={{
-            position: 'absolute',
-            left: `${left}%`,
-            top: `${top}%`,
-            width: size,
-            height: size,
-            borderRadius: size,
-            backgroundColor: dark ? 'rgba(255,255,255,.75)' : 'rgba(255,255,255,.9)',
-            boxShadow: '0 0 4px rgba(255,255,255,.8)',
-          }}
+          left={left}
+          size={size + 1}
+          delay={top * 90}
+          duration={7000 + (index % 5) * 1400}
+          dark={dark}
         />
       ))}
     </View>
@@ -357,7 +409,7 @@ export function V2Cat({
           ) : (
             <Oval x={75} y={96} width={22} height={32} color="#ffd166" />
           )}
-          {crowned ? (
+          {crowned && !noel ? (
             <Group
               transform={[
                 { translateX: 64 },
@@ -414,7 +466,7 @@ export function V2Cat({
               <Circle cx={78} cy={51.5} r={1.7} color="#fff7e6" opacity={0.9} />
             </Group>
           ) : null}
-          {noel && !crowned ? (
+          {noel ? (
             <Group
               transform={[
                 { translateX: 64 },
@@ -616,7 +668,7 @@ export function V2Slogan({
   const stops = onAmber
     ? {
         colors: noel
-          ? ['#FFF7E0', '#F2C96B', '#FFE9B8', '#F6A8A8', '#FFF3D6', '#FFF7E0']
+          ? ['#FFFFFF', '#FFE9A8', '#D8F3E3', '#FFB3B3', '#FFF7E0', '#FFFFFF']
           : dark
             ? ['#FFF3D6', '#FFDF9E', '#FFC98F', '#FFB3C6', '#FFE9B8', '#FFF3D6']
             : ['#5C3A06', '#7A4A08', '#8A4B12', '#7C2D3E', '#6B4208', '#5C3A06'],

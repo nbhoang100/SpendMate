@@ -46,7 +46,7 @@ import { useClock } from '../../ui/theme/clock';
 import { body } from '../../ui/type/fonts';
 import { BackupConfirmSheet } from '../backup/backup-confirm-sheet';
 import { useBackupFileActions } from '../backup/use-backup-file-actions';
-import { v2Pal, type V2Pal } from '../today/spendmate-v2-ui';
+import { useNoel, v2Pal, type V2Pal } from '../today/spendmate-v2-ui';
 import { useLookSettings } from '../looks/look-settings-provider';
 import { askForReminders } from './close-reminder';
 import { stepEntering } from './onboarding-motion';
@@ -128,6 +128,7 @@ function Cat({
   readonly lively?: boolean;
 }) {
   const { t } = useI18n();
+  const noel = useNoel();
   const reduce = useReducedMotion();
   const bob = useSharedValue(0);
   useEffect(() => {
@@ -251,6 +252,24 @@ function Cat({
               <Oval x={75.0} y={96.0} width={22.0} height={32.0} color="#ffd166" />
             </>
           )}
+          {noel ? (
+            <Group
+              transform={[
+                { translateX: 64 },
+                { translateY: 30 },
+                { rotate: (-10 * Math.PI) / 180 },
+                { translateX: -64 },
+                { translateY: -30 },
+              ]}
+            >
+              <Path
+                path={pathOf('M36 34 Q44 4 78 2 Q96 2 100 16 Q84 12 76 24 Q88 28 92 34 Z')}
+                color="#C1272D"
+              />
+              <Oval x={32} y={28} width={64} height={14} color="#FFFDF4" />
+              <Circle cx={100} cy={18} r={8} color="#FFFDF4" />
+            </Group>
+          ) : null}
           <Path path={pathOf('M18 34 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z')} color="#f6bd60" />
           <Path
             path={pathOf(
