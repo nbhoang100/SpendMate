@@ -1,9 +1,7 @@
 import { useRouter } from 'expo-router';
-import { useMemo, useRef, useState, type ElementRef } from 'react';
+import { useEffect, useMemo, useRef, useState, type ElementRef } from 'react';
 import {
-  Alert,
   findNodeHandle,
-  PanResponder,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -11,12 +9,18 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
   Easing,
   FadeInUp,
   ReduceMotion,
   SlideInDown,
   SlideOutDown,
+  runOnJS,
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+  withTiming,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -224,10 +228,13 @@ export function PanelHeader({
 }
 
 /** "Danh mục chi tiêu": a long list — tap to edit, trash deletes the whole item
- * (with confirm), long-press and drag up/down to reorder. The order is the shared
- * category order, so every picker (add spend, photo, scan, QR) follows it. */
+ * with a Lucian #470 slide-out + 5s Undo pill (no confirm dialog), long-press
+ * and drag up/down to reorder. The order is the shared category order, so every
+ * picker (add spend, photo, scan, QR) follows it. */
 const CATEGORY_ROW_H = 64;
 const CATEGORY_ROW_GAP = 8;
+const CATEGORY_STEP = CATEGORY_ROW_H + CATEGORY_ROW_GAP;
+const UNDO_MS = 5000;
 
 function CategoryListRow({
   pal,
@@ -235,6 +242,7 @@ function CategoryListRow({
   cell,
   dragging,
   offsetY,
+  leaving,
   onEdit,
   onDelete,
   onDragStart,
@@ -246,6 +254,7 @@ function CategoryListRow({
   readonly cell: SettingsCategoryCell;
   readonly dragging: boolean;
   readonly offsetY: number;
+  readonly leaving: boolean;
   readonly onEdit: () => void;
   readonly onDelete: () => void;
   readonly onDragStart: () => void;
@@ -255,78 +264,190 @@ function CategoryListRow({
   const { t } = useI18n();
   const name = cell.labelKey ? t(cell.labelKey) : cell.name;
   const deletable = cell.row.id !== 'other' && cell.exists;
-  const pan = useRef(
-    PanResponder.create({
-      onMoveShouldSetPanResponder: () => false,
-      onPanResponderMove: (_, g) => onDragMove(g.dy),
-      onPanResponderRelease: () => onDragEnd(),
-      onPanResponderTerminate: () => onDragEnd(),
+  // Long-press then drag: the pan only activates after the press is held, so a
+  // plain tap still edits and the list still scrolls. (The old PanResponder was
+  // attached only after long-press state flipped, so moves never arrived.)
+  const pan = Gesture.Pan()
+    .activateAfterLongPress(260)
+    .onStart(() => {
+      runOnJS(haptics.tap)();
+      runOnJS(onDragStart)();
+    })
+    .onUpdate((event) => {
+      runOnJS(onDragMove)(event.translationY);
+    })
+    .onEnd(() => {
+      runOnJS(onDragEnd)();
+    })
+    .onFinalize(() => {
+      runOnJS(onDragEnd)();
+    });
+  const rowStyle = useAnimatedStyle(() => ({
+    height: withTiming(leaving ? 0 : CATEGORY_ROW_H, {
+      duration: 420,
+      easing: Easing.bezier(0.65, 0, 0.35, 1),
+      reduceMotion: ReduceMotion.System,
     }),
-  ).current;
+    opacity: withTiming(leaving ? 0 : 1, { duration: 240, reduceMotion: ReduceMotion.System }),
+    transform: [
+      {
+        translateY: dragging
+          ? offsetY
+          : withSpring(offsetY, { damping: 22, stiffness: 260, reduceMotion: ReduceMotion.System }),
+      },
+      {
+        translateX: withTiming(leaving ? -46 : 0, {
+          duration: 320,
+          easing: Easing.bezier(0.2, 0.8, 0.2, 1),
+          reduceMotion: ReduceMotion.System,
+        }),
+      },
+      { scale: withSpring(dragging ? 1.02 : leaving ? 0.96 : 1, { damping: 18, stiffness: 280 }) },
+    ],
+  }));
   return (
-    <View
-      {...(dragging ? pan.panHandlers : {})}
-      style={{
-        height: CATEGORY_ROW_H,
-        borderRadius: 20,
-        backgroundColor: pal.surface,
-        borderWidth: dragging ? 1.5 : 1,
-        borderColor: dragging ? pal.amber : pal.line,
-        flexDirection: 'row',
-        alignItems: 'center',
-        paddingHorizontal: 12,
-        gap: 12,
-        transform: [{ translateY: offsetY }, { scale: dragging ? 1.02 : 1 }],
-        zIndex: dragging ? 2 : 0,
-        boxShadow: dragging ? '0 10px 24px rgba(185,110,4,.28)' : undefined,
-      }}
+    <GestureDetector gesture={pan}>
+      <Animated.View
+        style={[
+          {
+            borderRadius: 20,
+            backgroundColor: pal.surface,
+            borderWidth: dragging ? 1.5 : 1,
+            borderColor: dragging ? pal.amber : pal.line,
+            flexDirection: 'row',
+            alignItems: 'center',
+            paddingHorizontal: 12,
+            gap: 12,
+            overflow: 'hidden',
+            zIndex: dragging ? 2 : 0,
+            boxShadow: dragging ? '0 10px 24px rgba(185,110,4,.28)' : undefined,
+          },
+          rowStyle,
+        ]}
+      >
+        <PressScale
+          scaleTo={0.98}
+          accessibilityRole="button"
+          accessibilityLabel={name}
+          onPress={onEdit}
+          style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48 }}
+        >
+          <View
+            style={{
+              width: 44,
+              height: 44,
+              borderRadius: 14,
+              backgroundColor: dark ? cell.pastel.darkBg : cell.pastel.lightBg,
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <Symbol
+              name={cell.symbol}
+              size={22}
+              color={dark ? cell.pastel.darkFg : cell.pastel.lightFg}
+            />
+          </View>
+          <Text numberOfLines={1} style={{ ...body(15.5, 700), color: pal.ink, flex: 1 }}>
+            {name}
+          </Text>
+        </PressScale>
+        {deletable ? (
+          <PressScale
+            scaleTo={0.9}
+            accessibilityRole="button"
+            accessibilityLabel={t('v2.settings.categoryDelete')}
+            onPress={onDelete}
+            style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}
+          >
+            <Symbol name="delete" size={20} color={pal.red} />
+          </PressScale>
+        ) : null}
+        <View
+          accessibilityElementsHidden
+          style={{ width: 28, height: 44, alignItems: 'center', justifyContent: 'center' }}
+        >
+          <Symbol name="unfold_more" size={20} color={pal.ink3} />
+        </View>
+      </Animated.View>
+    </GestureDetector>
+  );
+}
+
+/** Lucian #470 Undo pill: countdown ring + seconds, springs in from below. */
+function CategoryUndoPill({
+  pal,
+  name,
+  secondsLeft,
+  progress,
+  onUndo,
+}: {
+  readonly pal: V2Pal;
+  readonly name: string;
+  readonly secondsLeft: number;
+  readonly progress: number;
+  readonly onUndo: () => void;
+}) {
+  const { t } = useI18n();
+  const pillStyle = useAnimatedStyle(() => ({
+    transform: [
+      { translateY: withSpring(0, { damping: 16, stiffness: 240, reduceMotion: ReduceMotion.System }) },
+      { scale: withSpring(1, { damping: 14, stiffness: 260, reduceMotion: ReduceMotion.System }) },
+    ],
+    opacity: withTiming(1, { duration: 180, reduceMotion: ReduceMotion.System }),
+  }));
+  return (
+    <Animated.View
+      style={[
+        {
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          bottom: 104,
+          alignItems: 'center',
+          zIndex: 60,
+        },
+        pillStyle,
+      ]}
     >
       <PressScale
-        scaleTo={0.98}
+        scaleTo={0.94}
         accessibilityRole="button"
-        accessibilityLabel={name}
-        onPress={onEdit}
-        onLongPress={() => {
-          haptics.tap();
-          onDragStart();
+        accessibilityLabel={`${t('pots.new.undo')} ${name}`}
+        onPress={onUndo}
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 10,
+          minHeight: 48,
+          paddingLeft: 12,
+          paddingRight: 18,
+          borderRadius: 999,
+          backgroundColor: pal.ink,
+          boxShadow: '0 14px 30px rgba(40,30,10,.35)',
         }}
-        delayLongPress={260}
-        style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48 }}
       >
         <View
           style={{
-            width: 44,
-            height: 44,
+            width: 28,
+            height: 28,
             borderRadius: 14,
-            backgroundColor: dark ? cell.pastel.darkBg : cell.pastel.lightBg,
+            borderWidth: 2.4,
+            borderColor: pal.amber2,
             alignItems: 'center',
             justifyContent: 'center',
+            opacity: 0.35 + progress * 0.65,
           }}
         >
-          <Symbol name={cell.symbol} size={22} color={dark ? cell.pastel.darkFg : cell.pastel.lightFg} />
+          <Text style={{ ...body(11, 800), color: pal.surface }}>{secondsLeft}</Text>
         </View>
-        <Text numberOfLines={1} style={{ ...body(15.5, 700), color: pal.ink, flex: 1 }}>
-          {name}
+        <Text numberOfLines={1} style={{ ...body(14, 700), color: pal.surface, maxWidth: 190 }}>
+          {t('v2.settings.categoryDeleted', { name })}
         </Text>
+        <Text style={{ ...body(14, 800), color: pal.amber2 }}>{t('pots.new.undo')}</Text>
+        <Symbol name="undo" size={17} color={pal.amber2} />
       </PressScale>
-      {deletable ? (
-        <PressScale
-          scaleTo={0.9}
-          accessibilityRole="button"
-          accessibilityLabel={t('v2.settings.categoryDelete')}
-          onPress={onDelete}
-          style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}
-        >
-          <Symbol name="delete" size={20} color={pal.red} />
-        </PressScale>
-      ) : null}
-      <View
-        accessibilityElementsHidden
-        style={{ width: 28, height: 44, alignItems: 'center', justifyContent: 'center' }}
-      >
-        <Symbol name="unfold_more" size={20} color={pal.ink3} />
-      </View>
-    </View>
+    </Animated.View>
   );
 }
 
@@ -354,11 +475,14 @@ export function CategoriesPanel({
   const [dragId, setDragId] = useState<string | null>(null);
   const [dragDy, setDragDy] = useState(0);
   const [localOrder, setLocalOrder] = useState<readonly string[] | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<SettingsCategoryCell | null>(null);
+  const [undoLeft, setUndoLeft] = useState(UNDO_MS);
+  const pendingRef = useRef<SettingsCategoryCell | null>(null);
   const ordered = localOrder
     ? [...cells].sort((a, b) => localOrder.indexOf(a.row.id) - localOrder.indexOf(b.row.id))
     : cells;
   const dragIndex = dragId ? ordered.findIndex((c) => c.row.id === dragId) : -1;
-  const shift = Math.round(dragDy / (CATEGORY_ROW_H + CATEGORY_ROW_GAP));
+  const shift = Math.round(dragDy / CATEGORY_STEP);
   const targetIndex =
     dragIndex < 0 ? -1 : Math.max(0, Math.min(ordered.length - 1, dragIndex + shift));
 
@@ -375,21 +499,46 @@ export function CategoriesPanel({
     setDragDy(0);
   };
 
-  const confirmDelete = (cell: SettingsCategoryCell) => {
-    const name = cell.labelKey ? t(cell.labelKey) : cell.name;
-    Alert.alert(
-      t('v2.settings.categoryDeleteTitle', { name }),
-      t('v2.settings.categoryDeleteBody'),
-      [
-        { text: t('v2.common.cancel'), style: 'cancel' },
-        {
-          text: t('v2.settings.categoryDelete'),
-          style: 'destructive',
-          onPress: () => onDelete(cell),
-        },
-      ],
-    );
+  // Delete waits out the Undo window locally; only then does it reach the data
+  // layer, so Undo is a pure spring-back with nothing to restore.
+  const commitDelete = (cell: SettingsCategoryCell) => {
+    if (pendingRef.current?.row.id !== cell.row.id) return;
+    pendingRef.current = null;
+    setPendingDelete(null);
+    onDelete(cell);
   };
+  const startDelete = (cell: SettingsCategoryCell) => {
+    if (pendingRef.current) commitDelete(pendingRef.current);
+    haptics.tap();
+    pendingRef.current = cell;
+    setPendingDelete(cell);
+    setUndoLeft(UNDO_MS);
+  };
+  const undoDelete = () => {
+    pendingRef.current = null;
+    setPendingDelete(null);
+    haptics.success();
+  };
+  useEffect(() => {
+    if (!pendingDelete) return;
+    const started = Date.now();
+    const tick = setInterval(() => {
+      const left = UNDO_MS - (Date.now() - started);
+      setUndoLeft(Math.max(0, left));
+      if (left <= 0) commitDelete(pendingDelete);
+    }, 100);
+    return () => clearInterval(tick);
+    // commitDelete reads pendingRef, so the interval only depends on the cell.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingDelete]);
+  // Leaving the panel commits a pending delete rather than dropping it.
+  useEffect(
+    () => () => {
+      if (pendingRef.current) onDelete(pendingRef.current);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
 
   return (
     <PanelContainer pal={pal}>
@@ -416,10 +565,20 @@ export function CategoriesPanel({
             {ordered.map((cell, index) => {
               let offsetY = 0;
               if (dragId === cell.row.id) offsetY = dragDy;
-              else if (dragIndex >= 0 && targetIndex > dragIndex && index > dragIndex && index <= targetIndex)
-                offsetY = -(CATEGORY_ROW_H + CATEGORY_ROW_GAP);
-              else if (dragIndex >= 0 && targetIndex < dragIndex && index < dragIndex && index >= targetIndex)
-                offsetY = CATEGORY_ROW_H + CATEGORY_ROW_GAP;
+              else if (
+                dragIndex >= 0 &&
+                targetIndex > dragIndex &&
+                index > dragIndex &&
+                index <= targetIndex
+              )
+                offsetY = -CATEGORY_STEP;
+              else if (
+                dragIndex >= 0 &&
+                targetIndex < dragIndex &&
+                index < dragIndex &&
+                index >= targetIndex
+              )
+                offsetY = CATEGORY_STEP;
               return (
                 <CategoryListRow
                   key={cell.row.id}
@@ -428,8 +587,9 @@ export function CategoriesPanel({
                   cell={cell}
                   dragging={dragId === cell.row.id}
                   offsetY={offsetY}
+                  leaving={pendingDelete?.row.id === cell.row.id}
                   onEdit={() => onEdit(cell)}
-                  onDelete={() => confirmDelete(cell)}
+                  onDelete={() => startDelete(cell)}
                   onDragStart={() => {
                     setDragId(cell.row.id);
                     setDragDy(0);
@@ -474,6 +634,15 @@ export function CategoriesPanel({
           </Text>
         </PanelFade>
       </ScrollView>
+      {pendingDelete ? (
+        <CategoryUndoPill
+          pal={pal}
+          name={pendingDelete.labelKey ? t(pendingDelete.labelKey) : pendingDelete.name}
+          secondsLeft={Math.max(1, Math.ceil(undoLeft / 1000))}
+          progress={undoLeft / UNDO_MS}
+          onUndo={undoDelete}
+        />
+      ) : null}
     </PanelContainer>
   );
 }

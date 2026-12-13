@@ -65,6 +65,20 @@ describe('resolveV2Categories', () => {
     expect(displayCategoryName(resolved[2]?.row)).toBe('Di chuyển');
   });
 
+  it('never resurrects a sketch category the person deleted', () => {
+    const resolved = resolveV2Categories([
+      category({}),
+      category({
+        id: 'transport',
+        name: 'Đi lại',
+        icon: 'two_wheeler',
+        sort: 1,
+        archivedAt: '2026-12-13T08:00:00.000Z',
+      }),
+    ]);
+    expect(resolved.map((item) => item.spec.key)).not.toContain('transport');
+  });
+
   it('creates Hóa đơn and Khác on first save when they are missing', () => {
     const resolved = resolveV2Categories([category({})]);
     expect(resolved.find((item) => item.spec.key === 'bills')?.makeCategory).toMatchObject({

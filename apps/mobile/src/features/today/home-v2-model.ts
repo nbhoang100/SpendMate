@@ -153,11 +153,20 @@ const fold = (value: string) => value.trim().toLocaleLowerCase('vi-VN');
 export function resolveV2Categories(categories: readonly CategoryRow[]): ResolvedV2Category[] {
   const live = categories.filter((category) => category.archivedAt === null);
   const nextSort = categories.reduce((max, category) => Math.max(max, category.sort + 1), 0);
-  return V2_CATEGORIES.map((spec, index) => {
+  return V2_CATEGORIES.flatMap((spec, index) => {
     const found =
       live.find((category) => spec.ids.includes(category.id)) ??
       live.find((category) => spec.aliases.includes(fold(category.name)));
-    if (found) return { spec, row: found };
+    if (found) return [{ spec, row: found }];
+    // A sketch category the person deleted stays deleted: its archived row is the
+    // proof it once existed, so never synthesize a phantom replacement (that made
+    // "Di chuyển" reappear with the default icon right after deleting "Đi lại").
+    const wasDeleted = categories.some(
+      (category) =>
+        category.archivedAt !== null &&
+        (spec.ids.includes(category.id) || spec.aliases.includes(fold(category.name))),
+    );
+    if (wasDeleted) return [];
     const row: CategoryRow = {
       id: spec.key,
       name: spec.label,
@@ -167,7 +176,7 @@ export function resolveV2Categories(categories: readonly CategoryRow[]): Resolve
       sort: nextSort + index,
       archivedAt: null,
     };
-    return { spec, row, makeCategory: row };
+    return [{ spec, row, makeCategory: row }];
   });
 }
 
