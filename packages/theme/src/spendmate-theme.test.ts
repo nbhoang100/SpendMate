@@ -1,32 +1,35 @@
 import { describe, expect, it } from 'vitest';
-import {
-  DEFAULT_THEME,
-  THEME_IDS,
-  migrateThemeId,
-  themeTokens,
-} from './spendmate-theme';
+import { DEFAULT_THEME, THEME_IDS, migrateThemeId, themeTokens } from './spendmate-theme';
 
 describe('SpendMate Clean White', () => {
-  it('has exactly one appearance', () => {
-    expect(THEME_IDS).toEqual(['white']);
+  it('has default and Noel appearances', () => {
+    expect(THEME_IDS).toEqual(['white', 'noel']);
     expect(DEFAULT_THEME).toBe('white');
   });
 
   it('migrates every legacy appearance', () => {
     for (const id of [
-      'basic', 'golden', 'lacquer', 'glaze',
-      'riso', 'monsoon', 'cafe', 'neon',
-      'expo', 'paper', 'lantern',
-      'emerald', 'midnight', 'sand',
+      'basic',
+      'golden',
+      'lacquer',
+      'glaze',
+      'riso',
+      'monsoon',
+      'cafe',
+      'neon',
+      'expo',
+      'paper',
+      'lantern',
+      'emerald',
+      'midnight',
+      'sand',
     ]) {
       expect(migrateThemeId(id)).toBe('white');
     }
   });
 
   it('handles missing or invalid settings', () => {
-    for (const value of [
-      null, undefined, '', 'unknown', 42, {},
-    ]) {
+    for (const value of [null, undefined, '', 'unknown', 42, {}]) {
       expect(migrateThemeId(value)).toBe('white');
     }
   });
@@ -44,6 +47,16 @@ describe('SpendMate Clean White', () => {
     expect(t.dark).toBe(true);
     expect(t.background).toBe('#171106');
     expect(t.accent).toBe('#F0A832');
+  });
+
+  it('keeps Noel and gives it snow-cream light and navy dark tokens', () => {
+    expect(migrateThemeId('noel')).toBe('noel');
+    expect(themeTokens('noel').background).toBe('#F4EFE0');
+    expect(themeTokens('noel').accent).toBe('#C1272D');
+    const dark = themeTokens('noel', true);
+    expect(dark.dark).toBe(true);
+    expect(dark.background).toBe('#0D1B33');
+    expect(dark.accent).toBe('#E9B44C');
   });
 
   it('provides valid colour tokens', () => {

@@ -23,7 +23,7 @@ import { useDesignInsets } from '../../ui/layout/design-insets';
 import { PressScale } from '../../ui/primitives/press-scale';
 import { body } from '../../ui/type/fonts';
 import { displayCategoryName, spendTitle } from './home-v2-model';
-import { CategoryBadge, V2Cat, v2Pal } from './spendmate-v2-ui';
+import { CategoryBadge, V2Cat, useV2Pal } from './spendmate-v2-ui';
 
 const pad = (value: number) => String(value).padStart(2, '0');
 const dateOfDay = (day: string) => new Date(`${day}T12:00:00`);
@@ -128,7 +128,7 @@ export function DayDetail({
 }) {
   const { t, language } = useI18n();
   const router = useRouter();
-  const pal = v2Pal(dark);
+  const pal = useV2Pal();
   // Drawn inside the home page, under the floating tab bar: its foot clears the bar.
   const { sheetBottom } = useDesignInsets();
   const [tab, setTab] = useState<'list' | 'timeline'>('list');

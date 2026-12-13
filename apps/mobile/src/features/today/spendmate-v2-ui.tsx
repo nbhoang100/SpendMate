@@ -28,7 +28,11 @@ import {
 
 import type { CategoryRow } from '@6pm/domain';
 
+import type { ThemeId } from '@6pm/theme';
+
+import { useHomeDark } from '../../data/home-theme';
 import { useI18n } from '../../i18n/i18n';
+import { useLookSettings } from '../looks/look-settings-provider';
 import { Symbol, isSymbolName } from '../../ui/icons/symbol';
 import { PressScale } from '../../ui/primitives/press-scale';
 import { body } from '../../ui/type/fonts';
@@ -74,7 +78,112 @@ export const V2_DARK = {
   shadow: '0 14px 32px rgba(0,0,0,.35)',
 };
 export type V2Pal = typeof V2_LIGHT;
-export const v2Pal = (dark: boolean): V2Pal => (dark ? V2_DARK : V2_LIGHT);
+
+/** Noel by day: snow cream, pine ink, cranberry accent, gold highlights. */
+export const V2_NOEL_LIGHT: V2Pal = {
+  bg: '#F4EFE0',
+  surface: '#FFFDF4',
+  surface2: '#E3EAD9',
+  surface3: '#F3EAD2',
+  ink: '#17352A',
+  ink2: '#5C7263',
+  ink3: '#93A894',
+  line: '#D8DFC8',
+  track: '#E2E8D2',
+  amber: '#C1272D',
+  amber2: '#E9B44C',
+  amberDeep: '#8F1D22',
+  amberSoft: '#F9E3D8',
+  red: '#C1272D',
+  chip: '#EAF0DC',
+  gradient: 'linear-gradient(140deg,#1E5B43,#173F5F 60%,#122C4A)',
+  cardGradient: 'linear-gradient(145deg,#FFFDF4,#EAF0DC 58%,#F9E3D8)',
+  shadow: '0 14px 32px rgba(23,53,42,.14)',
+};
+/** Noel by night: navy sky, cream ink, gold accent, cranberry warmth. */
+export const V2_NOEL_DARK: V2Pal = {
+  ...V2_NOEL_LIGHT,
+  bg: '#0D1B33',
+  surface: '#16263F',
+  surface2: '#1E3350',
+  surface3: '#12233C',
+  ink: '#F7EFDA',
+  ink2: '#B9C4CE',
+  ink3: '#7E93A8',
+  line: '#2A4060',
+  track: '#24395A',
+  amber: '#E9B44C',
+  amberDeep: '#F2C96B',
+  amberSoft: '#3A2A18',
+  chip: '#1E3350',
+  gradient: 'linear-gradient(140deg,#1E5B43,#122C4A 60%,#0D1B33)',
+  cardGradient: 'linear-gradient(145deg,#1E3350,#16263F 58%,#12233C)',
+  shadow: '0 14px 32px rgba(0,0,0,.4)',
+};
+
+export const v2Pal = (dark: boolean, look: ThemeId = 'white'): V2Pal =>
+  look === 'noel' ? (dark ? V2_NOEL_DARK : V2_NOEL_LIGHT) : dark ? V2_DARK : V2_LIGHT;
+
+/** The palette every V2 screen wears: chosen theme plus the Sáng/Tối toggle. */
+export function useV2Pal(): V2Pal {
+  const dark = useHomeDark();
+  const { look } = useLookSettings();
+  return v2Pal(dark, look);
+}
+
+/** Whether the Noel theme is on (Santa cat, snow, garland accents). */
+export function useNoel(): boolean {
+  return useLookSettings().look === 'noel';
+}
+
+const SNOWFLAKES = [
+  [4, 6, 3],
+  [12, 22, 2],
+  [20, 10, 4],
+  [28, 30, 2],
+  [36, 14, 3],
+  [44, 26, 2],
+  [52, 8, 3],
+  [60, 20, 2],
+  [68, 12, 4],
+  [76, 28, 2],
+  [84, 16, 3],
+  [92, 24, 2],
+  [8, 44, 2],
+  [24, 52, 3],
+  [40, 46, 2],
+  [56, 54, 3],
+  [72, 48, 2],
+  [88, 56, 3],
+  [16, 70, 3],
+  [48, 74, 2],
+  [80, 72, 3],
+] as const;
+
+/** Gentle static snow over a Noel screen; pointer-transparent, reduce-motion safe. */
+export function NoelSnow({ dark }: { readonly dark: boolean }) {
+  const noel = useNoel();
+  if (!noel) return null;
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', inset: 0, zIndex: 2 }}>
+      {SNOWFLAKES.map(([left, top, size], index) => (
+        <View
+          key={index}
+          style={{
+            position: 'absolute',
+            left: `${left}%`,
+            top: `${top}%`,
+            width: size,
+            height: size,
+            borderRadius: size,
+            backgroundColor: dark ? 'rgba(255,255,255,.75)' : 'rgba(255,255,255,.9)',
+            boxShadow: '0 0 4px rgba(255,255,255,.8)',
+          }}
+        />
+      ))}
+    </View>
+  );
+}
 
 function pathOf(d: string) {
   return Skia.Path.MakeFromSVGString(d) ?? Skia.Path.Make();
@@ -102,6 +211,7 @@ export function V2Cat({
   readonly waving?: boolean;
 }) {
   const { t } = useI18n();
+  const noel = useNoel();
   const reduce = useReducedMotion();
   const bob = useSharedValue(0);
   const jump = useSharedValue(0);
@@ -304,6 +414,24 @@ export function V2Cat({
               <Circle cx={78} cy={51.5} r={1.7} color="#fff7e6" opacity={0.9} />
             </Group>
           ) : null}
+          {noel ? (
+            <Group
+              transform={[
+                { translateX: 64 },
+                { translateY: 30 },
+                { rotate: -10 },
+                { translateX: -64 },
+                { translateY: -30 },
+              ]}
+            >
+              <Path
+                path={pathOf('M36 34 Q44 4 78 2 Q96 2 100 16 Q84 12 76 24 Q88 28 92 34 Z')}
+                color="#C1272D"
+              />
+              <Oval x={32} y={28} width={64} height={14} color="#FFFDF4" />
+              <Circle cx={100} cy={18} r={8} color="#FFFDF4" />
+            </Group>
+          ) : null}
           <Path path={pathOf('M18 34 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z')} color="#f6bd60" />
           <Path
             path={pathOf(
@@ -427,6 +555,7 @@ export function V2Slogan({
   readonly wrapWidth?: number;
 }) {
   const { t } = useI18n();
+  const noel = useNoel();
   const reduce = useReducedMotion();
   const bob = useSharedValue(0);
   const shine = useSharedValue(0);
@@ -479,16 +608,18 @@ export function V2Slogan({
           return out.length === 0 ? [text] : out;
         })();
   const lineHeight = size * 1.26;
-  const width = Math.max(
-    ...lines.map((line) => Math.ceil(font.measureText(line).width) + 8),
-  );
+  const width = Math.max(...lines.map((line) => Math.ceil(font.measureText(line).width) + 8));
   const height =
-    lines.length === 1 ? Math.ceil(size * 1.45) : Math.ceil(size * 1.08 + (lines.length - 1) * lineHeight + size * 0.37);
+    lines.length === 1
+      ? Math.ceil(size * 1.45)
+      : Math.ceil(size * 1.08 + (lines.length - 1) * lineHeight + size * 0.37);
   const stops = onAmber
     ? {
-        colors: dark
-          ? ['#FFF3D6', '#FFDF9E', '#FFC98F', '#FFB3C6', '#FFE9B8', '#FFF3D6']
-          : ['#5C3A06', '#7A4A08', '#8A4B12', '#7C2D3E', '#6B4208', '#5C3A06'],
+        colors: noel
+          ? ['#FFF7E0', '#F2C96B', '#FFE9B8', '#F6A8A8', '#FFF3D6', '#FFF7E0']
+          : dark
+            ? ['#FFF3D6', '#FFDF9E', '#FFC98F', '#FFB3C6', '#FFE9B8', '#FFF3D6']
+            : ['#5C3A06', '#7A4A08', '#8A4B12', '#7C2D3E', '#6B4208', '#5C3A06'],
         positions: [0, 0.24, 0.46, 0.66, 0.84, 1],
       }
     : {
@@ -502,7 +633,16 @@ export function V2Slogan({
     () => vec(2.2 * width - 1.2 * width * shine.value, height),
     [height, shine, width],
   );
-  const sparkColor = onAmber ? (dark ? '#FFF7E0' : '#7A4A08') : dark ? '#f6bd60' : '#dd8a0b';
+  const sparkColor =
+    onAmber && noel
+      ? '#F2C96B'
+      : onAmber
+        ? dark
+          ? '#FFF7E0'
+          : '#7A4A08'
+        : dark
+          ? '#f6bd60'
+          : '#dd8a0b';
   return (
     <Animated.View
       style={[{ width, height, alignItems: lines.length === 1 ? 'center' : 'flex-start' }, style]}
@@ -510,13 +650,7 @@ export function V2Slogan({
     >
       <Canvas style={{ width, height }}>
         {lines.map((line, index) => (
-          <SkiaText
-            key={line}
-            x={4}
-            y={size * 1.08 + index * lineHeight}
-            text={line}
-            font={font}
-          >
+          <SkiaText key={line} x={4} y={size * 1.08 + index * lineHeight} text={line} font={font}>
             <LinearGradient
               start={gradientStart}
               end={gradientEnd}
@@ -549,7 +683,7 @@ export function CategoryBadge({
   readonly dark: boolean;
   readonly size?: number;
 }) {
-  const pal = v2Pal(dark);
+  const pal = useV2Pal();
   const resolved = spec ?? specForCategory(category);
   const icon =
     resolved?.icon ?? (category && isSymbolName(category.icon) ? category.icon : 'grid_view');

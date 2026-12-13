@@ -47,6 +47,7 @@ import { body } from '../../ui/type/fonts';
 import { BackupConfirmSheet } from '../backup/backup-confirm-sheet';
 import { useBackupFileActions } from '../backup/use-backup-file-actions';
 import { v2Pal, type V2Pal } from '../today/spendmate-v2-ui';
+import { useLookSettings } from '../looks/look-settings-provider';
 import { askForReminders } from './close-reminder';
 import { stepEntering } from './onboarding-motion';
 
@@ -517,7 +518,7 @@ export function OpeningFlow({ startStep = 0 }: { readonly startStep?: number }) 
   const { top, bottom } = useDesignInsets();
   const column = usePhoneColumn();
   const [dark, setDark] = useState(false);
-  const pal = v2Pal(dark);
+  const pal = v2Pal(dark, useLookSettings().look);
   const [step, setStep] = useState<Step>(
     () => Math.max(0, Math.min(3, Math.trunc(startStep))) as Step,
   );
@@ -1402,11 +1403,7 @@ export function OpeningFlow({ startStep = 0 }: { readonly startStep?: number }) 
         </View>
       </ScrollView>
       <View style={{ paddingTop: 16 }}>
-        <ReadyButton
-          pal={pal}
-          label={t('v2.opening.enterApp')}
-          onPress={() => void finish()}
-        />
+        <ReadyButton pal={pal} label={t('v2.opening.enterApp')} onPress={() => void finish()} />
       </View>
     </View>
   );
@@ -1435,7 +1432,7 @@ export function OpeningFlow({ startStep = 0 }: { readonly startStep?: number }) 
 
       {backup.offer !== null ? (
         <BackupConfirmSheet
-          pal={v2Pal(dark)}
+          pal={pal}
           dark={dark}
           bottomPadding={bottom(22)}
           offer={backup.offer}

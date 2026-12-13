@@ -28,7 +28,7 @@ import { useHomePageScroll } from '../home/home-scroll';
 import { MonthPickerSheet } from '../plan/report-v2-sheets';
 import { monthRange } from '../plan/report-v2-model';
 import { isKeptExpense } from '../today/home-v2-model';
-import { V2Cat, v2Pal, type V2Pal } from '../today/spendmate-v2-ui';
+import { V2Cat, useV2Pal, type V2Pal } from '../today/spendmate-v2-ui';
 import {
   diaryDayLabel,
   diaryMoneyText,
@@ -82,7 +82,7 @@ export function DiaryV2({
   const router = useRouter();
   const snap = useMoney();
   const dark = useHomeDark();
-  const pal = v2Pal(dark);
+  const pal = useV2Pal();
   const monthKey = useHomeMonth();
   const { bottom, insets } = useDesignInsets();
   const onScroll = useHomePageScroll('diary');

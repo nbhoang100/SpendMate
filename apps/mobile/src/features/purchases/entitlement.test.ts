@@ -2,7 +2,14 @@ import { describe, expect, it } from '@jest/globals';
 
 import { LOOK_IDS, THEME_IDS } from '@6pm/theme';
 
-import { canUseLook, lookAccess, resolveLook, usableLooks, canUseTheme, usableThemes } from './entitlement';
+import {
+  canUseLook,
+  lookAccess,
+  resolveLook,
+  usableLooks,
+  canUseTheme,
+  usableThemes,
+} from './entitlement';
 import { isPaidLook, lookProductId } from './products';
 import { FREE_CUSTOMER, NO_MAX, type CustomerState } from './purchases-port';
 
@@ -13,7 +20,6 @@ const maxCustomer: CustomerState = {
 const neonOwner: CustomerState = { ...FREE_CUSTOMER, ownedLooks: ['neon'] };
 
 describe('legacy purchase identifiers', () => {
-
   it('names each look’s product after it', () => {
     expect(lookProductId('lantern')).toBe('ai.sixpm.app.look.lantern');
     expect(isPaidLook('golden')).toBe(false);
@@ -63,10 +69,9 @@ describe('resolveLook', () => {
   });
 });
 
-
 describe('SpendMate built-in themes', () => {
-  it('offers only Clean White', () => {
-    expect(THEME_IDS).toEqual(['white']);
+  it('offers Clean White and Noel', () => {
+    expect(THEME_IDS).toEqual(['white', 'noel']);
   });
 
   it('gives free customers Clean White', () => {

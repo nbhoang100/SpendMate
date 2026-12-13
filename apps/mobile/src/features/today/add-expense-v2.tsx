@@ -22,7 +22,13 @@ import {
   type AmountKey,
   type ResolvedV2Category,
 } from './home-v2-model';
-import { CancelSaveRow, CategoryBadge, NumericKeypad, v2Pal, type V2Pal } from './spendmate-v2-ui';
+import {
+  CancelSaveRow,
+  CategoryBadge,
+  NumericKeypad,
+  useV2Pal,
+  type V2Pal,
+} from './spendmate-v2-ui';
 
 /**
  * One category tile in the sheet's 2-row pager (4 across × 2 down per page):
@@ -118,7 +124,7 @@ export function AddExpenseV2({
   const actions = useMoneyActions();
   const toast = useToast();
   const dark = useHomeDark();
-  const pal = v2Pal(dark);
+  const pal = useV2Pal();
   const safe = useSafeAreaInsets();
   const { width: windowWidth } = useWindowDimensions();
   // The grid shows the person's arranged order; Reports keeps its own sketch order,
@@ -141,9 +147,7 @@ export function AddExpenseV2({
   const savedSpend = useRef<string | null>(null);
   const waitingPhoto = useWaitingPhoto(savingRef, savedSpend, initialPhoto ?? null);
   const fromPot =
-    initialFromPot && snap.pots.some((pot) => pot.id === initialFromPot)
-      ? initialFromPot
-      : null;
+    initialFromPot && snap.pots.some((pot) => pot.id === initialFromPot) ? initialFromPot : null;
   const openedPhoto = useRef(false);
   const initialPhotoPick = useRef(waitingPhoto.pick);
   initialPhotoPick.current = waitingPhoto.pick;

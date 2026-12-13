@@ -1,4 +1,4 @@
-export const THEME_IDS = ['white'] as const;
+export const THEME_IDS = ['white', 'noel'] as const;
 
 export type ThemeId = (typeof THEME_IDS)[number];
 
@@ -34,11 +34,25 @@ export const THEMES = {
     warning: '#B45309',
     danger: '#FF3B30',
   },
+  noel: {
+    dark: false,
+    background: '#F4EFE0',
+    surface: '#FFFDF4',
+    elevated: '#EAF0DC',
+    text: '#17352A',
+    muted: '#5C7263',
+    border: '#D8DFC8',
+    accent: '#C1272D',
+    onAccent: '#FFFFFF',
+    success: '#1E7A46',
+    warning: '#B45309',
+    danger: '#C1272D',
+  },
 } as const satisfies Readonly<Record<ThemeId, ThemeTokens>>;
 
-/** Every legacy appearance migrates to Clean White. */
-export function migrateThemeId(_value: unknown): ThemeId {
-  return DEFAULT_THEME;
+/** Noel survives; every legacy appearance migrates to Clean White. */
+export function migrateThemeId(value: unknown): ThemeId {
+  return value === 'noel' ? 'noel' : DEFAULT_THEME;
 }
 
 const DARK_TOKENS: ThemeTokens = {
@@ -56,6 +70,22 @@ const DARK_TOKENS: ThemeTokens = {
   danger: '#FF453A',
 };
 
-export function themeTokens(_id: ThemeId = DEFAULT_THEME, dark = false): ThemeTokens {
+const NOEL_DARK_TOKENS: ThemeTokens = {
+  dark: true,
+  background: '#0D1B33',
+  surface: '#16263F',
+  elevated: '#1E3350',
+  text: '#F7EFDA',
+  muted: '#B9C4CE',
+  border: '#2A4060',
+  accent: '#E9B44C',
+  onAccent: '#2B1D08',
+  success: '#4ADE80',
+  warning: '#E9B44C',
+  danger: '#FF6B6B',
+};
+
+export function themeTokens(id: ThemeId = DEFAULT_THEME, dark = false): ThemeTokens {
+  if (id === 'noel') return dark ? NOEL_DARK_TOKENS : THEMES.noel;
   return dark ? DARK_TOKENS : THEMES.white;
 }

@@ -15,7 +15,7 @@ import { DiaryV2 } from '../diary/diary-v2';
 import { PlanPage } from '../plan/plan-page';
 import { SettingsContent } from '../../app/settings';
 import { TodayPage } from '../today/today-page';
-import { v2Pal } from '../today/spendmate-v2-ui';
+import { NoelSnow, useV2Pal } from '../today/spendmate-v2-ui';
 import { onDiaryTabRequest } from '../today/diary-request';
 import { onHomeTabRequest } from './home-tab-request';
 import { HeaderMeasureProvider } from './header-measure';
@@ -55,9 +55,10 @@ function Shell({ day, initialTab }: { readonly day: DailyNumber; readonly initia
   const { bottom, rail, insets } = useDesignInsets();
   // On the iPhone Duo the pages stop at the side rail; the sky still runs under it. A folding
   // phone opened into two pages gives them the left one and the month fills the right one.
-  // The pages share one background (`v2Pal().bg`): the strip under the tab bar is painted
+  // The pages share one background (`useV2Pal().bg`): the strip under the tab bar is painted
   // with it, so scrolling content never shows below the bar on any tab.
-  const pageBg = v2Pal(useHomeDark()).bg;
+  const dark = useHomeDark();
+  const pageBg = useV2Pal().bg;
   const form = useFoldForm();
   const spread = form.kind === 'spread' ? form : null;
   const windowWidth = useWindowDimensions().width;
@@ -71,7 +72,12 @@ function Shell({ day, initialTab }: { readonly day: DailyNumber; readonly initia
   const { pane, diaryDay } = page;
   const [tab, setTab] = useState<HomeTab>(initialTab);
   const startIndex = HOME_TABS.indexOf(initialTab);
-  const [mounted, setMounted] = useState<Mounted>(() => [true, startIndex === 1, startIndex === 2, startIndex === 3]);
+  const [mounted, setMounted] = useState<Mounted>(() => [
+    true,
+    startIndex === 1,
+    startIndex === 2,
+    startIndex === 3,
+  ]);
   const todayRef = useAnimatedRef<Animated.ScrollView>();
   const planRef = useAnimatedRef<Animated.ScrollView>();
   const diaryRef = useAnimatedRef<Animated.ScrollView>();
@@ -131,7 +137,12 @@ function Shell({ day, initialTab }: { readonly day: DailyNumber; readonly initia
     scheduleOnUI(() => {
       'worklet';
       const i = tabIndex.get();
-      scrollTo(i === 0 ? todayRef : i === 1 ? planRef : i === 2 ? diaryRef : settingsRef, 0, 0, true);
+      scrollTo(
+        i === 0 ? todayRef : i === 1 ? planRef : i === 2 ? diaryRef : settingsRef,
+        0,
+        0,
+        true,
+      );
     });
   }, [tabIndex, todayRef, planRef, diaryRef, settingsRef]);
 
@@ -142,131 +153,131 @@ function Shell({ day, initialTab }: { readonly day: DailyNumber; readonly initia
     <HomeNavProvider value={homeNav}>
       <BankDrop>
         <OpenSpendProvider value={spread ? page.openSpend : null}>
-            <DiaryBridgeProvider value={spread ? page.setDiaryDay : null}>
-              <View style={{ flex: 1, backgroundColor: palette.st[2] }}>
+          <DiaryBridgeProvider value={spread ? page.setDiaryDay : null}>
+            <View style={{ flex: 1, backgroundColor: palette.st[2] }}>
+              <NoelSnow dark={dark} />
 
+              <View
+                collapsable={false}
+                style={[
+                  StyleSheet.absoluteFill,
+                  spread ? { right: windowWidth - width, overflow: 'hidden' } : { right: rail },
+                ]}
+              >
+                <HomePage
+                  index={0}
+                  tabIndex={tabIndex}
+                  position={position}
+                  width={width}
+                  homeVisible={homeVisible}
+                  shown={tab === 'today'}
+                >
+                  <Today
+                    day={day}
+                    scrollRef={todayRef}
+                    onQuickAdd={openQuickAdd}
+                    onOpenDiary={openDiary}
+                  />
+                </HomePage>
+                <HomePage
+                  index={1}
+                  tabIndex={tabIndex}
+                  position={position}
+                  width={width}
+                  homeVisible={homeVisible}
+                  shown={tab === 'plan'}
+                >
+                  {mounted[1] ? <Plan active={tab === 'plan'} scrollRef={planRef} /> : null}
+                </HomePage>
+                <HomePage
+                  index={2}
+                  tabIndex={tabIndex}
+                  position={position}
+                  width={width}
+                  homeVisible={homeVisible}
+                  shown={tab === 'diary'}
+                >
+                  {mounted[2] ? <Diary active={tab === 'diary'} scrollRef={diaryRef} /> : null}
+                </HomePage>
+                <HomePage
+                  index={3}
+                  tabIndex={tabIndex}
+                  position={position}
+                  width={width}
+                  homeVisible={homeVisible}
+                  shown={tab === 'settings'}
+                >
+                  {mounted[3] ? <SettingsTab scrollRef={settingsRef} /> : null}
+                </HomePage>
+              </View>
 
+              {spread ? (
+                <View
+                  style={{
+                    position: 'absolute',
+                    left: spread.right.x,
+                    right: rail > 0 ? rail : PANE_EDGE,
+                    top: paneTop,
+                    bottom: paneBottom,
+                  }}
+                >
+                  {tab === 'diary' && diaryDay ? (
+                    <DayPane view={diaryDay} />
+                  ) : (
+                    <SpreadPane
+                      day={day}
+                      view={pane}
+                      onBack={page.back}
+                      onAfford={page.setAffording}
+                    />
+                  )}
+                </View>
+              ) : null}
+
+              <HomeTopNav
+                edge={spread ? windowWidth - width : rail}
+                tab={tab}
+                day={day}
+                onPressTop={scrollTop}
+              />
+              {rail > 0 ? (
+                <SideRail
+                  tab={tab}
+                  onSelect={goToTab}
+                  onReselect={scrollTop}
+                  onQuickAdd={openQuickAdd}
+                  onScan={openScan}
+                />
+              ) : (
+                // Without a rail the tabs and Scan stay under the pages they turn: the whole
+                // screen, or the left page of two. The pages scroll full-screen behind the
+                // floating bar, so the strip under it is painted with the page background:
+                // nothing scrolling may show below the bar on any tab.
+                <>
                   <View
-                    collapsable={false}
-                    style={[
-                      StyleSheet.absoluteFill,
-                      spread ? { right: windowWidth - width, overflow: 'hidden' } : { right: rail },
-                    ]}
-                  >
-                    <HomePage
-                      index={0}
-                      tabIndex={tabIndex}
-                      position={position}
-                      width={width}
-                      homeVisible={homeVisible}
-                      shown={tab === 'today'}
-                    >
-                      <Today
-                        day={day}
-                        scrollRef={todayRef}
-                        onQuickAdd={openQuickAdd}
-                        onOpenDiary={openDiary}
-                      />
-                    </HomePage>
-                    <HomePage
-                      index={1}
-                      tabIndex={tabIndex}
-                      position={position}
-                      width={width}
-                      homeVisible={homeVisible}
-                      shown={tab === 'plan'}
-                    >
-                      {mounted[1] ? <Plan active={tab === 'plan'} scrollRef={planRef} /> : null}
-                    </HomePage>
-                    <HomePage
-                      index={2}
-                      tabIndex={tabIndex}
-                      position={position}
-                      width={width}
-                      homeVisible={homeVisible}
-                      shown={tab === 'diary'}
-                    >
-                      {mounted[2] ? <Diary active={tab === 'diary'} scrollRef={diaryRef} /> : null}
-                    </HomePage>
-                    <HomePage
-                      index={3}
-                      tabIndex={tabIndex}
-                      position={position}
-                      width={width}
-                      homeVisible={homeVisible}
-                      shown={tab === 'settings'}
-                    >
-                      {mounted[3] ? <SettingsTab scrollRef={settingsRef} /> : null}
-                    </HomePage>
-                  </View>
-
-                {spread ? (
-                  <View
+                    pointerEvents="none"
                     style={{
                       position: 'absolute',
-                      left: spread.right.x,
-                      right: rail > 0 ? rail : PANE_EDGE,
-                      top: paneTop,
-                      bottom: paneBottom,
+                      left: 0,
+                      width,
+                      bottom: 0,
+                      height: bottom(TAB_BAR_BOTTOM),
+                      backgroundColor: pageBg,
                     }}
-                  >
-                    {tab === 'diary' && diaryDay ? (
-                      <DayPane view={diaryDay} />
-                    ) : (
-                      <SpreadPane
-                        day={day}
-                        view={pane}
-                        onBack={page.back}
-                        onAfford={page.setAffording}
-                      />
-                    )}
-                  </View>
-                ) : null}
-
-                <HomeTopNav
-                  edge={spread ? windowWidth - width : rail}
-                  tab={tab}
-                  day={day}
-                  onPressTop={scrollTop}
-                />
-                {rail > 0 ? (
-                  <SideRail
-                    tab={tab}
-                    onSelect={goToTab}
-                    onReselect={scrollTop}
-                    onQuickAdd={openQuickAdd}
-                    onScan={openScan}
                   />
-                ) : (
-                  // Without a rail the tabs and Scan stay under the pages they turn: the whole
-                  // screen, or the left page of two. The pages scroll full-screen behind the
-                  // floating bar, so the strip under it is painted with the page background:
-                  // nothing scrolling may show below the bar on any tab.
-                  <>
-                    <View
-                      pointerEvents="none"
-                      style={{
-                        position: 'absolute',
-                        left: 0,
-                        width,
-                        bottom: 0,
-                        height: bottom(TAB_BAR_BOTTOM),
-                        backgroundColor: pageBg,
-                      }}
-                    />
-                    <View
-                      pointerEvents="box-none"
-                      style={{ position: 'absolute', left: 0, width, bottom: bottom(TAB_BAR_BOTTOM) }}
-                    >
-                      <TabBarRow>
-                        <TabBar active={tab} onSelect={goToTab} onReselect={scrollTop} />
-                      </TabBarRow>
-                    </View>
-                  </>
-                )}
-                <StandCounter day={day} />
-              </View>
-            </DiaryBridgeProvider>
+                  <View
+                    pointerEvents="box-none"
+                    style={{ position: 'absolute', left: 0, width, bottom: bottom(TAB_BAR_BOTTOM) }}
+                  >
+                    <TabBarRow>
+                      <TabBar active={tab} onSelect={goToTab} onReselect={scrollTop} />
+                    </TabBarRow>
+                  </View>
+                </>
+              )}
+              <StandCounter day={day} />
+            </View>
+          </DiaryBridgeProvider>
         </OpenSpendProvider>
       </BankDrop>
     </HomeNavProvider>

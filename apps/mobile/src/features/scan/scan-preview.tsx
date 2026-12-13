@@ -21,7 +21,7 @@ import {
   resolveV2CategoriesWithExtras,
   type AmountKey,
 } from '../today/home-v2-model';
-import { CancelSaveRow, CategoryBadge, NumericKeypad, v2Pal } from '../today/spendmate-v2-ui';
+import { CancelSaveRow, CategoryBadge, NumericKeypad, useV2Pal } from '../today/spendmate-v2-ui';
 import { receiverDetail, type PayOptions } from './pay-options';
 import { ScanCard } from './scan-card';
 
@@ -57,7 +57,7 @@ export function ScanPreview({
   const { t, language } = useI18n();
   const { categories } = useMoney();
   const dark = useHomeDark();
-  const pal = v2Pal(dark);
+  const pal = useV2Pal();
   const dong = moneyFormatFor(VND, language);
   const resolved = resolveV2CategoriesWithExtras(categories, useCategoryOrder());
   const initial = resolved.find((category) => category.row.id === categoryId) ?? resolved[0];
@@ -69,10 +69,7 @@ export function ScanPreview({
   // is the default, and Lưu hands the chosen one to the real bank handoff.
   const qrBankIds = useQrBankIds();
   const qrBanks = useMemo(
-    () =>
-      qrBankIds
-        .map((id) => findBank(id))
-        .filter((bank): bank is BankInfo => bank !== null),
+    () => qrBankIds.map((id) => findBank(id)).filter((bank): bank is BankInfo => bank !== null),
     [qrBankIds],
   );
   const [bankId, setBankId] = useState(qrBankIds[0] ?? 'VCB');
@@ -174,7 +171,9 @@ export function ScanPreview({
           }}
         />
         <View style={{ gap: 8 }}>
-          <Text style={{ ...body(11, 800), letterSpacing: 0.8, color: pal.ink2, textAlign: 'center' }}>
+          <Text
+            style={{ ...body(11, 800), letterSpacing: 0.8, color: pal.ink2, textAlign: 'center' }}
+          >
             {t('v2.scan.bankLabel')}
           </Text>
           <View style={{ flexDirection: 'row', gap: 8 }}>

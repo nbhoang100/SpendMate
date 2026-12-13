@@ -21,7 +21,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FullWindowOverlay } from 'react-native-screens';
 
 import { useHomeDark } from '../../data/home-theme';
-import { V2Cat, v2Pal } from '../../features/today/spendmate-v2-ui';
+import { V2Cat, useV2Pal } from '../../features/today/spendmate-v2-ui';
 import { body } from '../type/fonts';
 
 const SHOW_MS = 2600;
@@ -45,7 +45,7 @@ export function ToastHost({ children }: { readonly children: ReactNode }) {
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const insets = useSafeAreaInsets();
   const dark = useHomeDark();
-  const pal = v2Pal(dark);
+  const pal = useV2Pal();
   const drop = useSharedValue(0);
 
   const hide = useCallback(() => {

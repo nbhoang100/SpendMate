@@ -17,7 +17,7 @@ import { haptics } from '../../ui/haptics';
 import { Symbol } from '../../ui/icons/symbol';
 import { PressScale } from '../../ui/primitives/press-scale';
 import { body } from '../../ui/type/fonts';
-import { v2Pal, V2Cat, type V2Pal } from '../today/spendmate-v2-ui';
+import { useV2Pal, V2Cat, type V2Pal } from '../today/spendmate-v2-ui';
 import {
   authenticateDevice,
   hasBiometrics,
@@ -185,7 +185,13 @@ export function PinPad({
       <Animated.View
         accessibilityLabel={`${pin.length}/${PIN_LENGTH}`}
         style={[
-          { flexDirection: 'row', gap: 14, justifyContent: 'center', alignItems: 'center', height: 38 },
+          {
+            flexDirection: 'row',
+            gap: 14,
+            justifyContent: 'center',
+            alignItems: 'center',
+            height: 38,
+          },
           shakeStyle,
         ]}
       >
@@ -293,7 +299,7 @@ export function PinPad({
 export function AppLockGate() {
   const { t } = useI18n();
   const dark = useHomeDark();
-  const pal = v2Pal(dark);
+  const pal = useV2Pal();
   const safe = useSafeAreaInsets();
   const { loaded, loadFailed, record, on } = useAppLock();
   const [unlocked, setUnlocked] = useState(false);

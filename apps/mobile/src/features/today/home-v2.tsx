@@ -60,7 +60,7 @@ import {
   HeartBurst,
   V2Cat,
   V2Slogan,
-  v2Pal,
+  useV2Pal,
   type V2Pal,
 } from './spendmate-v2-ui';
 
@@ -128,7 +128,7 @@ export function HomeV2() {
   const toast = useToast();
   const active = useScreenActive();
   const dark = useHomeDark();
-  const pal = v2Pal(dark);
+  const pal = useV2Pal();
   const { bottom, insets } = useDesignInsets();
   const { width: windowWidth } = useWindowDimensions();
   // The month is shared state (item 3's Reports reads the same one); the anchor date the
