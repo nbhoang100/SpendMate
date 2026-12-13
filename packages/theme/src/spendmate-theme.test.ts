@@ -35,7 +35,15 @@ describe('SpendMate Clean White', () => {
     const t = themeTokens(DEFAULT_THEME);
     expect(t.dark).toBe(false);
     expect(t.background).toBe('#FAF5EC');
-    expect(t.text).toBe('#171717');
+    expect(t.text).toBe('#2B1D08');
+    expect(t.accent).toBe('#DD8A0B');
+  });
+
+  it('has a warm dark appearance with amber accent', () => {
+    const t = themeTokens(DEFAULT_THEME, true);
+    expect(t.dark).toBe(true);
+    expect(t.background).toBe('#171106');
+    expect(t.accent).toBe('#F0A832');
   });
 
   it('provides valid colour tokens', () => {

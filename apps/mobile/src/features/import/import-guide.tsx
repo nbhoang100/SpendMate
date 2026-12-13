@@ -365,7 +365,7 @@ export function ImportGuide({
               }}
               style={{
                 flex: 1,
-                height: 42,
+                height: 44,
                 borderRadius: 11,
                 backgroundColor: a === app ? palette.chipBg : 'transparent',
                 flexDirection: 'row',

@@ -1,9 +1,9 @@
 import type { Palette } from './look-types';
 import { themeTokens, type ThemeId } from './spendmate-theme';
 
-/** Shared static palette for SpendMate's fixed Clean White appearance. */
-export function spendmatePalette(id: ThemeId): Palette {
-  const t = themeTokens(id);
+/** Shared palette for SpendMate's warm paper appearance, light and dark. */
+export function spendmatePalette(id: ThemeId, dark = false): Palette {
+  const t = themeTokens(id, dark);
 
   return {
     st: [

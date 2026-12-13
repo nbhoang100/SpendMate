@@ -40,7 +40,7 @@ export function CategoryChips({
               onPick(c.id);
             }}
             style={{
-              height: 34,
+              height: 44,
               paddingLeft: 9,
               paddingRight: 12,
               borderRadius: 99,

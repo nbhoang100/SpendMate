@@ -25,10 +25,10 @@ export const THEMES = {
     background: '#FAF5EC',
     surface: '#FFFDF6',
     elevated: '#FFFDF6',
-    text: '#171717',
-    muted: '#636366',
-    border: '#E5E5EA',
-    accent: '#007AFF',
+    text: '#2B1D08',
+    muted: '#7A6748',
+    border: '#EADFC6',
+    accent: '#DD8A0B',
     onAccent: '#FFFFFF',
     success: '#34C759',
     warning: '#B45309',
@@ -41,6 +41,21 @@ export function migrateThemeId(_value: unknown): ThemeId {
   return DEFAULT_THEME;
 }
 
-export function themeTokens(_id: ThemeId = DEFAULT_THEME): ThemeTokens {
-  return THEMES.white;
+const DARK_TOKENS: ThemeTokens = {
+  dark: true,
+  background: '#171106',
+  surface: '#241A0D',
+  elevated: '#32240F',
+  text: '#F7EBD2',
+  muted: '#C4A97A',
+  border: '#3A2C15',
+  accent: '#F0A832',
+  onAccent: '#FFFFFF',
+  success: '#34C759',
+  warning: '#F6BD60',
+  danger: '#FF453A',
+};
+
+export function themeTokens(_id: ThemeId = DEFAULT_THEME, dark = false): ThemeTokens {
+  return dark ? DARK_TOKENS : THEMES.white;
 }

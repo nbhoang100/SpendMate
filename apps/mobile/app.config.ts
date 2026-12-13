@@ -90,7 +90,7 @@ const PERMISSION = (
 
 
 const LAUNCH_BACKGROUND = '#FFFFFF';
-const NOTIFICATION_ACCENT = '#007AFF';
+const NOTIFICATION_ACCENT = '#DD8A0B';
 
 // The faces the app actually sets: Bricolage (display), Be Vietnam Pro (Android body),
 // IBM Plex Mono, Patrick Hand and Material Symbols. The old looks' fonts went in 6.0.7 stage 18.

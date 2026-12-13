@@ -293,7 +293,7 @@ export function ImportBox({
                   left: 4,
                   right: 4,
                   bottom: 0,
-                  height: 30,
+                  height: 44,
                   borderTopLeftRadius: 4,
                   borderTopRightRadius: 4,
                   borderBottomLeftRadius: 10,

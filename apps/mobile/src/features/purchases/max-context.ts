@@ -56,17 +56,17 @@ export const MAX_TILES = [
  * The tile that opened the sheet comes first; the rest keep their order. `tiles` are the ones this
  * phone shows (a phone without widgets is not sold them).
  */
-export function tileOrder(
+export function tileOrder<T extends MaxFrom>(
   from: MaxFrom,
-  tiles: readonly MaxFrom[] = MAX_TILES,
-): readonly MaxFrom[] {
-  if (!tiles.includes(from)) return tiles;
-  return [from, ...tiles.filter((tile) => tile !== from)];
+  tiles: readonly T[] = MAX_TILES as unknown as readonly T[],
+): readonly T[] {
+  if (!tiles.includes(from as T)) return tiles;
+  return [from as T, ...tiles.filter((tile) => tile !== from)];
 }
 
 /** Lays the tiles out two to a row, in order; an odd last tile sits alone on the left. */
-export function tileRows(order: readonly MaxFrom[]): MaxFrom[][] {
-  const rows: MaxFrom[][] = [];
+export function tileRows<T extends MaxFrom>(order: readonly T[]): T[][] {
+  const rows: T[][] = [];
   for (let i = 0; i < order.length; i += 2) rows.push(order.slice(i, i + 2));
   return rows;
 }

@@ -56,9 +56,8 @@ export function MaxTiles({
   const { t } = useI18n();
   const rows = useMemo(() => tileRows(tileOrder(from, TILES)), [from]);
 
-  const tile = (id: MaxFrom) => {
+  const tile = (id: (typeof MAX_TILES)[number]) => {
     const hot = !on && id === from;
-    if (id === 'looks') return null;
     const note = t(`max.note.${id}`);
     return (
       <View

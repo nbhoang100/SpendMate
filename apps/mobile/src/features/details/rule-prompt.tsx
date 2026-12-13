@@ -43,7 +43,7 @@ export function RulePrompt({
       <Text style={{ ...body(14, 550), lineHeight: 18, color: palette.ink, flex: 1 }}>{text}</Text>
       <PressScale
         onPress={onOnce}
-        style={{ height: 32, paddingHorizontal: 10, justifyContent: 'center' }}
+        style={{ height: 44, paddingHorizontal: 10, justifyContent: 'center' }}
       >
         <Text style={{ ...body(13, 600), color: palette.inkSoft }}>{once}</Text>
       </PressScale>
@@ -53,7 +53,7 @@ export function RulePrompt({
           onAlways();
         }}
         style={{
-          height: 32,
+          height: 44,
           paddingHorizontal: 12,
           borderRadius: 99,
           backgroundColor: palette.btnBg,

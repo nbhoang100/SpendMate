@@ -2,6 +2,7 @@ import { createContext, use, useMemo, useRef, type ReactNode } from 'react';
 
 import { DEFAULT_THEME, spendmatePalette, type LookConfig, type ThemeId, type Palette } from '@6pm/theme';
 
+import { useHomeDark } from '../../data/home-theme';
 import { setDisplayFont, setUiFont } from '../type/fonts';
 import { samePalette } from './same-palette';
 
@@ -33,8 +34,9 @@ export function ThemeProvider({
   children,
 }: ThemeProviderProps) {
   const kept = useRef<Theme | null>(null);
+  const dark = useHomeDark();
   const theme = useMemo<Theme>(() => {
-    const palette = spendmatePalette(look);
+    const palette = spendmatePalette(look, dark);
     const previous = kept.current;
     if (
       previous &&
@@ -47,7 +49,7 @@ export function ThemeProvider({
     setDisplayFont(palette.dispFont);
     setUiFont(palette.uiFont);
     return { look, serious: false, palette };
-  }, [look]);
+  }, [look, dark]);
   kept.current = theme;
   return <ThemeContext value={theme}>{children}</ThemeContext>;
 }

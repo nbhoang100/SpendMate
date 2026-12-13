@@ -109,7 +109,7 @@ function Chip({
       <View
         style={{
           width: 116,
-          height: 34,
+          height: 44,
           borderRadius: 12,
           borderWidth: 1.5,
           borderStyle: 'dashed',
@@ -140,7 +140,7 @@ function Chip({
       entering={ZoomIn.springify().damping(springs.pop.damping).stiffness(springs.pop.stiffness)}
       style={{
         width: 116,
-        height: 34,
+        height: 44,
         borderRadius: 12,
         backgroundColor: palette.chipBg,
         flexDirection: 'row',

@@ -146,7 +146,7 @@ export function ImportColumns({
             <View
               key={role}
               style={{
-                height: 30,
+                height: 44,
                 paddingLeft: 6,
                 paddingRight: 10,
                 borderRadius: 99,
