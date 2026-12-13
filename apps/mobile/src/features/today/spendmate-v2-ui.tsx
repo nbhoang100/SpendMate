@@ -362,7 +362,7 @@ export function V2Cat({
               transform={[
                 { translateX: 64 },
                 { translateY: 34 },
-                { rotate: -7 },
+                { rotate: (-7 * Math.PI) / 180 },
                 { translateX: -64 },
                 { translateY: -34 },
               ]}
@@ -414,12 +414,12 @@ export function V2Cat({
               <Circle cx={78} cy={51.5} r={1.7} color="#fff7e6" opacity={0.9} />
             </Group>
           ) : null}
-          {noel ? (
+          {noel && !crowned ? (
             <Group
               transform={[
                 { translateX: 64 },
                 { translateY: 30 },
-                { rotate: -10 },
+                { rotate: (-10 * Math.PI) / 180 },
                 { translateX: -64 },
                 { translateY: -30 },
               ]}

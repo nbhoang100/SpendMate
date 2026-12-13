@@ -306,7 +306,7 @@ function Primary({
 
 /**
  * Lucian #001 ready button synced to the amber UI: a floating glass pill that
- * morphs into a circle, spins about 3 seconds, shows the check, then enters.
+ * morphs into a circle, spins about 2 seconds, shows the check, then enters.
  */
 function ReadyButton({
   pal,
@@ -342,16 +342,25 @@ function ReadyButton({
     borderRadius: 999,
     transform: [{ scale: phase === 'done' ? 1.06 : 1 }],
   }));
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  useEffect(
+    () => () => {
+      timers.current.forEach(clearTimeout);
+    },
+    [],
+  );
   const press = () => {
     if (phase !== 'idle') return;
     setPhase('loading');
     morph.value = withSpring(1, { damping: 18, stiffness: 160 });
-    setTimeout(
-      () => {
-        setPhase('done');
-        setTimeout(onPress, reduce ? 200 : 750);
-      },
-      reduce ? 300 : 2000,
+    timers.current.push(
+      setTimeout(
+        () => {
+          setPhase('done');
+          timers.current.push(setTimeout(onPress, reduce ? 200 : 750));
+        },
+        reduce ? 300 : 2000,
+      ),
     );
   };
   return (

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Text, View } from 'react-native';
+import { AppState, Platform, Text, View } from 'react-native';
+import { FullWindowOverlay } from 'react-native-screens';
 import Animated, {
   Easing,
   ReduceMotion,
@@ -111,7 +112,7 @@ export function PinPad({
   const { t } = useI18n();
   const [pin, setPin] = useState('');
   const [digits, setDigits] = useState<string[]>(shuffledDigits);
-  const [phase, setPhase] = useState<'idle' | 'bad' | 'ok'>('idle');
+  const [phase, setPhase] = useState<'idle' | 'checking' | 'bad' | 'ok'>('idle');
   const shake = useSharedValue(0);
   const shakeStyle = useAnimatedStyle(() => ({ transform: [{ translateX: shake.value }] }));
   const busy = phase !== 'idle';
@@ -130,6 +131,7 @@ export function PinPad({
     const next = (pin + key).slice(0, PIN_LENGTH);
     setPin(next);
     if (next.length !== PIN_LENGTH) return;
+    setPhase('checking');
     void (async () => {
       const accepted = await onComplete(next);
       if (accepted === false) {
@@ -296,7 +298,7 @@ export function PinPad({
  * whenever the lock is on; while off it renders nothing. The plain cover
  * also hides content in the app switcher.
  */
-export function AppLockGate() {
+function AppLockGateInner() {
   const { t } = useI18n();
   const dark = useHomeDark();
   const pal = useV2Pal();
@@ -526,5 +528,19 @@ export function AppLockGate() {
         </View>
       )}
     </View>
+  );
+}
+
+/**
+ * Native modal sheets present above the root view, so the gate renders in a
+ * full-window overlay on iOS — otherwise a sheet opened before backgrounding
+ * would sit on top of the lock screen, readable and tappable.
+ */
+export function AppLockGate() {
+  if (Platform.OS !== 'ios') return <AppLockGateInner />;
+  return (
+    <FullWindowOverlay>
+      <AppLockGateInner />
+    </FullWindowOverlay>
   );
 }

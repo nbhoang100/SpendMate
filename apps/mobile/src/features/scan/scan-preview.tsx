@@ -114,7 +114,7 @@ export function ScanPreview({
           <View style={{ gap: 8 }}>
             {[0, 1].map((rowIndex) => (
               <View key={rowIndex} style={{ flexDirection: 'row', gap: 8 }}>
-                {resolved.slice(rowIndex * 4, rowIndex * 4 + 4).map((category) => {
+                {resolved.slice(rowIndex * Math.ceil(resolved.length / 2), (rowIndex + 1) * Math.ceil(resolved.length / 2)).map((category) => {
                   const selected = category.spec.key === categoryKey;
                   return (
                     <PressScale

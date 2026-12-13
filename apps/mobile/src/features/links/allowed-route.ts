@@ -46,7 +46,8 @@ export function allowedRoute(path: string): AllowedRoute {
   const hashAt = path.indexOf('#');
   const bare = hashAt >= 0 ? path.slice(0, hashAt) : path;
   const queryAt = bare.indexOf('?');
-  const pathname = queryAt >= 0 ? bare.slice(0, queryAt) : bare;
+  const rawPathname = queryAt >= 0 ? bare.slice(0, queryAt) : bare;
+  const pathname = rawPathname.startsWith('/') || rawPathname === '' ? rawPathname : `/${rawPathname}`;
   const query = queryAt >= 0 ? bare.slice(queryAt + 1) : '';
 
   if (pathname === '/' || pathname === '') {

@@ -4,7 +4,6 @@ export * from './backup-get';
 export * from './backup-meta';
 export * from './backup-put';
 export * from './devices';
-export * from './funnel';
 export * from './fx';
 export * from './health';
 export * from './together-account-delete';

@@ -73,17 +73,12 @@ function Screens() {
         <Stack.Screen name="onboarding" options={{ animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="settings" options={takeover} />
         <Stack.Screen name="capture-guide" options={sheet} />
-        <Stack.Screen name="ai" options={takeover} />
         <Stack.Screen name="quick-add" options={edgeSheet} />
         <Stack.Screen name="scan" options={hinged ? takeover : pageSheet} />
         <Stack.Screen name="ask" options={pageSheet} />
         <Stack.Screen name="spend/[id]" options={edgeSheet} />
         <Stack.Screen name="money-diary" options={sheet} />
         <Stack.Screen name="share-card" options={sheet} />
-        <Stack.Screen name="new-pot" options={edgeSheet} />
-        <Stack.Screen name="new-year-jar" options={edgeSheet} />
-        <Stack.Screen name="pots" options={edgeSheet} />
-        <Stack.Screen name="pot/[id]" options={drawnSheet} />
         <Stack.Screen name="looks" options={drawnSheet} />
         <Stack.Screen name="look/[id]" options={drawnSheet} />
         <Stack.Screen

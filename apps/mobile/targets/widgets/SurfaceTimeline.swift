@@ -398,8 +398,13 @@ enum CompanionImage {
   }
 }
 
-/// Where a widget's links go: the app's universal links (`/app/scan`, `/app/quick-add`,
-/// `/app/pot/<id>`).
+/// Where a widget's links go: the app's own scheme (`spendmate://scan`,
+/// `spendmate://quick-add`). SpendMate has no universal-link host, so an
+/// https link would open Safari instead of the app.
 func appLink(_ path: String) -> URL? {
-  URL(string: "https://\(GroupFiles.host)\(path)")
+  var rest = path
+  if rest.hasPrefix("/app/") { rest = String(rest.dropFirst(5)) }
+  else if rest.hasPrefix("/app") { rest = String(rest.dropFirst(4)) }
+  if rest.hasPrefix("/") { rest = String(rest.dropFirst()) }
+  return URL(string: "spendmate://\(rest)")
 }

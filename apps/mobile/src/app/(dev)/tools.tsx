@@ -13,6 +13,7 @@ import { body } from '../../ui/type/fonts';
 
 /** Developer tools: fixtures and component galleries. Never bundled into the store app. */
 export default function DeveloperTools() {
+  if (!__DEV__) return null;
   const { palette } = useTheme();
   const router = useRouter();
   const store = useMoneyStore();

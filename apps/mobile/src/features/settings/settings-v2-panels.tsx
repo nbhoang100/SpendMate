@@ -484,7 +484,7 @@ export function CategoriesPanel({
   const [undoLeft, setUndoLeft] = useState(UNDO_MS);
   const pendingRef = useRef<SettingsCategoryCell | null>(null);
   const ordered = localOrder
-    ? [...cells].sort((a, b) => localOrder.indexOf(a.row.id) - localOrder.indexOf(b.row.id))
+    ? [...cells].sort((a, b) => (localOrder.indexOf(a.row.id) < 0 ? Number.MAX_SAFE_INTEGER : localOrder.indexOf(a.row.id)) - (localOrder.indexOf(b.row.id) < 0 ? Number.MAX_SAFE_INTEGER : localOrder.indexOf(b.row.id)))
     : cells;
   const dragIndex = dragId ? ordered.findIndex((c) => c.row.id === dragId) : -1;
   const shift = Math.round(dragDy / CATEGORY_STEP);
@@ -594,7 +594,7 @@ export function CategoriesPanel({
                   offsetY={offsetY}
                   leaving={pendingDelete?.row.id === cell.row.id}
                   onEdit={() => onEdit(cell)}
-                  canDelete={ordered.length > 1}
+                  canDelete={ordered.length - (pendingDelete ? 1 : 0) > 1}
                   onDelete={() => startDelete(cell)}
                   onDragStart={() => {
                     setDragId(cell.row.id);
