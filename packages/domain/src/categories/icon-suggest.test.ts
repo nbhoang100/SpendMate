@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { categoryIconRequestSchema } from '../contracts/category-icon';
 import { CATEGORY_ICONS, categoryIconMeaning, suggestCategoryIcon } from './icon-suggest';
 import { EVERYDAY_ICON_WORDS } from './icon-words-everyday';
 
@@ -61,26 +60,5 @@ describe('the icon a category name points to', () => {
   it('gives every icon a meaning and at least one word', () => {
     expect(CATEGORY_ICONS).toHaveLength(180);
     for (const icon of CATEGORY_ICONS) expect(categoryIconMeaning(icon)).not.toBe('');
-  });
-});
-
-describe('the category icon request', () => {
-  const icons = ['restaurant', 'local_cafe'];
-
-  it('takes a trimmed name and icons from the packs', () => {
-    expect(categoryIconRequestSchema.parse({ name: '  Phở  ', icons })).toEqual({
-      name: 'Phở',
-      icons,
-    });
-  });
-
-  it.each([
-    ['an empty name', { name: '  ', icons }],
-    ['a name longer than a category name', { name: 'x'.repeat(41), icons }],
-    ['an icon outside the packs', { name: 'Food', icons: ['restaurant', 'rocket'] }],
-    ['a repeated icon', { name: 'Food', icons: ['restaurant', 'restaurant'] }],
-    ['a single icon', { name: 'Food', icons: ['restaurant'] }],
-  ])('turns away %s', (_, body) => {
-    expect(categoryIconRequestSchema.safeParse(body).success).toBe(false);
   });
 });

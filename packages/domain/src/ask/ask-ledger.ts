@@ -9,7 +9,6 @@ import {
   type InsightSpend,
 } from '../insights/fact';
 import { nextDueDate } from '../insights/day-facts';
-import { collectFacts } from '../insights/moment';
 import type { LocalDate } from '../time/local-date';
 import type { AskContext } from './ask-engine';
 import type { ResolvedRange } from './ask-query';
@@ -131,18 +130,7 @@ export function dueBills(ledger: AskLedger, today: LocalDate, payday: LocalDate)
 
 /** Every fact true today, most worth saying first, one of each kind. */
 export function rankedFacts(ledger: AskLedger, ctx: AskContext): Fact[] {
-  const facts = collectFacts({
-    today: ctx.today,
-    day: ctx.day,
-    cycle: { start: ledger.cycleStart, payday: ctx.payday, daysLeft: ctx.daysLeft },
-    previousCycleStart: ledger.previousCycleStart,
-    spends: ledger.spends,
-    closed: ledger.closed,
-    notDaily: ledger.notDaily,
-    bills: ledger.bills,
-    pots: ledger.pots,
-    ...(ctx.currency === undefined ? {} : { currency: ctx.currency }),
-  });
+  const facts: Fact[] = [];
   const seen = new Set<string>();
   return [...facts]
     .sort((a, b) => b.salience - a.salience || a.key.localeCompare(b.key))

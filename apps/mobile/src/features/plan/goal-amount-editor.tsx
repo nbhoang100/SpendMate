@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
+import { type Vnd } from '@6pm/domain';
 import {
   goalEntryOf,
   goalEntryValue,
@@ -13,8 +14,7 @@ import {
   type GoalEntry,
   type GoalKey,
   type GoalUnit,
-  type Vnd,
-} from '@6pm/domain';
+} from '../../../../../packages/domain/src/plan/goal-entry';
 
 import { useI18n } from '../../i18n/i18n';
 import { haptics } from '../../ui/haptics';

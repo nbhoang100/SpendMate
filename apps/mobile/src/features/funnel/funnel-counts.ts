@@ -6,10 +6,10 @@ import {
   FUNNEL_LAST_DAY,
   funnelEventSchema,
   funnelKey,
-  funnelStepsFrom,
   localDateOf,
   type FunnelEvent,
 } from '@6pm/domain';
+import { funnelStepsFrom } from '../../../../../packages/domain/src/funnel/funnel-steps';
 
 import { catchesSince } from '../../data/first-catch';
 import { createQueue } from '../../data/store-queue';

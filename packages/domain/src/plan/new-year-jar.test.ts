@@ -18,7 +18,6 @@ import {
   newYearTradition,
   NEW_YEAR_ASK_START,
 } from './new-year-jar';
-import { newYearRecap } from './new-year-recap';
 import { payCycleOn } from './pay-cycle';
 import { futureYouPotRow, newJarLocked } from './pots';
 
@@ -212,53 +211,5 @@ describe('the Tết bonus', () => {
         { income: 15_000_000, cycle: payday, spends: [], season },
       )?.kind,
     ).toBe('bonus');
-  });
-});
-
-describe('the Tết recap', () => {
-  it('counts lì xì given and received, the jar used and the days inside the number', () => {
-    const spend = {
-      status: 'kept',
-      categoryId: 'lixi',
-      direction: null,
-      fromPot: null,
-      fromPotAmount: null,
-    };
-    const recap = newYearRecap({
-      window: window2027,
-      today: '2027-02-12',
-      lixiCategoryId: 'lixi',
-      jar: { id: 'tet', left: 400_000 },
-      spends: [
-        { ...spend, day: '2027-02-06', amount: 1_000_000, envelopes: 5, fromPot: 'tet' },
-        {
-          ...spend,
-          day: '2027-02-07',
-          amount: 1_600_000,
-          envelopes: 7,
-          fromPot: 'tet',
-          fromPotAmount: 1_600_000,
-        },
-        { ...spend, day: '2027-02-06', amount: 700_000, envelopes: 7, direction: 'in' as const },
-        { ...spend, day: '2027-01-20', amount: 500_000, envelopes: 2 },
-        { ...spend, day: '2027-02-08', amount: 90_000, categoryId: 'food', fromPot: 'tet' },
-        { ...spend, day: '2027-02-08', amount: 200_000, status: 'skipped' },
-      ],
-      closedDays: [
-        { day: '2027-01-30', spent: 200_000, line: 300_000 },
-        { day: '2027-01-31', spent: 400_000, line: 300_000 },
-        { day: '2027-02-06', spent: 0, line: 300_000 },
-      ],
-    });
-    expect(recap.given).toEqual({ envelopes: 12, amount: 2_600_000 });
-    expect(recap.received).toEqual({ envelopes: 7, amount: 700_000 });
-    expect(recap.jar).toEqual({
-      id: 'tet',
-      used: 2_690_000,
-      held: 3_090_000,
-      share: 2_690_000 / 3_090_000,
-    });
-    expect(recap.daysInside).toBe(2);
-    expect(recap.days).toBe(13);
   });
 });

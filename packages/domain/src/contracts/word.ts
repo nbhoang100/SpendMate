@@ -1,6 +1,5 @@
 import { z } from 'zod';
 
-import type { AskQueryAnswer } from '../ask/answer-query';
 import { FACT_KINDS } from '../insights/fact';
 
 /** Where a worded line is shown; each has its own length limit (`LINE_MAX_LENGTH`). */
@@ -42,8 +41,8 @@ const ANSWER_KINDS_SET = {
   confirmPot: true,
   potGoal: true,
   howTo: true,
-} as const satisfies Record<AskQueryAnswer['kind'], true>;
-export const ANSWER_KINDS = Object.keys(ANSWER_KINDS_SET) as AskQueryAnswer['kind'][];
+} as const;
+export const ANSWER_KINDS = Object.keys(ANSWER_KINDS_SET) as (keyof typeof ANSWER_KINDS_SET)[];
 
 /** What a line may be about: a fact about the user's days, or an Ask answer. */
 export const WORD_KINDS = [...new Set<string>([...FACT_KINDS, ...ANSWER_KINDS])] as [

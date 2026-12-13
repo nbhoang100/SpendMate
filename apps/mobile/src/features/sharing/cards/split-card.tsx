@@ -2,7 +2,8 @@ import { useMemo } from 'react';
 import { Text, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
-import { cycleMonth, isFutureYouPot, splitShares, type SplitShare } from '@6pm/domain';
+import { cycleMonth, isFutureYouPot } from '@6pm/domain';
+import { splitShares, type SplitShare } from '../../../../../../packages/domain/src/share/shares';
 
 import { useMoney } from '../../../data/money-provider';
 import { useI18n } from '../../../i18n/i18n';

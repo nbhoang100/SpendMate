@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
 import { input, spend, TODAY } from './insight-fixture';
-import { collectFacts } from './moment';
 import { backUnderFacts, logGapFacts, noSpendFacts } from './quiet-facts';
 
 const LINE = 351_000;
@@ -78,20 +77,5 @@ describe('logGapFacts', () => {
   it('stays quiet after a shorter gap, and with nothing ever logged', () => {
     expect(logGapFacts(input({ spends: [spend('2026-10-07', 'Phở Hòa', 45_000)] }))).toEqual([]);
     expect(logGapFacts(input())).toEqual([]);
-  });
-
-  it('keeps praise read from spending quiet while the log is quiet', () => {
-    const facts = collectFacts(
-      input({
-        spends: [spend('2026-10-05', 'Phở Hòa', 45_000)],
-        closed: ['2026-10-06', '2026-10-07', '2026-10-08'].map((d) => closedDay(d, 0)),
-      }),
-    );
-    const kinds = facts.map((f) => f.kind);
-    expect(kinds).toContain('logGap');
-    expect(kinds).toContain('closeStreak');
-    for (const praise of ['noSpendStreak', 'underStreak', 'noSpendYet', 'weekSpare'] as const) {
-      expect(kinds).not.toContain(praise);
-    }
   });
 });

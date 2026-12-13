@@ -9,15 +9,15 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { addMonthsTo } from '@6pm/domain';
 import {
-  addMonthsTo,
   clampNeededBy,
   latestNeededBy,
   NEEDED_BY_SPANS,
   neededByFromOffset,
   neededByHorizon,
   neededByStep,
-} from '@6pm/domain';
+} from '../../../../../packages/domain/src/plan/needed-by';
 
 import { useI18n } from '../../i18n/i18n';
 import { haptics } from '../../ui/haptics';

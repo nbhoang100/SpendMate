@@ -11,13 +11,12 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { isFutureYouPot, type SpendRow } from '@6pm/domain';
 import {
-  isFutureYouPot,
   potQuestion,
   type CloseEvent,
   type CloseState,
-  type SpendRow,
-} from '@6pm/domain';
+} from '../../../../../packages/domain/src/close/close-flow';
 import { localeOf } from '@6pm/i18n';
 import { oklchSrgbHex } from '@6pm/theme';
 

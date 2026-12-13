@@ -5,17 +5,12 @@ import {
   billPaymentAsks,
   type BillRow,
   type BonusJar,
-  type CardVerdict,
-  closeQueue,
-  closeReducer,
-  type CloseState,
   type Currency,
   designAmount,
   FUTURE_YOU,
   type GivableSpend,
   type Income,
   jarQuestionsFor,
-  latePayOf,
   leadIncome,
   type LocalDate,
   merchantKeyOf,
@@ -32,14 +27,21 @@ import {
   type PotRow,
   readyJarFor,
   receiptBankOf,
-  remainingCards,
-  remainingMoneyCards,
   rememberedPlaceOf,
   REPAYMENT,
   requestByCode,
   type SpendRow,
-  startClose,
 } from '@6pm/domain';
+import {
+  type CardVerdict,
+  closeReducer,
+  type CloseState,
+  latePayOf,
+  remainingCards,
+  remainingMoneyCards,
+  startClose,
+} from '../../../../../packages/domain/src/close/close-flow';
+import { closeQueue } from '../../../../../packages/domain/src/close/close-queue';
 import { localeOf } from '@6pm/i18n';
 
 import type { Joined } from '../../data/capture-answers';

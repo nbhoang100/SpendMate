@@ -14,7 +14,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import type { CardVerdict } from '@6pm/domain';
+import { type CardVerdict } from '../../../../../packages/domain/src/close/close-flow';
 import { gestures } from '@6pm/theme';
 
 import { haptics } from '../../ui/haptics';

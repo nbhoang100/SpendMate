@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
-import type { CloseState, LocalDate, MoneyInAsk } from '@6pm/domain';
+import { type LocalDate, type MoneyInAsk } from '@6pm/domain';
+import { type CloseState } from '../../../../../packages/domain/src/close/close-flow';
 
 /**
  * Where a close was left. Leaving the close parks it here rather than throwing the step away, so

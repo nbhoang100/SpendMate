@@ -2,7 +2,9 @@ import { useRef, useState, type ReactNode } from 'react';
 import { Keyboard, ScrollView, Text, type ScrollViewInstance } from 'react-native';
 import Animated, { FadeIn, FadeOut, useAnimatedStyle, withTiming } from 'react-native-reanimated';
 
-import { neededByHorizon, potGoalMin, type Vnd } from '@6pm/domain';
+import { type Vnd } from '@6pm/domain';
+import { neededByHorizon } from '../../../../../packages/domain/src/plan/needed-by';
+import { potGoalMin } from '../../../../../packages/domain/src/plan/goal-entry';
 
 import { useMoney } from '../../data/money-provider';
 import { useI18n } from '../../i18n/i18n';

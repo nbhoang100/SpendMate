@@ -10,7 +10,11 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { NEEDED_BY_REACH_MONTHS, neededByMarks, neededByOffset } from '@6pm/domain';
+import {
+  NEEDED_BY_REACH_MONTHS,
+  neededByMarks,
+  neededByOffset,
+} from '../../../../../packages/domain/src/plan/needed-by';
 import { curves } from '@6pm/theme';
 
 import { haptics } from '../../ui/haptics';

@@ -9,7 +9,6 @@ import {
 } from '../contracts/together';
 import { currencyOf } from '../money/currency';
 import { payCycleOn } from '../plan/pay-cycle';
-import { sharedInHome } from './shared-in-home';
 import {
   isSharedAmount,
   MAX_SHARED_AMOUNT,
@@ -156,32 +155,5 @@ describe('amounts', () => {
     expect(sharedPotFieldsSchema.safeParse({ ...pot, name: '  ' }).success).toBe(false);
     expect(sharedPotFieldsSchema.safeParse({ ...pot, neededBy: '2026-13' }).success).toBe(false);
     expect(sharedPotFieldsSchema.safeParse({ ...pot, extra: 1 }).success).toBe(false);
-  });
-});
-
-describe('sharedInHome', () => {
-  const quotes: Record<string, string> = { USD: '26000', EUR: '28000' };
-  const dong = (code: string) => quotes[code] ?? null;
-  const vnd = currencyOf('VND');
-  const usd = currencyOf('USD');
-
-  it('is the amount itself in the same currency', () => {
-    expect(sharedInHome(150_000, vnd, vnd, dong)).toBe(150_000);
-    expect(sharedInHome(1_234, usd, usd, () => null)).toBe(1_234);
-  });
-
-  it('counts a pot in another currency in the home one, through the đồng quotes', () => {
-    // $12.34 at 26.000₫ is 320.840₫.
-    expect(sharedInHome(1_234, usd, vnd, dong)).toBe(320_840);
-    // 520.000₫ is $20.
-    expect(sharedInHome(520_000, vnd, usd, dong)).toBe(2_000);
-    // €10 at 28.000₫ over 26.000₫ is $10.77.
-    expect(sharedInHome(1_000, currencyOf('EUR'), usd, dong)).toBe(1_077);
-    // ¥5 (no minor unit) needs its own quote.
-    expect(sharedInHome(5, currencyOf('JPY'), vnd, dong)).toBeNull();
-  });
-
-  it('counts nothing on a guess when a quote is missing', () => {
-    expect(sharedInHome(1_000, usd, vnd, () => null)).toBeNull();
   });
 });

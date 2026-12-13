@@ -21,10 +21,12 @@ import {
   jarStopsLine,
   nextPayJarLine,
   readyKey,
-  type CloseEvent,
-  type CloseState,
   type PotRow,
 } from '@6pm/domain';
+import {
+  type CloseEvent,
+  type CloseState,
+} from '../../../../../packages/domain/src/close/close-flow';
 import { curves, springs } from '@6pm/theme';
 
 import { markReadyShown } from '../../data/jar-ready';

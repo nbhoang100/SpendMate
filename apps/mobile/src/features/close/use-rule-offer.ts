@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import type { CloseStep } from '@6pm/domain';
+import { type CloseStep } from '../../../../../packages/domain/src/close/close-flow';
 
 import type { MoneyActions } from '../../data/money-actions';
 

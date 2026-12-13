@@ -6,11 +6,13 @@ import {
   addDays,
   weekdayMondayFirst,
   type DailyNumber,
-  type LatePay,
   type LocalDate,
-  type PaydayAnswer,
   type Rhythm,
 } from '@6pm/domain';
+import {
+  type LatePay,
+  type PaydayAnswer,
+} from '../../../../../packages/domain/src/close/close-flow';
 import { localeOf } from '@6pm/i18n';
 import { catchInk } from '@6pm/theme';
 

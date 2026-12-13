@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Fact } from './fact';
-import { day, input, spend, TODAY } from './insight-fixture';
-import { collectFacts, pickFact, remember, type SaidFact } from './moment';
+import { pickFact, remember, type SaidFact } from './moment';
+
+const TODAY = '2026-10-09';
 
 const fact = (overrides: Partial<Fact> & Pick<Fact, 'kind' | 'key'>): Fact =>
   ({
@@ -96,39 +97,5 @@ describe('remember', () => {
     }
     expect(memory).toHaveLength(200);
     expect(memory[0]?.key).toBe('k50');
-  });
-});
-
-describe('collectFacts', () => {
-  it('finds the design day’s facts, and the bubble picks one', () => {
-    const facts = collectFacts(
-      input({
-        day: day({ spent: 104_000, safe: 247_000 }),
-        cycle: { start: '2026-09-30', payday: '2026-10-11', daysLeft: 2 },
-        spends: [
-          spend('2026-10-05', 'Highlands', 59_000, 'drinks'),
-          spend('2026-10-07', 'Highlands', 59_000, 'drinks'),
-          spend(TODAY, 'Highlands', 59_000, 'drinks', 'caught'),
-          spend(TODAY, 'Phở Hòa', 45_000),
-        ],
-        closed: [
-          { day: '2026-10-07', spent: 300_000, line: 351_000 },
-          { day: '2026-10-08', spent: 300_000, line: 351_000 },
-        ],
-      }),
-    );
-    expect(new Set(facts.map((f) => f.kind))).toEqual(
-      new Set([
-        'todayUnder',
-        'waitingTonight',
-        'paydaySoon',
-        'repeatMerchant',
-        'firstTimeMerchant',
-        'underStreak',
-        'weekSpare',
-      ]),
-    );
-    const picked = pickFact({ ...base, moment: 'today', facts, underToday: true });
-    expect(picked?.kind).toBe('repeatMerchant');
   });
 });

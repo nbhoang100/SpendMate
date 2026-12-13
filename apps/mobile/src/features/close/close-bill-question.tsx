@@ -1,14 +1,11 @@
 import { useState } from 'react';
 
+import { asksBillAmount, REPAYMENT, type BillRow, type SpendRow } from '@6pm/domain';
 import {
-  asksBillAmount,
   billQuestion,
-  REPAYMENT,
-  type BillRow,
   type CloseEvent,
   type CloseState,
-  type SpendRow,
-} from '@6pm/domain';
+} from '../../../../../packages/domain/src/close/close-flow';
 import { localeOf } from '@6pm/i18n';
 
 import { useBillPayments } from '../../data/bill-payments';

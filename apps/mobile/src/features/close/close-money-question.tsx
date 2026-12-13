@@ -1,14 +1,11 @@
 import { useRef } from 'react';
 
+import { payExtra, type GivableSpend, type MoneyInAsk, type SpendRow } from '@6pm/domain';
 import {
   moneyQuestion,
-  payExtra,
   type CloseEvent,
   type CloseState,
-  type GivableSpend,
-  type MoneyInAsk,
-  type SpendRow,
-} from '@6pm/domain';
+} from '../../../../../packages/domain/src/close/close-flow';
 import { localeOf } from '@6pm/i18n';
 
 import { useMoney, useMoneyActions } from '../../data/money-provider';
