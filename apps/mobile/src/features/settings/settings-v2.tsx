@@ -42,7 +42,7 @@ import {
 } from '../../features/reminders/reminder-permission';
 import { installedVersion, UpdateContext } from '../../features/updates/update-host';
 import { useI18n } from '../../i18n/i18n';
-import { useHomeCurrency, useMoneyFormat } from '../../money/use-money-format';
+import { useMoneyFormat } from '../../money/use-money-format';
 import { haptics } from '../../ui/haptics';
 import { useDesignInsets } from '../../ui/layout/design-insets';
 import { PressScale } from '../../ui/primitives/press-scale';
@@ -76,6 +76,7 @@ import {
   WidgetPanel,
 } from './settings-v2-panels';
 import { CategorySheet, type CategorySheetMode } from './settings-v2-category-sheet';
+import { DayNightToggle } from './day-night-toggle';
 import { CurrencySheet, DeleteSheet, ExportSheet, NameSheet } from './settings-v2-sheets';
 
 type SettingsSheet = 'name' | 'currency' | 'delete' | 'export' | null;
@@ -113,7 +114,6 @@ export function SettingsContent({
   const store = useMoneyStore();
   const shown = useHomePageShown();
   const money = useMoneyFormat();
-  const homeCurrency = useHomeCurrency();
   const actions = useMemo(() => settingsActions(store, devicePhotoFiles), [store]);
   const catActions = useCategoryActions();
   const lookStore = useLookSettingsStore();
@@ -524,7 +524,7 @@ export function SettingsContent({
           pal={pal}
           number="03"
           title={t('settings.group.utilities')}
-          countLabel={t('v2.settings.countItems', { count: 2 })}
+          countLabel={t('v2.settings.countItems', { count: 3 })}
         >
           <V2Row
             {...rowProps}
@@ -549,8 +549,23 @@ export function SettingsContent({
             icon="widgets"
             label={t('settings.group.spendmateUtilities')}
             sub={t('v2.settings.utilitiesRowSub')}
-            chip={t('v2.settings.countItems', { count: homeCurrency.code === 'VND' ? 8 : 7 })}
+            chip={t('v2.settings.countItems', { count: 4 })}
             onPress={() => pushPanel('utilities')}
+          />
+          <V2Row
+            {...rowProps}
+            tone="purple"
+            icon={dark ? 'bedtime' : 'flare'}
+            label={t('v2.settings.look')}
+            sub={dark ? t('v2.settings.darkSub') : t('v2.settings.lightSub')}
+            chevron={false}
+            trailing={
+              <DayNightToggle
+                dark={dark}
+                label={t('v2.settings.dayNightToggle')}
+                onToggle={(next) => setHomeDark(next)}
+              />
+            }
           />
         </V2Group>
 
@@ -676,9 +691,7 @@ export function SettingsContent({
                 onOpenQrBanks={() => pushPanel('qrBanks')}
                 onOpenWidget={() => pushPanel('widget')}
                 onOpenThemes={() => pushPanel('themes')}
-                onToggleDark={(next) => setHomeDark(next)}
                 onOpenCurrency={() => setSheet('currency')}
-                onOpenBackup={() => pushPanel('backup')}
               />
             );
           case 'themes':

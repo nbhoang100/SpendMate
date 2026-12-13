@@ -78,7 +78,6 @@ function Screens() {
         <Stack.Screen name="scan" options={hinged ? takeover : pageSheet} />
         <Stack.Screen name="ask" options={pageSheet} />
         <Stack.Screen name="spend/[id]" options={edgeSheet} />
-        <Stack.Screen name="receiving-account" options={edgeSheet} />
         <Stack.Screen name="money-diary" options={sheet} />
         <Stack.Screen name="share-card" options={sheet} />
         <Stack.Screen name="new-pot" options={edgeSheet} />

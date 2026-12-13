@@ -12,7 +12,6 @@ import { type Language } from '@6pm/i18n';
 
 import type { MoneyStore } from '../../data/money-store';
 import { readPlan } from '../../data/plan-settings';
-import { RECEIVING_ACCOUNT_KEY } from '../../data/receiving-account';
 import { SEED_NAMES } from './design-seed-names';
 import { seedPricesIn } from './design-seed-prices';
 
@@ -22,8 +21,6 @@ import { seedPricesIn } from './design-seed-prices';
  * bank alert, waiting for the close; `both` does the two. Names follow `language` and amounts the
  * plan's currency. Run after the friday seed.
  *
- * In đồng the dinner also leaves a receiving account, so a share can be asked for by VietQR: a
- * code needs a real bank's number, so that one name is a real bank's.
  */
 export async function seedDesignOwed(
   store: MoneyStore,
@@ -84,17 +81,6 @@ export async function seedDesignOwed(
           remindAt: null,
           updatedAt: iso,
         });
-      }
-      if (currency.code === 'VND') {
-        await db.runAsync('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', [
-          RECEIVING_ACCOUNT_KEY,
-          JSON.stringify({
-            bankId: 'MB',
-            bin: '970422',
-            account: '0901234567',
-            name: 'NGUYEN THU HA',
-          }),
-        ]);
       }
     }
     if (what !== 'dinner') {

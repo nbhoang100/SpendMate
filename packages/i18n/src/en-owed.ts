@@ -2,16 +2,4 @@
 export const enOwed = {
   'owed.ask.bank': 'VIETQR · {bank}',
 
-  'owed.account.title': 'Receiving account',
-  'owed.account.bank': 'Bank',
-  'owed.account.number': 'Account',
-  'owed.account.name': 'Name',
-  'owed.account.every': 'EVERY STRIP WILL SAY',
-  'owed.account.pickBank': 'Pick',
-  'owed.account.numberPlaceholder': 'Account number',
-  'owed.account.namePlaceholder': 'As your bank shows it',
-  'owed.account.kept': 'Kept here',
-  'owed.account.neverSent': 'Never sent',
-  'owed.account.movesNothing': 'Moves nothing',
-  'owed.account.notSet': 'Not set',
 } as const;
