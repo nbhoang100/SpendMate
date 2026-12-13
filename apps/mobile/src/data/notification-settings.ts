@@ -75,3 +75,24 @@ export async function writeNotificationSettings(
     ]),
   );
 }
+
+const memorySchema = z.object({ quietTold: z.record(z.string(), z.string()).optional() });
+
+/** What the scheduler remembers, empty where nothing was ever kept. */
+export async function readNotificationMemory(db: SqlDatabase): Promise<NotificationMemory> {
+  const parsed = memorySchema.safeParse(await readJson(db, NOTIFICATION_MEMORY_KEY));
+  return { quietTold: parsed.success ? (parsed.data.quietTold ?? {}) : {} };
+}
+
+/** Keeps what the scheduler remembers, in the store's turn. */
+export async function writeNotificationMemory(
+  store: Pick<MoneyStore, 'db' | 'exclusive'>,
+  memory: NotificationMemory,
+): Promise<void> {
+  await store.exclusive(() =>
+    store.db.runAsync('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', [
+      NOTIFICATION_MEMORY_KEY,
+      JSON.stringify(memory),
+    ]),
+  );
+}

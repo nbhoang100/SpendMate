@@ -10,6 +10,7 @@ import { DatabaseGate } from '../db/database-gate';
 import { UpdateHost } from '../features/updates/update-host';
 import { DevCommands } from '../features/dev/dev-commands';
 import { ReminderTap } from '../features/reminders/reminder-tap';
+import { NotificationScheduler } from '../features/reminders/notification-scheduler';
 import { SurfacesSync } from '../features/surfaces/surfaces-sync';
 import { LookSettingsProvider, useThemeLook } from '../features/looks/look-settings-provider';
 import { MemberCompanionForm } from '../features/purchases/member-companion-form';
@@ -135,6 +136,7 @@ function RootLayout() {
                               <Screens />
                             </UndoHost>
                             <ReminderTap />
+                            <NotificationScheduler />
                             <SurfacesSync />
                             <ImportRepairSync />
                             {__DEV__ ? <DevCommands /> : null}
