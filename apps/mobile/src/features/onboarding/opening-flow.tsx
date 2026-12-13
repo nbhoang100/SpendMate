@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ScrollView, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, ScrollView, Text, TextInput, View } from 'react-native';
 import Animated, {
   cancelAnimation,
   Easing,
@@ -8,6 +8,7 @@ import Animated, {
   useSharedValue,
   withDelay,
   withRepeat,
+  withSpring,
   withSequence,
   withTiming,
 } from 'react-native-reanimated';
@@ -302,6 +303,110 @@ function Primary({
   );
 }
 
+/**
+ * Lucian #001 ready button synced to the amber UI: a floating glass pill that
+ * morphs into a circle, spins about 3 seconds, shows the check, then enters.
+ */
+function ReadyButton({
+  pal,
+  label,
+  onPress,
+}: {
+  readonly pal: Pal;
+  readonly label: string;
+  readonly onPress: () => void;
+}) {
+  const reduce = useReducedMotion();
+  const [phase, setPhase] = useState<'idle' | 'loading' | 'done'>('idle');
+  const morph = useSharedValue(0);
+  const floatY = useSharedValue(0);
+  useEffect(() => {
+    if (reduce) return;
+    floatY.value = withRepeat(
+      withSequence(
+        withTiming(-5, { duration: 3000, easing: Easing.inOut(Easing.ease) }),
+        withTiming(0, { duration: 3000, easing: Easing.inOut(Easing.ease) }),
+      ),
+      -1,
+    );
+    return () => cancelAnimation(floatY);
+  }, [floatY, reduce]);
+  const wrapStyle = useAnimatedStyle(() => ({
+    alignSelf: 'center' as const,
+    width: morph.value === 0 ? '100%' : undefined,
+    transform: [{ translateY: floatY.value }],
+  }));
+  const pillStyle = useAnimatedStyle(() => ({
+    width: morph.value === 0 ? ('100%' as const) : 64,
+    borderRadius: 999,
+    transform: [{ scale: phase === 'done' ? 1.06 : 1 }],
+  }));
+  const press = () => {
+    if (phase !== 'idle') return;
+    setPhase('loading');
+    morph.value = withSpring(1, { damping: 18, stiffness: 160 });
+    setTimeout(
+      () => {
+        setPhase('done');
+        setTimeout(onPress, reduce ? 200 : 750);
+      },
+      reduce ? 300 : 3000,
+    );
+  };
+  return (
+    <Animated.View style={wrapStyle}>
+      <Animated.View
+        style={[
+          {
+            height: 64,
+            alignSelf: 'center',
+            overflow: 'hidden',
+            borderWidth: 1,
+            borderColor: 'rgba(255,255,255,.65)',
+            experimental_backgroundImage: pal.gradient,
+            boxShadow: '0 26px 44px rgba(185,110,4,.42)',
+          },
+          pillStyle,
+        ]}
+      >
+        <PressScale
+          scaleTo={0.97}
+          disabled={phase !== 'idle'}
+          accessibilityRole="button"
+          accessibilityLabel={label}
+          accessibilityState={{ disabled: phase !== 'idle', busy: phase === 'loading' }}
+          onPress={press}
+          style={{
+            flex: 1,
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: 'rgba(255,255,255,.18)',
+          }}
+        >
+          {phase === 'loading' ? (
+            <ActivityIndicator size="small" color="#FFFFFF" />
+          ) : phase === 'done' ? (
+            <View
+              style={{
+                width: 34,
+                height: 34,
+                borderRadius: 17,
+                backgroundColor: '#1F9D62',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Symbol name="check" size={20} color="#FFFFFF" />
+            </View>
+          ) : (
+            <Text style={{ ...body(17, 800), color: '#FFFFFF' }}>{label}</Text>
+          )}
+        </PressScale>
+      </Animated.View>
+    </Animated.View>
+  );
+}
+
 function Ghost({
   pal,
   label,
@@ -421,7 +526,7 @@ export function OpeningFlow({ startStep = 0 }: { readonly startStep?: number }) 
   const [asking, setAsking] = useState(false);
   const [notification, setNotification] = useState<OpeningNotificationState | 'none'>('none');
   const [name, setName] = useState('');
-  const [finishing, setFinishing] = useState(false);
+  const [, setFinishing] = useState(false);
   const busy = useRef(false);
   const backup = useBackupFileActions({
     onRestored: async (settings) => {
@@ -1297,10 +1402,9 @@ export function OpeningFlow({ startStep = 0 }: { readonly startStep?: number }) 
         </View>
       </ScrollView>
       <View style={{ paddingTop: 16 }}>
-        <Primary
+        <ReadyButton
           pal={pal}
-          label={finishing ? t('v2.opening.preparing') : t('v2.opening.enterApp')}
-          disabled={finishing}
+          label={t('v2.opening.enterApp')}
           onPress={() => void finish()}
         />
       </View>
