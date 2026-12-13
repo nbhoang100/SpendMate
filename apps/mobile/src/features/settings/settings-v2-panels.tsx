@@ -1725,7 +1725,7 @@ export function UtilitiesPanel({
     setPinError(undefined);
     setPinFlow('change-verify');
   };
-  const submitPinFlow = async (pin: string) => {
+  const submitPinFlow = async (pin: string): Promise<boolean> => {
     if (pinFlow === 'disable-verify' || pinFlow === 'change-verify') {
       const result = await tryPin(pin);
       if (!result.ok) {
@@ -1734,7 +1734,7 @@ export function UtilitiesPanel({
             ? t('lock.pinWait', { seconds: Math.ceil(result.waitMs / 1000) })
             : t('lock.pinWrong'),
         );
-        return;
+        return false;
       }
       if (pinFlow === 'disable-verify') {
         await disableAppLock();
@@ -1745,21 +1745,22 @@ export function UtilitiesPanel({
         setPinError(undefined);
         setPinFlow('change');
       }
-      return;
+      return true;
     }
     if (firstPin === null) {
       setFirstPin(pin);
       setPinError(undefined);
-      return;
+      return true;
     }
     if (pin !== firstPin) {
       setFirstPin(null);
       setPinError(t('lock.pinMismatch'));
-      return;
+      return false;
     }
     const ok = pinFlow === 'change' ? await changeAppLockPin(pin) : await enableAppLock(pin);
-    closePinFlow();
     if (ok) toast(t(pinFlow === 'change' ? 'lock.pinChangedToast' : 'lock.enabledToast'));
+    setTimeout(closePinFlow, ok ? 750 : 0);
+    return ok;
   };
   return (
     <PanelContainer pal={pal}>
@@ -1914,7 +1915,7 @@ export function UtilitiesPanel({
                   : t('lock.confirmPinTitle')
             }
             error={pinError}
-            onComplete={(pin) => void submitPinFlow(pin)}
+            onComplete={submitPinFlow}
             onCancel={closePinFlow}
           />
         </SheetShell>

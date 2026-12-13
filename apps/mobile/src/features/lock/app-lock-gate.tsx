@@ -1,5 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Text, View } from 'react-native';
+import Animated, {
+  Easing,
+  ReduceMotion,
+  useAnimatedStyle,
+  useSharedValue,
+  withSequence,
+  withSpring,
+  withTiming,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useHomeDark } from '../../data/home-theme';
@@ -19,10 +28,72 @@ import {
 } from './app-lock';
 import { mustShowLock, PIN_LENGTH } from './app-lock-model';
 
+/** One PIN dot: pops when filled, merges to the centre on success (Lucian #480). */
+function PinDot({
+  pal,
+  filled,
+  bad,
+  ok,
+  mergeX,
+}: {
+  readonly pal: V2Pal;
+  readonly filled: boolean;
+  readonly bad: boolean;
+  readonly ok: boolean;
+  readonly mergeX: number;
+}) {
+  const style = useAnimatedStyle(() => ({
+    transform: [
+      {
+        translateX: withTiming(ok ? mergeX : 0, {
+          duration: 380,
+          easing: Easing.bezier(0.6, 0, 0.4, 1),
+          reduceMotion: ReduceMotion.System,
+        }),
+      },
+      {
+        scale: ok
+          ? withTiming(0.6, { duration: 380, reduceMotion: ReduceMotion.System })
+          : filled
+            ? withSequence(
+                withTiming(1.45, { duration: 140, reduceMotion: ReduceMotion.System }),
+                withSpring(1, { damping: 12, stiffness: 320, reduceMotion: ReduceMotion.System }),
+              )
+            : withTiming(1, { duration: 160, reduceMotion: ReduceMotion.System }),
+      },
+    ],
+    opacity: withTiming(ok ? 0 : 1, { duration: 300, reduceMotion: ReduceMotion.System }),
+  }));
+  return (
+    <Animated.View
+      style={[
+        {
+          width: 14,
+          height: 14,
+          borderRadius: 7,
+          backgroundColor: bad ? pal.red : filled || ok ? pal.amber : pal.track,
+        },
+        style,
+      ]}
+    />
+  );
+}
+
+const shuffledDigits = (): string[] => {
+  const digits = '1234567890'.split('');
+  for (let i = digits.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [digits[i], digits[j]] = [digits[j] as string, digits[i] as string];
+  }
+  return digits;
+};
+
 /**
- * The 4-digit PIN pad of the approved sketch: dots, a compact 3-column
- * keypad, Cancel on the left of the bottom row, backspace on the right.
- * Shared by the lock screen and the Settings set/change-PIN sheet.
+ * The 4-digit PIN pad, Lucian #480 synced to the warm paper/amber UI: bouncing
+ * dots, wrong PIN shakes red, correct PIN merges the dots into a check, a
+ * Shuffle button re-mixes the digits, backspace bottom-right. Shared by the
+ * lock screen and the Settings set/change-PIN sheet. `onComplete` may return
+ * false to shake (wrong PIN / mismatch); anything else reads as accepted.
  */
 export function PinPad({
   pal,
@@ -34,28 +105,62 @@ export function PinPad({
   readonly pal: V2Pal;
   readonly title: string;
   readonly error?: string | undefined;
-  readonly onComplete: (pin: string) => void;
+  readonly onComplete: (pin: string) => Promise<boolean | void> | boolean | void;
   readonly onCancel: () => void;
 }) {
   const { t } = useI18n();
   const [pin, setPin] = useState('');
+  const [digits, setDigits] = useState<string[]>(shuffledDigits);
+  const [phase, setPhase] = useState<'idle' | 'bad' | 'ok'>('idle');
+  const shake = useSharedValue(0);
+  const shakeStyle = useAnimatedStyle(() => ({ transform: [{ translateX: shake.value }] }));
+  const busy = phase !== 'idle';
+
   const press = (key: string) => {
+    if (busy) return;
     haptics.tick();
     if (key === 'back') {
       setPin((current) => current.slice(0, -1));
       return;
     }
+    if (key === 'shuffle') {
+      setDigits(shuffledDigits());
+      return;
+    }
     const next = (pin + key).slice(0, PIN_LENGTH);
     setPin(next);
-    if (next.length === PIN_LENGTH) {
-      setPin('');
-      onComplete(next);
-    }
+    if (next.length !== PIN_LENGTH) return;
+    void (async () => {
+      const accepted = await onComplete(next);
+      if (accepted === false) {
+        setPhase('bad');
+        haptics.tap();
+        shake.value = withSequence(
+          withTiming(-9, { duration: 60, reduceMotion: ReduceMotion.System }),
+          withTiming(9, { duration: 90, reduceMotion: ReduceMotion.System }),
+          withTiming(-9, { duration: 90, reduceMotion: ReduceMotion.System }),
+          withTiming(9, { duration: 90, reduceMotion: ReduceMotion.System }),
+          withTiming(0, { duration: 80, reduceMotion: ReduceMotion.System }),
+        );
+        setTimeout(() => {
+          setPin('');
+          setDigits(shuffledDigits());
+          setPhase('idle');
+        }, 620);
+      } else {
+        setPhase('ok');
+        haptics.success();
+        setTimeout(() => {
+          setPin('');
+          setPhase('idle');
+        }, 900);
+      }
+    })();
   };
   const rows: readonly (readonly string[])[] = [
-    ['1', '2', '3'],
-    ['4', '5', '6'],
-    ['7', '8', '9'],
+    digits.slice(0, 3),
+    digits.slice(3, 6),
+    digits.slice(6, 9),
   ];
   const keyStyle = {
     flex: 1,
@@ -66,7 +171,9 @@ export function PinPad({
     borderColor: pal.line,
     alignItems: 'center' as const,
     justifyContent: 'center' as const,
+    opacity: busy ? 0.55 : 1,
   };
+  const mergeStep = 28;
   return (
     <View style={{ gap: 18 }}>
       <Text
@@ -75,22 +182,39 @@ export function PinPad({
       >
         {title}
       </Text>
-      <View
+      <Animated.View
         accessibilityLabel={`${pin.length}/${PIN_LENGTH}`}
-        style={{ flexDirection: 'row', gap: 14, justifyContent: 'center' }}
+        style={[
+          { flexDirection: 'row', gap: 14, justifyContent: 'center', alignItems: 'center', height: 38 },
+          shakeStyle,
+        ]}
       >
         {Array.from({ length: PIN_LENGTH }, (_, index) => (
-          <View
+          <PinDot
             key={index}
-            style={{
-              width: 14,
-              height: 14,
-              borderRadius: 7,
-              backgroundColor: index < pin.length ? pal.amber : pal.track,
-            }}
+            pal={pal}
+            filled={index < pin.length}
+            bad={phase === 'bad'}
+            ok={phase === 'ok'}
+            mergeX={(1.5 - index) * mergeStep}
           />
         ))}
-      </View>
+        {phase === 'ok' ? (
+          <View
+            style={{
+              position: 'absolute',
+              width: 38,
+              height: 38,
+              borderRadius: 19,
+              backgroundColor: '#1F9D62',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <Symbol name="check" size={22} color="#FFFFFF" />
+          </View>
+        ) : null}
+      </Animated.View>
       {error ? (
         <Text
           accessibilityRole="alert"
@@ -105,7 +229,7 @@ export function PinPad({
             {row.map((key) => (
               <PressScale
                 key={key}
-                scaleTo={0.96}
+                scaleTo={0.9}
                 accessibilityRole="button"
                 accessibilityLabel={key}
                 onPress={() => press(key)}
@@ -118,25 +242,25 @@ export function PinPad({
         ))}
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <PressScale
-            scaleTo={0.96}
+            scaleTo={0.9}
             accessibilityRole="button"
-            accessibilityLabel={t('v2.common.cancel')}
-            onPress={onCancel}
+            accessibilityLabel="Shuffle"
+            onPress={() => press('shuffle')}
             style={keyStyle}
           >
-            <Text style={{ ...body(15.5, 800), color: pal.ink2 }}>{t('v2.common.cancel')}</Text>
+            <Symbol name="swap_horiz" size={22} color={pal.amberDeep} />
           </PressScale>
           <PressScale
-            scaleTo={0.96}
+            scaleTo={0.9}
             accessibilityRole="button"
-            accessibilityLabel="0"
-            onPress={() => press('0')}
+            accessibilityLabel={digits[9]}
+            onPress={() => press(digits[9] as string)}
             style={keyStyle}
           >
-            <Text style={{ ...body(20, 700), color: pal.ink }}>0</Text>
+            <Text style={{ ...body(20, 700), color: pal.ink }}>{digits[9]}</Text>
           </PressScale>
           <PressScale
-            scaleTo={0.96}
+            scaleTo={0.9}
             accessibilityRole="button"
             accessibilityLabel={t('v2.common.deleteDigit')}
             onPress={() => press('back')}
@@ -145,6 +269,15 @@ export function PinPad({
             <Symbol name="backspace" size={24} color={pal.ink2} />
           </PressScale>
         </View>
+        <PressScale
+          scaleTo={0.96}
+          accessibilityRole="button"
+          accessibilityLabel={t('v2.common.cancel')}
+          onPress={onCancel}
+          style={{ height: 44, alignItems: 'center', justifyContent: 'center' }}
+        >
+          <Text style={{ ...body(15.5, 800), color: pal.ink2 }}>{t('v2.common.cancel')}</Text>
+        </PressScale>
       </View>
     </View>
   );
@@ -171,10 +304,15 @@ export function AppLockGate() {
   const lockEpisode = useRef(0);
   const wasOn = useRef(false);
 
-  // Turning the lock on in Settings must not lock the app under Boss's hands.
+  // Turning the lock on in Settings must not lock the app under Boss's hands —
+  // but only a real off→on flip while already loaded counts. The first load
+  // arriving with the lock on is a cold open and must stay locked (this was
+  // the "enabled it, reopened, no lock" bug).
+  const wasLoaded = useRef(false);
   useEffect(() => {
-    if (on && !wasOn.current && loaded) setUnlocked(true);
+    if (loaded && wasLoaded.current && on && !wasOn.current) setUnlocked(true);
     wasOn.current = on;
+    wasLoaded.current = loaded;
   }, [on, loaded]);
 
   useEffect(() => {
@@ -278,20 +416,26 @@ export function AppLockGate() {
     return <View style={{ position: 'absolute', inset: 0, zIndex: 90, backgroundColor: pal.bg }} />;
   }
 
-  const submitPin = async (pin: string) => {
+  const submitPin = async (pin: string): Promise<boolean> => {
     const result = await tryPin(pin);
     if (result.ok) {
-      setUnlocked(true);
-      setCovered(false);
       setError(undefined);
-      setMode('face');
-    } else if (result.storageError) {
+      // Let the dots merge into the check before the gate lifts.
+      setTimeout(() => {
+        setUnlocked(true);
+        setCovered(false);
+        setMode('face');
+      }, 700);
+      return true;
+    }
+    if (result.storageError) {
       setError(t('lock.storageError'));
     } else if (result.waitMs > 0) {
       setError(t('lock.pinWait', { seconds: Math.ceil(result.waitMs / 1000) }));
     } else {
       setError(t('lock.pinWrong'));
     }
+    return false;
   };
 
   return (
@@ -354,7 +498,7 @@ export function AppLockGate() {
             pal={pal}
             title={t('lock.pinTitle')}
             error={error}
-            onComplete={(pin) => void submitPin(pin)}
+            onComplete={submitPin}
             onCancel={() => {
               setError(undefined);
               setMode('face');
