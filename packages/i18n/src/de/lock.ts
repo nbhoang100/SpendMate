@@ -3,6 +3,9 @@ import type { enLock } from '../en-lock';
 
 export const deLock: { readonly [Key in keyof typeof enLock]: Entry } = {
   'lock.title': 'SpendMate ist gesperrt',
+  'lock.loadError': 'SpendMate konnte die App-Sperre nicht lesen. Deine Daten bleiben verborgen.',
+  'lock.retry': 'Erneut versuchen',
+  'lock.storageError': 'Speichern fehlgeschlagen. Bitte erneut versuchen.',
   'lock.faceId': 'Mit Face ID entsperren',
   'lock.usePin': 'PIN verwenden',
   'lock.useFaceId': 'Face ID verwenden',

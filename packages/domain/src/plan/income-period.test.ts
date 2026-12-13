@@ -317,5 +317,6 @@ describe('a monthly salary read as incomes', () => {
       }
     }
     expect(wrong).toEqual([]);
-  });
+    // Three years x every payday rule is heavy under a full-suite run.
+  }, 30_000);
 });

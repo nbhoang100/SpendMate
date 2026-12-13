@@ -1,6 +1,10 @@
 import * as SecureStore from 'expo-secure-store';
 import { useEffect, useSyncExternalStore } from 'react';
 
+const SECURE_OPTIONS: SecureStore.SecureStoreOptions = {
+  keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY,
+};
+
 /**
  * The Spending-analysis card's settings (item 2's card, edited in Settings > Phân tích chi
  * tiêu): the two daily-spend thresholds and the three sentences the card shows, one per
@@ -101,10 +105,10 @@ function emit() {
 function persist() {
   const raw = settings === null ? null : JSON.stringify(settings);
   if (raw === null) {
-    SecureStore.deleteItemAsync(KEY).catch(() => undefined);
+    SecureStore.deleteItemAsync(KEY, SECURE_OPTIONS).catch(() => undefined);
     return;
   }
-  SecureStore.setItemAsync(KEY, raw).catch(() => undefined);
+  SecureStore.setItemAsync(KEY, raw, SECURE_OPTIONS).catch(() => undefined);
 }
 
 function apply(next: AnalysisSettings | null) {
@@ -116,7 +120,7 @@ function apply(next: AnalysisSettings | null) {
 function load() {
   if (loadState !== 'idle') return;
   loadState = 'loading';
-  SecureStore.getItemAsync(KEY)
+  SecureStore.getItemAsync(KEY, SECURE_OPTIONS)
     .then((raw) => {
       loadState = 'done';
       if (pending !== null) {

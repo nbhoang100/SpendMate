@@ -3,6 +3,9 @@ import type { enLock } from '../en-lock';
 
 export const jaLock: { readonly [Key in keyof typeof enLock]: Entry } = {
   'lock.title': 'SpendMateはロック中です',
+  'lock.loadError': 'SpendMateはアプリロックを読み取れませんでした。データは非表示のままです。',
+  'lock.retry': 'もう一度試す',
+  'lock.storageError': '保存できませんでした。もう一度試してください。',
   'lock.faceId': 'Face IDで解除',
   'lock.usePin': 'PINを使う',
   'lock.useFaceId': 'Face IDを使う',

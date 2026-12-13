@@ -1,6 +1,10 @@
 import * as SecureStore from 'expo-secure-store';
 import { useEffect, useSyncExternalStore } from 'react';
 
+const SECURE_OPTIONS: SecureStore.SecureStoreOptions = {
+  keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY,
+};
+
 /**
  * The order of the expense categories as the person arranged them: category keys, first
  * shown first. Persisted in SecureStore as one JSON record; a key the record does not
@@ -51,7 +55,7 @@ function emit() {
 }
 
 function persist() {
-  SecureStore.setItemAsync(KEY, JSON.stringify(order)).catch(() => undefined);
+  SecureStore.setItemAsync(KEY, JSON.stringify(order), SECURE_OPTIONS).catch(() => undefined);
 }
 
 function apply(next: readonly string[]) {
@@ -63,7 +67,7 @@ function apply(next: readonly string[]) {
 function load() {
   if (loadState !== 'idle') return;
   loadState = 'loading';
-  SecureStore.getItemAsync(KEY)
+  SecureStore.getItemAsync(KEY, SECURE_OPTIONS)
     .then((raw) => {
       loadState = 'done';
       if (pending !== null) {

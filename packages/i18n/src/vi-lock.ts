@@ -3,6 +3,9 @@ import type { enLock } from './en-lock';
 
 export const viLock: { readonly [Key in keyof typeof enLock]: Entry } = {
   'lock.title': 'SpendMate đang khoá',
+  'lock.loadError': 'SpendMate không đọc được khoá app. Dữ liệu vẫn được ẩn.',
+  'lock.retry': 'Thử lại',
+  'lock.storageError': 'Không lưu được. Thử lại nhé.',
   'lock.faceId': 'Mở bằng Face ID',
   'lock.usePin': 'Dùng mã PIN',
   'lock.useFaceId': 'Dùng Face ID',

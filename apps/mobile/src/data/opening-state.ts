@@ -1,5 +1,9 @@
 import * as SecureStore from 'expo-secure-store';
 
+const SECURE_OPTIONS: SecureStore.SecureStoreOptions = {
+  keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY,
+};
+
 export type OpeningNotificationState = 'granted' | 'later' | 'denied';
 
 export interface OpeningState {
@@ -11,7 +15,7 @@ export interface OpeningState {
 const KEY = 'spendmate.opening.v2';
 
 export async function readOpeningState(): Promise<OpeningState | null> {
-  const raw = await SecureStore.getItemAsync(KEY).catch(() => null);
+  const raw = await SecureStore.getItemAsync(KEY, SECURE_OPTIONS).catch(() => null);
   if (!raw) return null;
   try {
     const parsed = JSON.parse(raw) as Partial<OpeningState>;
@@ -30,5 +34,5 @@ export async function readOpeningState(): Promise<OpeningState | null> {
 }
 
 export async function saveOpeningState(state: OpeningState): Promise<void> {
-  await SecureStore.setItemAsync(KEY, JSON.stringify(state)).catch(() => undefined);
+  await SecureStore.setItemAsync(KEY, JSON.stringify(state), SECURE_OPTIONS).catch(() => undefined);
 }

@@ -3,6 +3,9 @@ import type { enLock } from '../en-lock';
 
 export const koLock: { readonly [Key in keyof typeof enLock]: Entry } = {
   'lock.title': 'SpendMate가 잠겨 있어요',
+  'lock.loadError': 'SpendMate가 앱 잠금을 읽지 못했습니다. 데이터는 계속 숨겨져 있습니다.',
+  'lock.retry': '다시 시도',
+  'lock.storageError': '저장하지 못했습니다. 다시 시도하세요.',
   'lock.faceId': 'Face ID로 잠금 해제',
   'lock.usePin': 'PIN 사용',
   'lock.useFaceId': 'Face ID 사용',

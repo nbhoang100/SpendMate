@@ -3,6 +3,9 @@ import type { enLock } from '../en-lock';
 
 export const zhHansLock: { readonly [Key in keyof typeof enLock]: Entry } = {
   'lock.title': 'SpendMate 已锁定',
+  'lock.loadError': 'SpendMate 无法读取应用锁。你的数据仍处于隐藏状态。',
+  'lock.retry': '重试',
+  'lock.storageError': '无法保存，请重试。',
   'lock.faceId': '用 Face ID 解锁',
   'lock.usePin': '使用 PIN',
   'lock.useFaceId': '使用 Face ID',

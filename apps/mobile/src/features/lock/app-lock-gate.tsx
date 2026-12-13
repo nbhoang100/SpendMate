@@ -9,7 +9,14 @@ import { Symbol } from '../../ui/icons/symbol';
 import { PressScale } from '../../ui/primitives/press-scale';
 import { body } from '../../ui/type/fonts';
 import { v2Pal, V2Cat, type V2Pal } from '../today/spendmate-v2-ui';
-import { authenticateDevice, hasBiometrics, isAuthInFlight, tryPin, useAppLock } from './app-lock';
+import {
+  authenticateDevice,
+  hasBiometrics,
+  isAuthInFlight,
+  retryLoadAppLock,
+  tryPin,
+  useAppLock,
+} from './app-lock';
 import { mustShowLock, PIN_LENGTH } from './app-lock-model';
 
 /**
@@ -155,7 +162,7 @@ export function AppLockGate() {
   const dark = useHomeDark();
   const pal = v2Pal(dark);
   const safe = useSafeAreaInsets();
-  const { loaded, record, on } = useAppLock();
+  const { loaded, loadFailed, record, on } = useAppLock();
   const [unlocked, setUnlocked] = useState(false);
   const [covered, setCovered] = useState(false);
   const [mode, setMode] = useState<'face' | 'pin'>('face');
@@ -222,6 +229,49 @@ export function AppLockGate() {
     // Privacy cover until the record is read; the splash normally hides this.
     return <View style={{ position: 'absolute', inset: 0, zIndex: 90, backgroundColor: pal.bg }} />;
   }
+  if (loadFailed) {
+    // Fail closed: never show content when the lock record could not be read.
+    return (
+      <View
+        style={{
+          position: 'absolute',
+          inset: 0,
+          zIndex: 90,
+          backgroundColor: pal.bg,
+          paddingTop: safe.top + 24,
+          paddingBottom: safe.bottom + 24,
+          paddingHorizontal: 28,
+          justifyContent: 'center',
+          gap: 22,
+        }}
+      >
+        <View style={{ alignItems: 'center', gap: 14 }}>
+          <V2Cat width={120} openEyes smile />
+          <Text
+            accessibilityRole="alert"
+            style={{ ...body(16, 700), color: pal.ink, textAlign: 'center' }}
+          >
+            {t('lock.loadError')}
+          </Text>
+        </View>
+        <PressScale
+          scaleTo={0.97}
+          accessibilityRole="button"
+          accessibilityLabel={t('lock.retry')}
+          onPress={() => void retryLoadAppLock()}
+          style={{
+            height: 54,
+            borderRadius: 18,
+            alignItems: 'center',
+            justifyContent: 'center',
+            experimental_backgroundImage: pal.gradient,
+          }}
+        >
+          <Text style={{ ...body(16, 800), color: '#FFFFFF' }}>{t('lock.retry')}</Text>
+        </PressScale>
+      </View>
+    );
+  }
   if (!on) return null;
   if (!showing && !covered) return null;
   if (!showing) {
@@ -235,6 +285,8 @@ export function AppLockGate() {
       setCovered(false);
       setError(undefined);
       setMode('face');
+    } else if (result.storageError) {
+      setError(t('lock.storageError'));
     } else if (result.waitMs > 0) {
       setError(t('lock.pinWait', { seconds: Math.ceil(result.waitMs / 1000) }));
     } else {

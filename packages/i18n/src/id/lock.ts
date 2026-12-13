@@ -3,6 +3,9 @@ import type { enLock } from '../en-lock';
 
 export const idLock: { readonly [Key in keyof typeof enLock]: Entry } = {
   'lock.title': 'SpendMate terkunci',
+  'lock.loadError': 'SpendMate tidak dapat membaca kunci aplikasi. Datamu tetap tersembunyi.',
+  'lock.retry': 'Coba lagi',
+  'lock.storageError': 'Tidak dapat menyimpan. Coba lagi.',
   'lock.faceId': 'Buka dengan Face ID',
   'lock.usePin': 'Gunakan PIN',
   'lock.useFaceId': 'Gunakan Face ID',

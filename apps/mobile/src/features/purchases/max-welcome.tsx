@@ -159,9 +159,8 @@ export function MaxWelcome() {
     return () => clearTimeout(timer);
   }, []);
 
-  const action = welcomeAction(from === 'looks' ? 'ask' : from, false);
+  const action = welcomeAction(from === 'looks' ? 'backup' : from, false);
   const wins = [
-    t('max.welcome.win.ask'),
     backup.status?.kind === 'on' ? t('max.welcome.win.backup') : t('max.welcome.win.backupReady'),
     t('max.welcome.win.icons'),
     t('max.welcome.win.buddy'),
@@ -174,8 +173,7 @@ export function MaxWelcome() {
   const go = () => {
     if (!action.href) return done();
     const { href } = action;
-    // Ask gives its own tap as its sheet rises; a second one here would land on top of it.
-    if (href !== '/ask') haptics.tap();
+    haptics.tap();
     router.dismissTo('/');
     router.push(href);
   };

@@ -10,12 +10,12 @@ import {
 } from './max-context';
 
 describe('where Max was offered from', () => {
-  it('reads the route parameter, and opens on Ask for anything else', () => {
+  it('reads the route parameter, and opens on Backup for anything else', () => {
     expect(parseMaxFrom('ask')).toBe('ask');
     expect(parseMaxFrom(['pots', 'ask'])).toBe('pots');
-    expect(parseMaxFrom('nonsense')).toBe('ask');
-    expect(parseMaxFrom('looks')).toBe('ask');
-    expect(parseMaxFrom(undefined)).toBe('ask');
+    expect(parseMaxFrom('nonsense')).toBe('backup');
+    expect(parseMaxFrom('looks')).toBe('backup');
+    expect(parseMaxFrom(undefined)).toBe('backup');
   });
 
   it('reads the days closed only from a sheet a close opened', () => {
@@ -32,16 +32,16 @@ describe('where Max was offered from', () => {
 describe('the feature tiles', () => {
   it('puts the reason Max was opened for first and keeps the rest in order', () => {
     expect(tileOrder('looks')).toEqual(MAX_TILES);
-    expect(tileOrder('travel').slice(0, 3)).toEqual(['travel', 'ask', 'pots']);
+    expect(tileOrder('travel')).toEqual(MAX_TILES);
     expect(tileOrder('travel')).toHaveLength(MAX_TILES.length);
   });
 
   it('lays the tiles two to a row in order, the reason first', () => {
     expect(tileRows(tileOrder('looks')).slice(0, 2)).toEqual([
-      ['ask', 'pots'],
-      ['travel', 'diary'],
+      ['pots', 'diary'],
+      ['backup', 'widgets'],
     ]);
-    expect(tileRows(tileOrder('backup'))[0]).toEqual(['backup', 'ask']);
+    expect(tileRows(tileOrder('backup'))[0]).toEqual(['backup', 'pots']);
     expect(tileRows(tileOrder('looks')).at(-1)).toEqual(['icons', 'buddy']);
   });
 
@@ -74,7 +74,8 @@ describe('the welcome button', () => {
     expect(welcomeAction('backup', false).href).toBe('/backup');
   });
   it('has nothing to open for a screen that is not built', () => {
-    expect(welcomeAction('ask', false)).toEqual({ label: 'ask', href: '/ask' });
+    expect(welcomeAction('ask', false)).toEqual({ label: null, href: null });
+    expect(welcomeAction('travel', false)).toEqual({ label: null, href: null });
     expect(welcomeAction('widgets', false).href).toBeNull();
   });
 });
@@ -82,6 +83,6 @@ describe('the welcome button', () => {
 describe('SpendMate built-in themes are not Max benefits', () => {
   it('does not advertise legacy paid themes', () => {
     expect(MAX_TILES).not.toContain('looks');
-    expect(parseMaxFrom('looks')).toBe('ask');
+    expect(parseMaxFrom('looks')).toBe('backup');
   });
 });

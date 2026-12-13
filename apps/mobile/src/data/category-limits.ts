@@ -1,6 +1,10 @@
 import * as SecureStore from 'expo-secure-store';
 import { useEffect, useSyncExternalStore } from 'react';
 
+const SECURE_OPTIONS: SecureStore.SecureStoreOptions = {
+  keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY,
+};
+
 /**
  * Per-category monthly spending limits (item 3), keyed by category id, in whole đồng.
  * Persisted in SecureStore as one JSON record; a category with no entry has no limit.
@@ -55,7 +59,7 @@ function emit() {
 }
 
 function persist() {
-  SecureStore.setItemAsync(KEY, JSON.stringify(limits)).catch(() => undefined);
+  SecureStore.setItemAsync(KEY, JSON.stringify(limits), SECURE_OPTIONS).catch(() => undefined);
 }
 
 function apply(next: CategoryLimits) {
@@ -67,7 +71,7 @@ function apply(next: CategoryLimits) {
 function load() {
   if (loadState !== 'idle') return;
   loadState = 'loading';
-  SecureStore.getItemAsync(KEY)
+  SecureStore.getItemAsync(KEY, SECURE_OPTIONS)
     .then((raw) => {
       loadState = 'done';
       if (pending.size === 0) {

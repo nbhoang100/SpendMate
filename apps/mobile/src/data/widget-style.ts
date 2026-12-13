@@ -1,6 +1,10 @@
 import * as SecureStore from 'expo-secure-store';
 import { useEffect, useSyncExternalStore } from 'react';
 
+const SECURE_OPTIONS: SecureStore.SecureStoreOptions = {
+  keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY,
+};
+
 /**
  * Which style the home-screen widget shows (chosen in Settings > Tiện ích SpendMate >
  * Cài đặt widget): today, this month, or quick add. Persisted in SecureStore; no record
@@ -41,7 +45,7 @@ function emit() {
 }
 
 function persist() {
-  SecureStore.setItemAsync(KEY, JSON.stringify(style)).catch(() => undefined);
+  SecureStore.setItemAsync(KEY, JSON.stringify(style), SECURE_OPTIONS).catch(() => undefined);
 }
 
 function apply(next: WidgetStyle) {
@@ -53,7 +57,7 @@ function apply(next: WidgetStyle) {
 function load() {
   if (loadState !== 'idle') return;
   loadState = 'loading';
-  SecureStore.getItemAsync(KEY)
+  SecureStore.getItemAsync(KEY, SECURE_OPTIONS)
     .then((raw) => {
       loadState = 'done';
       if (pending !== null) {

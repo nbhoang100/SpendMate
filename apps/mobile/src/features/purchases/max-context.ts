@@ -22,7 +22,7 @@ const maxCompanionSchema = z.enum(['max', 'hac'] as const satisfies readonly Com
 /** Reads the `from` route parameter; anything else opens the sheet for the looks. */
 export function parseMaxFrom(raw: unknown): MaxFrom {
   const parsed = fromSchema.safeParse(Array.isArray(raw) ? raw[0] : raw);
-  return parsed.success && parsed.data !== 'looks' ? parsed.data : 'ask';
+  return parsed.success && parsed.data !== 'looks' ? parsed.data : 'backup';
 }
 
 /** Reads the `companion` route parameter: a Max-only companion tapped in the picker, if any. */
@@ -44,9 +44,7 @@ export function parseMaxClosedDays(raw: unknown): number | null {
 
 /** The feature tiles in the order the design lists them. */
 export const MAX_TILES = [
-  'ask',
   'pots',
-  'travel',
   'diary',
   'backup',
   'widgets',
@@ -74,20 +72,18 @@ export function tileRows(order: readonly MaxFrom[]): MaxFrom[][] {
 }
 
 export type WelcomeRoute =
-  '/looks' | '/new-pot' | '/settings' | '/backup' | '/money-diary' | '/ask';
+  '/looks' | '/new-pot' | '/settings' | '/backup' | '/money-diary';
 
 /** The welcome's button: which label key it takes, and the screen it opens (none: back to the day). */
 export interface WelcomeAction {
   readonly label:
-    'looks' | 'pots' | 'travel' | 'backup' | 'diary' | 'icons' | 'look' | 'ask' | null;
+    'looks' | 'pots' | 'backup' | 'diary' | 'icons' | 'look' | null;
   readonly href: WelcomeRoute | null;
 }
 
 const ROUTES: Readonly<Partial<Record<MaxFrom, WelcomeAction>>> = {
   looks: { label: 'looks', href: '/looks' },
-  ask: { label: 'ask', href: '/ask' },
   pots: { label: 'pots', href: '/new-pot' },
-  travel: { label: 'travel', href: '/settings' },
   backup: { label: 'backup', href: '/backup' },
   diary: { label: 'diary', href: '/money-diary' },
   icons: { label: 'icons', href: '/settings' },

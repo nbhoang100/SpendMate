@@ -1,6 +1,10 @@
 import * as SecureStore from 'expo-secure-store';
 import { useEffect, useSyncExternalStore } from 'react';
 
+const SECURE_OPTIONS: SecureStore.SecureStoreOptions = {
+  keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY,
+};
+
 /**
  * The three bank apps the QR payment sheet offers under its keypad (edited in Settings >
  * Tiện ích SpendMate > QR thanh toán): bank codes from the VietQR catalogue
@@ -53,7 +57,7 @@ function emit() {
 }
 
 function persist() {
-  SecureStore.setItemAsync(KEY, JSON.stringify(bankIds)).catch(() => undefined);
+  SecureStore.setItemAsync(KEY, JSON.stringify(bankIds), SECURE_OPTIONS).catch(() => undefined);
 }
 
 function apply(next: readonly string[]) {
@@ -65,7 +69,7 @@ function apply(next: readonly string[]) {
 function load() {
   if (loadState !== 'idle') return;
   loadState = 'loading';
-  SecureStore.getItemAsync(KEY)
+  SecureStore.getItemAsync(KEY, SECURE_OPTIONS)
     .then((raw) => {
       loadState = 'done';
       if (pending !== null) {

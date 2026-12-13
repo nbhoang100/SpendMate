@@ -1,6 +1,9 @@
 /** App lock (Stage 25): lock screen, PIN pad, Settings row. */
 export const enLock = {
   'lock.title': 'SpendMate is locked',
+  'lock.loadError': 'SpendMate could not read the app lock. Your data stays hidden.',
+  'lock.retry': 'Try again',
+  'lock.storageError': 'Could not save. Try again.',
   'lock.faceId': 'Unlock with Face ID',
   'lock.usePin': 'Use PIN',
   'lock.useFaceId': 'Use Face ID',

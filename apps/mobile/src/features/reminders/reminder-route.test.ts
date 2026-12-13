@@ -55,6 +55,12 @@ describe('where the close reminder leads', () => {
 });
 
 describe('where the other notifications lead', () => {
+  it('opens Settings from a bill reminder', () => {
+    expect(routeForTappedNotification('bill-remind:bill-1:2026-12-14', sixToday, open)).toBe(
+      '/settings',
+    );
+  });
+
   it('opens the jars from payday', () => {
     expect(routeForTappedNotification('payday:2026-10-31', sixToday, open)).toBe('/pots');
   });

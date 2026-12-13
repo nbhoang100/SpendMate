@@ -3,6 +3,9 @@ import type { enLock } from '../en-lock';
 
 export const frLock: { readonly [Key in keyof typeof enLock]: Entry } = {
   'lock.title': 'SpendMate est verrouillé',
+  'lock.loadError': "SpendMate n'a pas pu lire le verrouillage. Tes données restent masquées.",
+  'lock.retry': 'Réessayer',
+  'lock.storageError': "Échec de l'enregistrement. Réessaie.",
   'lock.faceId': 'Déverrouiller avec Face ID',
   'lock.usePin': 'Utiliser le code PIN',
   'lock.useFaceId': 'Utiliser Face ID',

@@ -1,6 +1,10 @@
 import * as SecureStore from 'expo-secure-store';
 import { useEffect, useSyncExternalStore } from 'react';
 
+const SECURE_OPTIONS: SecureStore.SecureStoreOptions = {
+  keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY,
+};
+
 const KEY = 'spendmate.home.dark.v2';
 
 let dark = false;
@@ -14,7 +18,7 @@ function emit() {
 function load() {
   if (loaded) return;
   loaded = true;
-  SecureStore.getItemAsync(KEY)
+  SecureStore.getItemAsync(KEY, SECURE_OPTIONS)
     .then((value) => {
       const next = value === '1';
       if (next !== dark) {
@@ -30,7 +34,7 @@ export function setHomeDark(next: boolean) {
   if (next === dark) return;
   dark = next;
   emit();
-  SecureStore.setItemAsync(KEY, next ? '1' : '0').catch(() => undefined);
+  SecureStore.setItemAsync(KEY, next ? '1' : '0', SECURE_OPTIONS).catch(() => undefined);
 }
 
 export function useHomeDark(): boolean {

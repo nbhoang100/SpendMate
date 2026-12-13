@@ -26,6 +26,10 @@ import {
   type AppRelease, type UpdateRequirement, type UpdateState,
 } from './update-service';
 
+const SECURE_OPTIONS: SecureStore.SecureStoreOptions = {
+  keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY,
+};
+
 const UPDATE_STATE_KEY = 'spendmate.updateState.v1';
 
 export function installedVersion(): string {
@@ -71,7 +75,7 @@ export function UpdateHost({
     let state = EMPTY_UPDATE_STATE;
     try {
       state = parseUpdateState(
-        await SecureStore.getItemAsync(UPDATE_STATE_KEY),
+        await SecureStore.getItemAsync(UPDATE_STATE_KEY, SECURE_OPTIONS),
       );
     } catch {
       // Unreadable state is no state: the check proceeds and nothing blocks.
@@ -82,7 +86,7 @@ export function UpdateHost({
 
   const saveStored = useCallback((state: UpdateState) => {
     stored.current = state;
-    SecureStore.setItemAsync(UPDATE_STATE_KEY, JSON.stringify(state)).catch(
+    SecureStore.setItemAsync(UPDATE_STATE_KEY, JSON.stringify(state), SECURE_OPTIONS).catch(
       () => undefined,
     );
   }, []);

@@ -28,6 +28,7 @@ const HASH_ROUNDS = 4096;
 
 let record: AppLockRecord = LOCK_OFF;
 let loaded = false;
+let loadFailed = false;
 let loading: Promise<void> | null = null;
 const listeners = new Set<() => void>();
 
@@ -35,42 +36,58 @@ function emit() {
   listeners.forEach((listener) => listener());
 }
 
+const OPTIONS: SecureStore.SecureStoreOptions = {
+  keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
+};
+
 async function persist(next: AppLockRecord): Promise<void> {
+  // Write first: if Keychain refuses, in-memory state must not claim success.
+  await SecureStore.setItemAsync(KEY, JSON.stringify(next), OPTIONS);
   record = next;
   emit();
-  await SecureStore.setItemAsync(KEY, JSON.stringify(next), {
-    keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
-  });
 }
 
 /** Read the record once; the gate covers the app until this resolves. */
 export function loadAppLock(): Promise<void> {
-  if (loaded) return Promise.resolve();
-  loading ??= SecureStore.getItemAsync(KEY)
+  if (loaded && !loadFailed) return Promise.resolve();
+  loading ??= SecureStore.getItemAsync(KEY, OPTIONS)
     .then((raw) => {
       record = parseLockRecord(raw);
+      loadFailed = false;
     })
     .catch(() => {
-      record = LOCK_OFF;
+      // Fail closed: a Keychain read error must never silently unlock the app.
+      // The gate shows a retry instead of the content.
+      loadFailed = true;
     })
     .then(() => {
       loaded = true;
+      loading = null;
       emit();
     });
   return loading;
 }
 
+/** Retry after a failed Keychain read (the gate's retry button). */
+export function retryLoadAppLock(): Promise<void> {
+  loaded = false;
+  loading = null;
+  emit();
+  return loadAppLock();
+}
+
 export interface AppLockState {
   readonly loaded: boolean;
+  readonly loadFailed: boolean;
   readonly record: AppLockRecord;
   readonly on: boolean;
 }
 
-let snapshot: AppLockState = { loaded: false, record: LOCK_OFF, on: false };
+let snapshot: AppLockState = { loaded: false, loadFailed: false, record: LOCK_OFF, on: false };
 
 function refreshSnapshot() {
-  if (snapshot.loaded !== loaded || snapshot.record !== record) {
-    snapshot = { loaded, record, on: lockIsOn(record) };
+  if (snapshot.loaded !== loaded || snapshot.loadFailed !== loadFailed || snapshot.record !== record) {
+    snapshot = { loaded, loadFailed, record, on: lockIsOn(record) };
   }
   return snapshot;
 }
@@ -164,7 +181,9 @@ export async function hasBiometrics(): Promise<boolean> {
   }
 }
 
-export type PinResult = { readonly ok: true } | { readonly ok: false; readonly waitMs: number };
+export type PinResult =
+  | { readonly ok: true }
+  | { readonly ok: false; readonly waitMs: number; readonly storageError?: boolean };
 
 /** Check a PIN try against the stored hash, counting wrong tries. */
 export async function tryPin(pin: string): Promise<PinResult> {
@@ -174,13 +193,18 @@ export async function tryPin(pin: string): Promise<PinResult> {
   if (wait > 0) return { ok: false, waitMs: wait };
   if (!lockIsOn(record) || !isValidPin(pin)) return { ok: false, waitMs: 0 };
   const hash = await hashPin(pin, record.salt);
-  if (hashesMatch(hash, record.hash)) {
-    await persist(recordUnlocked(record));
-    return { ok: true };
+  try {
+    if (hashesMatch(hash, record.hash)) {
+      await persist(recordUnlocked(record));
+      return { ok: true };
+    }
+    const next = recordWrongTry(record, now);
+    await persist(next);
+    return { ok: false, waitMs: waitLeftMs(next, now) };
+  } catch {
+    // The try could not be recorded; say so instead of pretending it counted.
+    return { ok: false, waitMs: 0, storageError: true };
   }
-  const next = recordWrongTry(record, now);
-  await persist(next);
-  return { ok: false, waitMs: waitLeftMs(next, now) };
 }
 
 /**

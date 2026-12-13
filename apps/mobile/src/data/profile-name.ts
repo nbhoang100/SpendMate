@@ -5,6 +5,10 @@ import type { LocalDate } from '@6pm/domain';
 import type { MoneyStore } from './money-store';
 import { readPlan, writePlan } from './plan-settings';
 
+const SECURE_OPTIONS: SecureStore.SecureStoreOptions = {
+  keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY,
+};
+
 /** The name SpendMate calls the person: whitespace collapsed, trimmed, at most 24. */
 export function normalizeProfileName(value: string): string {
   return value.replace(/\s+/g, ' ').trim().slice(0, 24);
@@ -14,12 +18,12 @@ export function normalizeProfileName(value: string): string {
 const PROMPT_KEY = 'spendmate.profileName.prompted.v1';
 
 export async function readProfileNamePrompted(): Promise<boolean> {
-  const saved = await SecureStore.getItemAsync(PROMPT_KEY).catch(() => null);
+  const saved = await SecureStore.getItemAsync(PROMPT_KEY, SECURE_OPTIONS).catch(() => null);
   return saved === '1';
 }
 
 export async function markProfileNamePrompted(): Promise<void> {
-  await SecureStore.setItemAsync(PROMPT_KEY, '1').catch(() => undefined);
+  await SecureStore.setItemAsync(PROMPT_KEY, '1', SECURE_OPTIONS).catch(() => undefined);
 }
 
 /**

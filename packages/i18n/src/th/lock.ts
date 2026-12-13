@@ -3,6 +3,9 @@ import type { enLock } from '../en-lock';
 
 export const thLock: { readonly [Key in keyof typeof enLock]: Entry } = {
   'lock.title': 'SpendMate ถูกล็อกอยู่',
+  'lock.loadError': 'SpendMate อ่านการล็อกแอปไม่ได้ ข้อมูลของคุณยังคงถูกซ่อนอยู่',
+  'lock.retry': 'ลองอีกครั้ง',
+  'lock.storageError': 'บันทึกไม่ได้ ลองอีกครั้ง',
   'lock.faceId': 'ปลดล็อกด้วย Face ID',
   'lock.usePin': 'ใช้ PIN',
   'lock.useFaceId': 'ใช้ Face ID',
