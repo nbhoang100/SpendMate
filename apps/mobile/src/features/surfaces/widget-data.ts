@@ -6,7 +6,9 @@ import type { WidgetStyle } from '../../data/widget-style';
 import type { MoneySnapshot } from '../../data/money-store';
 import type { I18n } from '../../i18n/i18n';
 import {
+  displayCategoryName,
   isKeptExpense,
+  specForCategory,
   spendTitle,
 } from '../today/home-v2-model';
 
@@ -58,6 +60,17 @@ export interface WidgetData {
   readonly quickUsedFraction: number;
   /** "Đã chi 185.000đ / 500.000đ hôm nay" — the Nhanh style's progress line. */
   readonly quickUsedLabel: string;
+  /** "Thêm chi" / "Chụp ảnh" / "Quét QR" — the three action buttons on both widgets. */
+  readonly addLabel: string;
+  readonly cameraLabel: string;
+  readonly qrLabel: string;
+  /** The month's top categories for the large square widget's donut, biggest first. */
+  readonly categories: {
+    readonly name: string;
+    readonly totalText: string;
+    readonly fraction: number;
+    readonly color: string;
+  }[];
 }
 
 function dateOf(day: string): Date {
@@ -126,6 +139,30 @@ export function widgetDataOf(input: {
   // the month's name ("Spent in December", "Ausgegeben im Dezember").
   const monthParam = language === 'vi' ? String(monthNumber) : monthLong;
 
+  const byCategory = new Map<string, number>();
+  for (const spend of monthSpends) {
+    byCategory.set(
+      spend.categoryId,
+      (byCategory.get(spend.categoryId) ?? 0) + Math.abs(spend.amount),
+    );
+  }
+  const ranked = [...byCategory.entries()].sort((a, b) => b[1] - a[1]);
+  const top = ranked.slice(0, 5);
+  const restTotal = ranked.slice(5).reduce((sum, [, total]) => sum + total, 0);
+  const donutRows =
+    restTotal > 0 ? [...top, ['__other__', restTotal] as const] : top;
+  const widgetCategories = donutRows.map(([id, total]) => {
+    const row = categories.get(id);
+    return {
+      name:
+        id === '__other__'
+          ? t('v2.today.category.other')
+          : displayCategoryName(row, language),
+      totalText: moneyText(total, format),
+      fraction: monthTotal > 0 ? total / monthTotal : 0,
+      color: specForCategory(row)?.lightFg ?? '#7A6748',
+    };
+  });
   const usedFraction =
     input.monthLimit === null || input.monthLimit <= 0
       ? null
@@ -169,5 +206,9 @@ export function widgetDataOf(input: {
       spent: moneyText(todayTotal, format),
       limit: moneyText(input.t1, format),
     }),
+    addLabel: t('v2.today.menuAdd'),
+    cameraLabel: t('v2.today.menuCamera'),
+    qrLabel: t('v2.today.menuQr'),
+    categories: widgetCategories,
   };
 }

@@ -132,6 +132,8 @@ struct SurfaceSnapshot: Decodable {
     let scan: String?
     /// Quick add.
     let add: String?
+    /// Photo-first add: opens the camera straight away.
+    let camera: String?
     /// The SpendMate widget's settings screen.
     let widgetSettings: String?
   }
@@ -163,6 +165,19 @@ struct SurfaceSnapshot: Decodable {
     let quickUsedFraction: Double?
     /// "Đã chi 185.000đ / 500.000đ hôm nay" — the Nhanh style's progress line.
     let quickUsedLabel: String?
+    /// The three action buttons both widgets carry; nil from an older app.
+    let addLabel: String?
+    let cameraLabel: String?
+    let qrLabel: String?
+    /// The large square widget's donut rows, biggest first; nil from an older app.
+    let categories: [Category]?
+
+    struct Category: Decodable {
+      let name: String
+      let totalText: String
+      let fraction: Double
+      let color: String
+    }
   }
 
   let v: Int
@@ -229,7 +244,16 @@ extension SurfaceSnapshot.SpendMateWidget {
       quickRemainingLabel: "Còn lại hôm nay",
       quickRemainingText: "315.000đ",
       quickUsedFraction: 0.37,
-      quickUsedLabel: "Đã chi 185.000đ / 500.000đ hôm nay")
+      quickUsedLabel: "Đã chi 185.000đ / 500.000đ hôm nay",
+      addLabel: "Thêm chi tiêu",
+      cameraLabel: "Chụp ảnh",
+      qrLabel: "Quét QR",
+      categories: [
+        .init(name: "Ăn uống", totalText: "980.000đ", fraction: 0.4, color: "#C75B12"),
+        .init(name: "Mua sắm", totalText: "612.500đ", fraction: 0.25, color: "#B83A5E"),
+        .init(name: "Di chuyển", totalText: "490.000đ", fraction: 0.2, color: "#2F6FA3"),
+        .init(name: "Giải trí", totalText: "367.500đ", fraction: 0.15, color: "#6D4FA1"),
+      ])
   }
 }
 
@@ -250,6 +274,7 @@ extension SurfaceSnapshot {
       links: .init(
         today: "/app", month: "/app", streak: "/app",
         scan: "/app/scan", add: "/app/quick-add",
+        camera: "/app/quick-add?photoSource=camera",
         widgetSettings: "/app?tab=settings&panel=widget"),
       widget: .sample(),
       pinnedAt: nil)

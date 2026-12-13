@@ -1,11 +1,12 @@
 import SwiftUI
 import WidgetKit
 
-/// SpendMate, as a home-screen widget ("Cài đặt widget"'s three styles): the white card with the
-/// orange cat, drawn from the snapshot's `widget` section — every number and word was decided by
-/// the app, in its language. Before the month is set up there is no `widget` section, and the
-/// widget asks to open SpendMate like the others. Tapping it opens Cài đặt widget; the Nhanh
-/// style's button opens Thêm chi tiêu directly.
+/// SpendMate, as home-screen widgets ("Cài đặt widget"'s styles): the white card with the
+/// big orange cat, drawn from the snapshot's `widget` section — every number and word was
+/// decided by the app, in its language. Two sizes: the horizontal (medium) card and the
+/// large square with the month's category donut (Lucian #097, synced to the warm UI).
+/// Both carry Thêm chi / Chụp ảnh / Quét QR buttons that open straight into the action;
+/// tapping anywhere else opens Cài đặt widget.
 struct SpendMateWidget: Widget {
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: "SpendMate", provider: SurfaceTimelineProvider()) { entry in
@@ -13,7 +14,7 @@ struct SpendMateWidget: Widget {
     }
     .configurationDisplayName(Text("SpendMate"))
     .description(Text("Hôm nay, tháng này, thêm nhanh — chi tiêu của bạn trên màn hình chính."))
-    .supportedFamilies([.systemMedium])
+    .supportedFamilies([.systemMedium, .systemLarge])
     .contentMarginsDisabled()
   }
 }
@@ -29,8 +30,8 @@ private enum SpendMateColors {
   static let track = Color(red: 0.93, green: 0.90, blue: 0.84)
 }
 
-/// The orange cat hugging its coin, drawn from shapes: round head, upright ears, open eyes
-/// and a smile. The coin overlaps the head's lower right, as on the home screen.
+/// The orange cat hugging its coin, drawn from shapes: round head, upright ears, big open
+/// eyes with highlights, rosy cheeks and a wide open smile.
 struct SpendMateCat: View {
   let size: CGFloat
 
@@ -55,24 +56,38 @@ struct SpendMateCat: View {
         // Head.
         Circle()
           .fill(SpendMateColors.amber)
-          .frame(width: size * 0.78, height: size * 0.78)
-        // Open eyes.
+          .frame(width: size * 0.82, height: size * 0.82)
+        // Cheeks.
         Circle()
-          .fill(Color(red: 0.23, green: 0.14, blue: 0.02))
-          .frame(width: size * 0.10, height: size * 0.10)
-          .offset(x: -size * 0.14, y: -size * 0.06)
+          .fill(Color(red: 0.98, green: 0.62, blue: 0.55).opacity(0.55))
+          .frame(width: size * 0.16, height: size * 0.16)
+          .offset(x: -size * 0.26, y: size * 0.10)
         Circle()
-          .fill(Color(red: 0.23, green: 0.14, blue: 0.02))
-          .frame(width: size * 0.10, height: size * 0.10)
-          .offset(x: size * 0.14, y: -size * 0.06)
-        // Smile.
-        Path { path in
-          path.move(to: CGPoint(x: -size * 0.09, y: size * 0.10))
-          path.addQuadCurve(
-            to: CGPoint(x: size * 0.09, y: size * 0.10),
-            control: CGPoint(x: 0, y: size * 0.20))
+          .fill(Color(red: 0.98, green: 0.62, blue: 0.55).opacity(0.55))
+          .frame(width: size * 0.16, height: size * 0.16)
+          .offset(x: size * 0.26, y: size * 0.10)
+        // Big open eyes with highlights.
+        ForEach([-1.0, 1.0], id: \.self) { side in
+          ZStack {
+            Circle()
+              .fill(Color(red: 0.23, green: 0.14, blue: 0.02))
+              .frame(width: size * 0.13, height: size * 0.13)
+            Circle()
+              .fill(Color.white)
+              .frame(width: size * 0.045, height: size * 0.045)
+              .offset(x: size * 0.02, y: -size * 0.025)
+          }
+          .offset(x: CGFloat(side) * size * 0.15, y: -size * 0.07)
         }
-        .stroke(Color(red: 0.54, green: 0.35, blue: 0.07), lineWidth: size * 0.035)
+        // Wide open smile.
+        Path { path in
+          path.move(to: CGPoint(x: -size * 0.11, y: size * 0.08))
+          path.addQuadCurve(
+            to: CGPoint(x: size * 0.11, y: size * 0.08),
+            control: CGPoint(x: 0, y: size * 0.26))
+          path.closeSubpath()
+        }
+        .fill(Color(red: 0.54, green: 0.28, blue: 0.05))
       }
       .frame(width: size, height: size)
       // The coin.
@@ -92,13 +107,70 @@ struct SpendMateCat: View {
 
 struct SpendMateView: View {
   let entry: SurfaceEntry
+  @Environment(\.widgetFamily) private var family
 
   var body: some View {
-    SpendMateCard(widget: entry.snapshot?.widget ?? .sample(), entry: entry)
-      .widgetURL(entry.link(entry.snapshot?.links?.widgetSettings ?? "/app"))
+    let widget = entry.snapshot?.widget ?? .sample()
+    Group {
+      if family == .systemLarge {
+        SpendMateLargeCard(widget: widget, entry: entry)
+      } else {
+        SpendMateCard(widget: widget, entry: entry)
+      }
+    }
+    .widgetURL(entry.link(entry.snapshot?.links?.widgetSettings ?? "/app"))
   }
 }
 
+/// Thêm chi / Chụp ảnh / Quét QR — each opens straight into its action.
+private struct SpendMateActions: View {
+  let widget: SurfaceSnapshot.SpendMateWidget
+  let entry: SurfaceEntry
+  var height: CGFloat = 44
+
+  var body: some View {
+    HStack(spacing: 8) {
+      action(
+        label: widget.addLabel ?? "Thêm chi tiêu",
+        icon: "plus",
+        path: entry.snapshot?.links?.add ?? "/app/quick-add",
+        filled: true)
+      action(
+        label: widget.cameraLabel ?? "Chụp ảnh",
+        icon: "camera.fill",
+        path: entry.snapshot?.links?.camera ?? "/app/quick-add?photoSource=camera",
+        filled: false)
+      action(
+        label: widget.qrLabel ?? "Quét QR",
+        icon: "qrcode.viewfinder",
+        path: entry.snapshot?.links?.scan ?? "/app/scan",
+        filled: false)
+    }
+  }
+
+  @ViewBuilder
+  private func action(label: String, icon: String, path: String, filled: Bool) -> some View {
+    if let url = entry.link(path) {
+      Link(destination: url) {
+        HStack(spacing: 5) {
+          Image(systemName: icon)
+            .font(.system(size: 13, weight: .heavy))
+          Text(label)
+            .font(.system(size: 12.5, weight: .heavy))
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+        }
+        .foregroundStyle(filled ? Color.white : SpendMateColors.amber)
+        .frame(maxWidth: .infinity)
+        .frame(height: height)
+        .background(filled ? SpendMateColors.amber : SpendMateColors.amberSoft)
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+      }
+    }
+  }
+}
+
+/// The horizontal card: today's (or the month's) number, the big cat, the three actions.
 private struct SpendMateCard: View {
   let widget: SurfaceSnapshot.SpendMateWidget
   let entry: SurfaceEntry
@@ -106,136 +178,144 @@ private struct SpendMateCard: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
       HStack(alignment: .top, spacing: 12) {
-        VStack(alignment: .leading, spacing: 4) {
-          Text(widget.style == "today" ? widget.todayLabel : widget.style == "month" ? widget.monthLabel : widget.quickLabel.uppercased())
+        VStack(alignment: .leading, spacing: 3) {
+          Text(widget.style == "month" ? widget.monthLabel : widget.todayLabel)
             .font(.system(size: 11, weight: .heavy))
             .tracking(0.4)
             .foregroundStyle(SpendMateColors.muted)
             .lineLimit(1)
-          if widget.style != "quick" {
-            HStack(alignment: .center, spacing: 8) {
-              Text(widget.style == "today" ? widget.todayTotalText : widget.monthTotalText)
-                .font(.system(size: 30, weight: .black))
-                .foregroundStyle(SpendMateColors.ink)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-              if widget.style == "month" {
-                Text(widget.monthTotalShort)
-                  .font(.system(size: 11.5, weight: .heavy))
-                  .foregroundStyle(SpendMateColors.amber)
-                  .padding(.horizontal, 8)
-                  .padding(.vertical, 3)
-                  .background(SpendMateColors.amberSoft)
-                  .clipShape(Capsule())
-              }
-            }
-          }
-        }
-        Spacer(minLength: 0)
-        SpendMateCat(size: widget.style == "today" ? 64 : 44)
-      }
-      if widget.style == "today" {
-        Text(widget.todaySub)
-          .font(.system(size: 12.5, weight: .semibold))
-          .foregroundStyle(SpendMateColors.muted)
-          .lineLimit(1)
-      } else if widget.style == "month" {
-        Text(widget.monthSub)
-          .font(.system(size: 12.5, weight: .semibold))
-          .foregroundStyle(SpendMateColors.muted)
-          .lineLimit(1)
-        if let fraction = widget.monthUsedFraction, let used = widget.monthUsedLabel {
-          VStack(alignment: .leading, spacing: 5) {
-            GeometryReader { proxy in
-              ZStack(alignment: .leading) {
-                Capsule().fill(SpendMateColors.track)
-                Capsule()
-                  .fill(SpendMateColors.amber)
-                  .frame(width: max(0, proxy.size.width * CGFloat(fraction)))
-              }
-            }
-            .frame(height: 8)
-            HStack {
-              Text(used)
-                .font(.system(size: 11.5, weight: .semibold))
-                .foregroundStyle(SpendMateColors.muted)
-              Spacer()
-              if let limit = widget.monthLimitText {
-                Text(limit)
-                  .font(.system(size: 11.5, weight: .semibold))
-                  .foregroundStyle(SpendMateColors.muted)
-              }
-            }
-          }
-        }
-      } else if widget.style == "quick" {
-        if let add = entry.link(entry.snapshot?.links?.add ?? "/app/quick-add") {
-          Link(destination: add) {
-            Text(widget.quickAddLabel)
-              .font(.system(size: 16, weight: .heavy))
-              .foregroundStyle(.white)
-              .frame(maxWidth: .infinity)
-              .frame(height: 52)
-              .background(SpendMateColors.amber)
-              .clipShape(RoundedRectangle(cornerRadius: 16))
-          }
-        }
-        if let label = widget.quickRemainingLabel, let remaining = widget.quickRemainingText {
-          HStack {
-            Text(label)
-              .font(.system(size: 12.5, weight: .semibold))
-              .foregroundStyle(SpendMateColors.muted)
-            Spacer()
-            Text(remaining)
-              .font(.system(size: 13, weight: .heavy))
-              .foregroundStyle(SpendMateColors.ink)
-          }
-        }
-        if let fraction = widget.quickUsedFraction, let used = widget.quickUsedLabel {
-          VStack(alignment: .leading, spacing: 5) {
-            GeometryReader { proxy in
-              ZStack(alignment: .leading) {
-                Capsule().fill(SpendMateColors.track)
-                Capsule()
-                  .fill(SpendMateColors.amber)
-                  .frame(width: max(0, proxy.size.width * CGFloat(fraction)))
-              }
-            }
-            .frame(height: 8)
-            HStack {
-              Text(used)
-                .font(.system(size: 11.5, weight: .semibold))
-                .foregroundStyle(SpendMateColors.muted)
-              Spacer()
-              Text("\(Int(fraction * 100))%")
-                .font(.system(size: 11.5, weight: .semibold))
-                .foregroundStyle(SpendMateColors.muted)
-            }
-          }
-        }
-      }
-      Spacer(minLength: 0)
-      Divider()
-        .overlay(SpendMateColors.line)
-        .padding(.top, 2)
-      HStack {
-        if widget.style == "month" {
-          Text(widget.avgPerDayLabel)
-            .font(.system(size: 12.5, weight: .semibold))
-            .foregroundStyle(SpendMateColors.muted)
-        } else {
-          Text(widget.monthFooterLabel)
+          Text(widget.style == "month" ? widget.monthTotalText : widget.todayTotalText)
+            .font(.system(size: 30, weight: .black))
+            .foregroundStyle(SpendMateColors.ink)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+          Text(widget.style == "month" ? widget.monthSub : widget.todaySub)
             .font(.system(size: 12, weight: .semibold))
             .foregroundStyle(SpendMateColors.muted)
-          Spacer()
-          Text(widget.monthTotalText)
-            .font(.system(size: 13, weight: .heavy))
-            .foregroundStyle(SpendMateColors.ink)
+            .lineLimit(1)
         }
+        Spacer(minLength: 0)
+        SpendMateCat(size: 68)
+      }
+      Spacer(minLength: 0)
+      SpendMateActions(widget: widget, entry: entry)
+      HStack {
+        Text(widget.monthFooterLabel)
+          .font(.system(size: 12, weight: .semibold))
+          .foregroundStyle(SpendMateColors.muted)
+        Spacer()
+        Text(widget.monthTotalText)
+          .font(.system(size: 13, weight: .heavy))
+          .foregroundStyle(SpendMateColors.ink)
       }
     }
     .padding(16)
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     .containerBackground(for: .widget) { SpendMateColors.card }
+  }
+}
+
+/// The large square: the month's category donut with the total in the middle, the legend
+/// beside it (read-only, no category toggles), the big cat, and the three actions.
+private struct SpendMateLargeCard: View {
+  let widget: SurfaceSnapshot.SpendMateWidget
+  let entry: SurfaceEntry
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 10) {
+      HStack(alignment: .top, spacing: 12) {
+        VStack(alignment: .leading, spacing: 3) {
+          Text(widget.monthLabel)
+            .font(.system(size: 11, weight: .heavy))
+            .tracking(0.4)
+            .foregroundStyle(SpendMateColors.muted)
+            .lineLimit(1)
+          Text(widget.monthSub)
+            .font(.system(size: 17, weight: .black))
+            .foregroundStyle(SpendMateColors.ink)
+            .lineLimit(1)
+        }
+        Spacer(minLength: 0)
+        SpendMateCat(size: 72)
+      }
+      HStack(alignment: .center, spacing: 16) {
+        donut
+          .frame(width: 150, height: 150)
+        VStack(alignment: .leading, spacing: 7) {
+          ForEach(Array((widget.categories ?? []).enumerated()), id: \.offset) { _, row in
+            HStack(spacing: 7) {
+              RoundedRectangle(cornerRadius: 4)
+                .fill(Color(css: row.color))
+                .frame(width: 11, height: 11)
+              Text(row.name)
+                .font(.system(size: 12.5, weight: .bold))
+                .foregroundStyle(SpendMateColors.ink)
+                .lineLimit(1)
+              Spacer(minLength: 4)
+              Text(row.totalText)
+                .font(.system(size: 12, weight: .heavy))
+                .foregroundStyle(SpendMateColors.muted)
+                .lineLimit(1)
+            }
+          }
+          if (widget.categories ?? []).isEmpty {
+            Text(widget.todaySub)
+              .font(.system(size: 12.5, weight: .semibold))
+              .foregroundStyle(SpendMateColors.muted)
+          }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+      }
+      Spacer(minLength: 0)
+      SpendMateActions(widget: widget, entry: entry, height: 48)
+    }
+    .padding(18)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    .containerBackground(for: .widget) { SpendMateColors.card }
+  }
+
+  private var donut: some View {
+    ZStack {
+      Circle()
+        .stroke(SpendMateColors.track, lineWidth: 24)
+      ForEach(Array(segments.enumerated()), id: \.offset) { _, segment in
+        Circle()
+          .trim(from: segment.start, to: segment.end)
+          .stroke(
+            Color(css: segment.color),
+            style: StrokeStyle(lineWidth: 24, lineCap: .butt))
+          .rotationEffect(.degrees(-90))
+      }
+      VStack(spacing: 1) {
+        Text(widget.monthFooterLabel)
+          .font(.system(size: 10.5, weight: .bold))
+          .foregroundStyle(SpendMateColors.muted)
+          .lineLimit(1)
+          .minimumScaleFactor(0.8)
+        Text(widget.monthTotalShort)
+          .font(.system(size: 21, weight: .black))
+          .foregroundStyle(SpendMateColors.ink)
+          .lineLimit(1)
+          .minimumScaleFactor(0.7)
+        Text(widget.monthTotalText)
+          .font(.system(size: 11, weight: .heavy))
+          .foregroundStyle(SpendMateColors.amber)
+          .lineLimit(1)
+          .minimumScaleFactor(0.8)
+      }
+      .padding(.horizontal, 26)
+    }
+    .padding(12)
+  }
+
+  private var segments: [(start: CGFloat, end: CGFloat, color: String)] {
+    var start: CGFloat = 0
+    return (widget.categories ?? []).map { row in
+      // A hairline gap between slices, like the Lucian donut.
+      let end = min(1, start + CGFloat(row.fraction))
+      let segment = (start: start, end: max(start, end - 0.006), color: row.color)
+      start = end
+      return segment
+    }
   }
 }

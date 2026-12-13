@@ -39,6 +39,11 @@ describe('routes an external link may open', () => {
     expect(allowedRoute('/quick-add?day=tomorrow&face=in').route).toBe(
       '/quick-add',
     );
+    // The widget's Chụp ảnh button: photoSource=camera survives, anything else drops.
+    expect(allowedRoute('/quick-add?photoSource=camera').route).toBe(
+      '/quick-add?photoSource=camera',
+    );
+    expect(allowedRoute('/quick-add?photoSource=evil').route).toBe('/quick-add');
   });
 
   it('sends a shared-pot invite Home now that together is gone', () => {

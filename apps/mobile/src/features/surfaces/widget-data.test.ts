@@ -120,6 +120,13 @@ describe('widgetDataOf', () => {
     expect(data.quickRemainingText).toBe('315.000đ');
     expect(data.quickUsedFraction).toBeCloseTo(185000 / 500000);
     expect(data.quickUsedLabel).toBe('Đã chi 185.000đ / 500.000đ hôm nay');
+    expect(data.addLabel).toBe('Thêm chi tiêu');
+    expect(data.cameraLabel).toBe('Chụp ảnh');
+    expect(data.qrLabel).toBe('Quét QR');
+    // Donut rows: biggest category first, fractions of the month total.
+    expect(data.categories.map((c) => c.name)).toEqual(['Di chuyển', 'Ăn uống']);
+    expect(data.categories[0]?.fraction).toBeCloseTo((512000 + 670444) / 1367444);
+    expect(data.categories[0]?.totalText).toBe('1.182.444đ');
   });
 
   it('reads empty when nothing was spent, and no limit when none is set', () => {

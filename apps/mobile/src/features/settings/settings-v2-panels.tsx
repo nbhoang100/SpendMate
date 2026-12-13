@@ -10,6 +10,7 @@ import {
   View,
 } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import { Canvas, Circle, Path, Skia } from '@shopify/react-native-skia';
 import Animated, {
   Easing,
   FadeInUp,
@@ -1951,7 +1952,7 @@ function WidgetPreview({
   readonly data: WidgetData;
 }) {
   const { t } = useI18n();
-  const cat = <V2Cat width={data.style === 'today' ? 64 : 44} openEyes smile />;
+  const cat = <V2Cat width={68} openEyes smile />;
   const footer = (
     <View
       style={{
@@ -2113,7 +2114,161 @@ function WidgetPreview({
           </View>
         </>
       ) : null}
+      <WidgetActionButtons pal={pal} data={data} />
       {footer}
+    </View>
+  );
+}
+
+/** Thêm chi / Chụp ảnh / Quét QR as both widgets draw them; the preview only shows. */
+function WidgetActionButtons({
+  pal,
+  data,
+}: {
+  readonly pal: V2Pal;
+  readonly data: WidgetData;
+}) {
+  const buttons = [
+    { label: data.addLabel, icon: 'add', filled: true },
+    { label: data.cameraLabel, icon: 'photo_camera', filled: false },
+    { label: data.qrLabel, icon: 'qr_code_scanner', filled: false },
+  ] as const;
+  return (
+    <View style={{ flexDirection: 'row', gap: 8 }}>
+      {buttons.map((button) => (
+        <View
+          key={button.icon}
+          style={{
+            flex: 1,
+            height: 44,
+            borderRadius: 14,
+            flexDirection: 'row',
+            gap: 5,
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: button.filled ? pal.amber : pal.amberSoft,
+          }}
+        >
+          <Symbol
+            name={button.icon}
+            size={15}
+            color={button.filled ? '#ffffff' : pal.amberDeep}
+          />
+          <Text
+            numberOfLines={1}
+            style={{
+              ...body(12.5, 800),
+              color: button.filled ? '#ffffff' : pal.amberDeep,
+            }}
+          >
+            {button.label}
+          </Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/**
+ * The large square widget as the home screen draws it: the month's category donut with
+ * the total in the middle, the legend beside it, the big cat, and the three actions.
+ */
+function WidgetLargePreview({
+  pal,
+  dark,
+  data,
+}: {
+  readonly pal: V2Pal;
+  readonly dark: boolean;
+  readonly data: WidgetData;
+}) {
+  let angle = -90;
+  return (
+    <View
+      style={{
+        backgroundColor: dark ? pal.surface : '#FFFFFF',
+        borderWidth: 1,
+        borderColor: pal.line,
+        borderRadius: 28,
+        padding: 18,
+        gap: 12,
+        boxShadow: '0 8px 24px rgba(120,80,10,.10)',
+      }}
+    >
+      <View
+        style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}
+      >
+        <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
+          <Text style={{ ...body(11, 800), letterSpacing: 0.6, color: pal.ink2 }}>
+            {data.monthLabel}
+          </Text>
+          <Text style={{ ...body(17, 800), fontWeight: '900', color: pal.ink }}>
+            {data.monthSub}
+          </Text>
+        </View>
+        <V2Cat width={72} openEyes smile />
+      </View>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <View style={{ width: 150, height: 150, alignItems: 'center', justifyContent: 'center' }}>
+          <Canvas style={{ position: 'absolute', width: 150, height: 150 }}>
+            <Circle cx={75} cy={75} r={59} color={pal.track} style="stroke" strokeWidth={24} />
+            {data.categories.map((row) => {
+              const sweep = row.fraction * 360;
+              const start = angle;
+              angle += sweep;
+              const path = Skia.Path.Make();
+              if (sweep >= 359.999) path.addCircle(75, 75, 59);
+              else if (sweep > 2)
+                path.addArc(Skia.XYWHRect(16, 16, 118, 118), start, sweep - 2);
+              return (
+                <Path
+                  key={row.name}
+                  path={path}
+                  color={row.color}
+                  style="stroke"
+                  strokeWidth={24}
+                />
+              );
+            })}
+          </Canvas>
+          <View style={{ alignItems: 'center', paddingHorizontal: 26 }}>
+            <Text numberOfLines={1} style={{ ...body(10.5, 700), color: pal.ink2 }}>
+              {data.monthFooterLabel}
+            </Text>
+            <Text
+              numberOfLines={1}
+              style={{ ...body(21, 800), fontWeight: '900', color: pal.ink }}
+            >
+              {data.monthTotalShort}
+            </Text>
+            <Text numberOfLines={1} style={{ ...body(11, 800), color: pal.amberDeep }}>
+              {data.monthTotalText}
+            </Text>
+          </View>
+        </View>
+        <View style={{ flex: 1, minWidth: 0, gap: 7 }}>
+          {data.categories.map((row) => (
+            <View
+              key={row.name}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}
+            >
+              <View
+                style={{ width: 11, height: 11, borderRadius: 4, backgroundColor: row.color }}
+              />
+              <Text
+                numberOfLines={1}
+                style={{ flex: 1, minWidth: 0, ...body(12.5, 700), color: pal.ink }}
+              >
+                {row.name}
+              </Text>
+              <Text numberOfLines={1} style={{ ...body(12, 800), color: pal.ink2 }}>
+                {row.totalText}
+              </Text>
+            </View>
+          ))}
+        </View>
+      </View>
+      <WidgetActionButtons pal={pal} data={data} />
     </View>
   );
 }
@@ -2205,6 +2360,7 @@ export function WidgetPanel({
               {t('v2.settings.widgetPreview')}
             </Text>
             <WidgetPreview pal={pal} dark={dark} data={data} />
+            <WidgetLargePreview pal={pal} dark={dark} data={data} />
           </View>
         </PanelFade>
         <PanelFade delay={160}>

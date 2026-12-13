@@ -507,6 +507,21 @@ export const surfaceSnapshotSchema = z.object({
       quickUsedFraction: z.number().min(0).max(1),
       /** "Đã chi 185.000đ / 500.000đ hôm nay" — the Nhanh style's progress line. */
       quickUsedLabel: z.string(),
+      /** The three action buttons both widgets carry: add, camera, QR. */
+      addLabel: z.string().optional(),
+      cameraLabel: z.string().optional(),
+      qrLabel: z.string().optional(),
+      /** The large square widget's donut: the month's top categories, biggest first. */
+      categories: z
+        .array(
+          z.object({
+            name: z.string(),
+            totalText: z.string(),
+            fraction: z.number().min(0).max(1),
+            color: z.string(),
+          }),
+        )
+        .optional(),
     })
     .optional(),
   /**
@@ -520,6 +535,8 @@ export const surfaceSnapshotSchema = z.object({
       streak: z.string(),
       scan: z.string().optional(),
       add: z.string().optional(),
+      /** Photo-first add: opens the camera as the sheet settles. */
+      camera: z.string().optional(),
       /** The SpendMate widget's settings screen. */
       widgetSettings: z.string().optional(),
     })

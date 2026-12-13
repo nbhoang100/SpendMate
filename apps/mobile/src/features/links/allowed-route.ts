@@ -14,7 +14,8 @@ import {
  * - Home, optionally on a tab (`/?tab=diary`) or a Settings panel
  *   (`/?tab=settings&panel=widget`) — the widgets.
  * - `/scan` and `/quick-add` — the widgets and Live Activity. Query strings are
- *   dropped, except a well-formed `day` on quick-add.
+ *   dropped, except a well-formed `day` and `photoSource=camera|photos` on quick-add
+ *   (the widget's Chụp ảnh button opens the camera straight away).
  * The Max code link and a shared file are mapped by `+native-intent` itself, which
  * constructs those routes from validated parts rather than passing a path through.
  */
@@ -73,8 +74,15 @@ export function allowedRoute(path: string): AllowedRoute {
     const day = queryValue(query, 'day');
     const validDay =
       day !== undefined && /^\d{4}-\d{2}-\d{2}$/.test(day) ? day : null;
+    const photoSource = queryValue(query, 'photoSource');
+    const validSource =
+      photoSource === 'camera' || photoSource === 'photos' ? photoSource : null;
+    const params = [
+      ...(validDay === null ? [] : [`day=${validDay}`]),
+      ...(validSource === null ? [] : [`photoSource=${validSource}`]),
+    ];
     return {
-      route: validDay === null ? '/quick-add' : `/quick-add?day=${validDay}`,
+      route: params.length === 0 ? '/quick-add' : `/quick-add?${params.join('&')}`,
       tab: null,
       panel: null,
     };

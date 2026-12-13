@@ -336,6 +336,7 @@ export function surfaceSnapshot(input: SnapshotInput): SurfaceSnapshot {
       streak: '/app?tab=diary',
       ...(input.scan ? { scan: '/app/scan' } : {}),
       add: '/app/quick-add',
+      camera: '/app/quick-add?photoSource=camera',
       widgetSettings: '/app?tab=settings&panel=widget',
     },
     ...(input.pinnedAt ? { pinnedAt: input.pinnedAt.toISOString() } : {}),
