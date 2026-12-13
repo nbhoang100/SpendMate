@@ -2,22 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enMoneyReaches } from '../en-money-reaches';
 
 export const deMoneyReaches: { readonly [Key in keyof typeof enMoneyReaches]: Entry } = {
-  'onboarding.reach.title': 'Wie kommt dein Geld zu dir?',
-  'onboarding.reach.sub': 'Wähl alles, was passt.',
-  'onboarding.reach.salary': 'Ein Gehalt, jeden Monat',
-  'onboarding.reach.salarySub': 'Ein Zahltag',
-  'onboarding.reach.weekly': 'Jede Woche oder alle zwei',
-  'onboarding.reach.weeklySub': 'Immer am selben Tag',
-  'onboarding.reach.landed': 'Es kommt, wann es kommt',
-  'onboarding.reach.landedSub': 'Freelance, Schichten, Provision',
-  'onboarding.reach.sell': 'Ich verkaufe oder führe etwas',
-  'onboarding.reach.sellSub': 'Ein Laden, ein Stand, online',
-  'onboarding.salary.title': 'Dein Gehalt',
-  'onboarding.pay.title': 'Jede Zahlung',
-  'onboarding.pay.sub': 'Was jedes Mal ankommt, nach Steuern.',
-  'onboarding.pay.weekly': 'Jede Woche',
-  'onboarding.pay.fortnightly': 'Alle 2 Wochen',
-  'onboarding.pay.twiceMonthly': 'Zweimal im Monat',
   'onboarding.pay.day0': 'Mo',
   'onboarding.pay.day1': 'Di',
   'onboarding.pay.day2': 'Mi',
@@ -25,17 +9,4 @@ export const deMoneyReaches: { readonly [Key in keyof typeof enMoneyReaches]: En
   'onboarding.pay.day4': 'Fr',
   'onboarding.pay.day5': 'Sa',
   'onboarding.pay.day6': 'So',
-  'onboarding.pay.everyWeekday': 'Jeden {weekday}. Nächste Zahlung {date}.',
-  'onboarding.pay.thisOne': 'Diesen {date}',
-  'onboarding.pay.nextOne': 'Nächsten {date}',
-  'onboarding.pay.twiceOn': 'Am {first} und am {second} jedes Monats.',
-  'onboarding.pay.twiceLast': 'Am {first} und am Monatsletzten.',
-  'onboarding.pay.firstPay': 'Erste Zahlung',
-  'onboarding.pay.secondPay': 'Zweite Zahlung',
-  'onboarding.pay.carryWeekly':
-    'Vier Zahlungen tragen die Rechnungen eines Monats. Eine fünfte geht in deine Tage auf Vorrat.',
-  'onboarding.pay.carryFortnight':
-    'Zwei Zahlungen tragen die Rechnungen eines Monats. Eine dritte geht in deine Tage auf Vorrat.',
-  'onboarding.pay.carryTwice': 'Zwei Zahlungen tragen die Rechnungen eines Monats.',
-  'onboarding.landed.lastUntil': 'Reichen lassen bis',
 };

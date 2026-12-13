@@ -29,7 +29,6 @@ export const zhHansAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } 
 
   'privacy.ai.device.title': '只在这台手机上',
   'privacy.ai.device.unavailable': '在 Android 上，SpendMate 没有可在手机上运行的模型。',
-  'privacy.leaves.device.none': '不涉及任何 AI。一切都在这台手机上算好。',
   'receiptEmail.deviceMode': 'AI 只在这台手机上运行时关闭',
   'receiptEmail.deviceMode.body':
     '小票邮件需要我们的服务器读取你的邮件，所以当 SpendMate 让 AI 只在这台手机上运行时，它会关闭。可以改为扫描小票。',
@@ -53,15 +52,6 @@ export const zhHansAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } 
   // Android has no model to keep on the phone, so the step's card does not offer that.
   'capture.alerts.actionAdd': '允许通知使用权',
   'capture.alerts.actionOpen': '通知使用权设置',
-
-  'widgetsGuide.title': '微件和图块',
-  'widgetsGuide.home.title': '主屏幕微件',
-  'widgetsGuide.home.largeWhat': '还剩多少、今天最新的支出，还有扫码和快速记账。',
-  'widgetsGuide.home.step1': '长按主屏幕上的空白处。',
-  'widgetsGuide.home.step2': '点“微件”，找到 SpendMate。',
-  'widgetsGuide.home.step3':
-    '长按“今天可以花”或“今天”，拖到想放的位置。把“今天可以花”拉宽，就会多出扫码和快速记账。',
-  // Settings pages: the receipts read and the money kept on this phone.
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
   'notify.quiet.soft': '{way}已经{count}天没动静了。SpendMate 还有通知使用权吗？',

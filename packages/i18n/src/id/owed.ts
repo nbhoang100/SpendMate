@@ -16,8 +16,4 @@ export const idOwed: { readonly [Key in keyof typeof enOwed]: Entry } = {
   'owed.account.neverSent': 'Tidak dikirim',
   'owed.account.movesNothing': 'Tidak memindahkan uang',
   'owed.account.notSet': 'Belum diatur',
-
-  'owed.close.title': '{name} membayar kembali {amount}?',
-  'owed.close.titleNoName': 'Membayar kembali {amount}?',
-  'owed.close.yes': 'Ya, cap lunas',
 };

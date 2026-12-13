@@ -16,7 +16,6 @@ import { zhHansIntents } from './intents';
 import { zhHansLooks } from './looks';
 import { zhHansMoneyIn } from './money-in';
 import { zhHansPotsClose } from './pots-close';
-import { zhHansPotsPlan } from './pots-plan';
 import { zhHansPots } from './pots';
 import { zhHansNative } from './native';
 import { zhHansOnboarding } from './onboarding';
@@ -32,7 +31,6 @@ import { zhHansSurfaces } from './surfaces';
 import { zhHansWidgets } from './widgets';
 import { zhHansToday } from './today';
 import { zhHansTravel } from './travel';
-import { zhHansWidgetsGuide } from './widgets-guide';
 import { zhHansFirstCatch } from './first-catch';
 import { zhHansCaptureLog } from './capture-log';
 import { zhHansSettingsPages } from './settings-pages';
@@ -80,11 +78,9 @@ export const zhHans: Catalogue = {
   ...zhHansReceiptEmail,
   ...zhHansTravel,
   ...zhHansCompanions,
-  ...zhHansWidgetsGuide,
   ...zhHansDuo,
   ...zhHansMoneyIn,
   ...zhHansPotsClose,
-  ...zhHansPotsPlan,
   ...zhHansPots,
   ...zhHansFirstCatch,
   ...zhHansCaptureLog,

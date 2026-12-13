@@ -2,25 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enShareCardsIncome } from '../en-share-cards-income';
 
 export const esShareCardsIncome: { readonly [Key in keyof typeof enShareCardsIncome]: Entry } = {
-  'shareCards.covered.kicker': '{month} · llega cuando llega',
-  'shareCards.covered.title': '{landed} {covered}',
-  'shareCards.covered.oneJob': 'Un trabajo cobrado.',
-  'shareCards.covered.jobs': {
-    one: '{count} trabajo cobrado.',
-    other: '{count} trabajos cobrados.',
-  },
-  'shareCards.covered.once': 'Entró dinero una vez.',
-  'shareCards.covered.times': {
-    one: 'Entró dinero {count} vez.',
-    other: 'Entró dinero {count} veces.',
-  },
-  'shareCards.covered.days': { one: '{count} día cubierto.', other: '{count} días cubiertos.' },
-  'shareCards.covered.toEnd': 'hasta fin de mes',
-  'shareCards.covered.inHandLabel': 'de reserva',
-  'shareCards.covered.landings': 'Entradas',
-  'shareCards.covered.quiet': 'Días tranquilos desde',
-  'shareCards.covered.inHand': 'De reserva',
-
   'shareCards.fifth.kickerWeekly': '{month} · cobro cada {weekday}',
   'shareCards.fifth.kickerFortnight': '{month} · cobro cada dos semanas',
   'shareCards.fifth.titleWeekly': 'Cinco pagos en {weekday}. Guardé el quinto.',
@@ -43,13 +24,6 @@ export const esShareCardsIncome: { readonly [Key in keyof typeof enShareCardsInc
   'shareCards.shop.transfers': 'Transferencias captadas',
   'shareCards.shop.regulars': 'Habituales',
   'shareCards.shop.kept': 'Queda',
-
-  'shareCards.thanks.kicker': '{date} · de {name}',
-  'shareCards.thanks.title': 'Todo pagado. Gracias, {name}.',
-  'shareCards.thanks.titleNoName': 'Todo pagado. Gracias.',
-  'shareCards.thanks.asked': 'Pedido el {date}',
-  'shareCards.thanks.landed': 'Llegó el {date} · {time}',
-  'shareCards.thanks.paid': 'Pagado',
 
   'companion.coveredCard.soft': '{count} días tranquilos, y estás bien.',
   'companion.coveredCard.cheeky': '{count} días tranquilos. Todo bien.',

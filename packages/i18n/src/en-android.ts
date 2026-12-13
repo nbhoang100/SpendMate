@@ -39,7 +39,6 @@ export const enAndroid = {
   // Where AI runs, and privacy.
   'privacy.ai.device.title': 'Only on this phone',
   'privacy.ai.device.unavailable': 'On Android, SpendMate has no model to run on the phone.',
-  'privacy.leaves.device.none': 'Nothing AI. Everything is worked out on this phone.',
   'receiptEmail.deviceMode': 'Off while AI stays on this phone',
   'receiptEmail.deviceMode.body':
     'Receipt email needs our server to read your mail, so it’s off while SpendMate keeps AI on this phone. Scan the receipt instead.',
@@ -71,14 +70,6 @@ export const enAndroid = {
   'capture.alerts.actionOpen': 'Notification access settings',
 
   // The widgets guide: Android's Home screen widgets and Quick Settings tiles.
-  'widgetsGuide.title': 'Widgets & tiles',
-  'widgetsGuide.home.title': 'Home screen widgets',
-  'widgetsGuide.home.largeWhat': 'What’s left, today’s newest spends, and Scan QR and Quick add.',
-  'widgetsGuide.home.step1': 'Touch and hold an empty spot on your Home screen.',
-  'widgetsGuide.home.step2': 'Tap Widgets, then find 6pm.',
-  'widgetsGuide.home.step3':
-    'Hold Safe today or Today and drag it into place. Stretch Safe today wider for Scan QR and Quick add.',
-  // Settings pages: the receipts read and the money kept on this phone.
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
   'notify.quiet.soft':

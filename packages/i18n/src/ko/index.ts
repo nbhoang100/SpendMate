@@ -16,7 +16,6 @@ import { koIntents } from './intents';
 import { koLooks } from './looks';
 import { koMoneyIn } from './money-in';
 import { koPotsClose } from './pots-close';
-import { koPotsPlan } from './pots-plan';
 import { koPots } from './pots';
 import { koNative } from './native';
 import { koOnboarding } from './onboarding';
@@ -32,7 +31,6 @@ import { koSurfaces } from './surfaces';
 import { koWidgets } from './widgets';
 import { koToday } from './today';
 import { koTravel } from './travel';
-import { koWidgetsGuide } from './widgets-guide';
 import { koFirstCatch } from './first-catch';
 import { koCaptureLog } from './capture-log';
 import { koSettingsPages } from './settings-pages';
@@ -80,11 +78,9 @@ export const ko: Catalogue = {
   ...koReceiptEmail,
   ...koTravel,
   ...koCompanions,
-  ...koWidgetsGuide,
   ...koDuo,
   ...koMoneyIn,
   ...koPotsClose,
-  ...koPotsPlan,
   ...koPots,
   ...koFirstCatch,
   ...koCaptureLog,

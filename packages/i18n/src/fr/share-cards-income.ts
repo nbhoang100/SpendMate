@@ -4,22 +4,6 @@ import type { enShareCardsIncome } from '../en-share-cards-income';
 // The work year's head reads "42 missions pour 9 clients, en un an.": the client count carries
 // its "pour", so it never reads word for word as the English.
 export const frShareCardsIncome: { readonly [Key in keyof typeof enShareCardsIncome]: Entry } = {
-  'shareCards.covered.kicker': '{month} · ça tombe quand ça tombe',
-  'shareCards.covered.title': '{landed} {covered}',
-  'shareCards.covered.oneJob': 'Une mission payée.',
-  'shareCards.covered.jobs': { one: '{count} mission payée.', other: '{count} missions payées.' },
-  'shareCards.covered.once': 'Une rentrée d’argent.',
-  'shareCards.covered.times': {
-    one: '{count} rentrée d’argent.',
-    other: '{count} rentrées d’argent.',
-  },
-  'shareCards.covered.days': { one: '{count} jour couvert.', other: '{count} jours couverts.' },
-  'shareCards.covered.toEnd': 'jusqu’à la fin du mois',
-  'shareCards.covered.inHandLabel': 'en réserve',
-  'shareCards.covered.landings': 'Rentrées',
-  'shareCards.covered.quiet': 'Jours calmes depuis',
-  'shareCards.covered.inHand': 'En réserve',
-
   'shareCards.fifth.kickerWeekly': '{month} · payé chaque {weekday}',
   'shareCards.fifth.kickerFortnight': '{month} · payé toutes les deux semaines',
   'shareCards.fifth.titleWeekly': 'Cinq {weekday}s. J’ai gardé le cinquième.',
@@ -45,13 +29,6 @@ export const frShareCardsIncome: { readonly [Key in keyof typeof enShareCardsInc
   'shareCards.shop.transfers': 'Virements repérés',
   'shareCards.shop.regulars': 'Habitués',
   'shareCards.shop.kept': 'Gardé',
-
-  'shareCards.thanks.kicker': '{date} · de {name}',
-  'shareCards.thanks.title': 'Tout est réglé. Merci, {name}.',
-  'shareCards.thanks.titleNoName': 'Tout est réglé. Merci.',
-  'shareCards.thanks.asked': 'Demandé le {date}',
-  'shareCards.thanks.landed': 'Arrivé le {date} · {time}',
-  'shareCards.thanks.paid': 'Payé',
 
   'companion.coveredCard.soft': '{count} jours calmes, et tout va bien.',
   'companion.coveredCard.cheeky': '{count} jours calmes. Toujours tranquille.',

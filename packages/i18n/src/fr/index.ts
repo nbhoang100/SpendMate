@@ -16,7 +16,6 @@ import { frIntents } from './intents';
 import { frLooks } from './looks';
 import { frMoneyIn } from './money-in';
 import { frPotsClose } from './pots-close';
-import { frPotsPlan } from './pots-plan';
 import { frPots } from './pots';
 import { frNative } from './native';
 import { frOnboarding } from './onboarding';
@@ -32,7 +31,6 @@ import { frSurfaces } from './surfaces';
 import { frWidgets } from './widgets';
 import { frToday } from './today';
 import { frTravel } from './travel';
-import { frWidgetsGuide } from './widgets-guide';
 import { frFirstCatch } from './first-catch';
 import { frCaptureLog } from './capture-log';
 import { frSettingsPages } from './settings-pages';
@@ -80,11 +78,9 @@ export const fr: Catalogue = {
   ...frReceiptEmail,
   ...frTravel,
   ...frCompanions,
-  ...frWidgetsGuide,
   ...frDuo,
   ...frMoneyIn,
   ...frPotsClose,
-  ...frPotsPlan,
   ...frPots,
   ...frFirstCatch,
   ...frCaptureLog,
@@ -117,7 +113,6 @@ export const frSameAsEnglish: readonly string[] = [
   // 'Internet' is the word French uses too.
   'Internet',
   'Messages',
-  'Millions',
   'Minute',
   'Note',
   'Notification',
@@ -135,6 +130,5 @@ export const frSameAsEnglish: readonly string[] = [
   'Widgets',
   'million',
   '— SpendMate',
-  '₫',
   '≈ {amount}',
 ];

@@ -9,13 +9,6 @@ export const thSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.envelope.seollal': 'เงินปีใหม่',
   'season.envelope.chunjie': 'อั่งเปา',
 
-  'season.card.title': 'ทำกระปุก{festival}ไหม?',
-  'season.card.sub': {
-    other: 'อีก {count} สัปดาห์จะถึง{festival} ค่อยๆ เติมทุกวันเงินเดือนออก',
-  },
-  'season.card.open': 'ตั้งเลย',
-  'season.card.later': 'ไว้ก่อน',
-
   'season.offer.later': 'ทีหลัง',
   'season.offer.title': 'กระปุก{festival}',
   'season.offer.kicker': { other: '{festival} · {count} สัปดาห์' },
@@ -25,16 +18,4 @@ export const thSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.offer.none': 'ไม่มี',
   'season.offer.daily': 'ทุกวันจนถึง{festival}',
   'season.offer.start': 'เริ่มกระปุก{festival}',
-
-  'season.bonus.title': 'โบนัส{festival}ของคุณใช่ไหม?',
-  'season.bonus.slipJar': 'กระปุก{festival}',
-  'season.bonus.jarFull': 'กระปุก{festival} · เต็ม',
-  'season.bonus.jarIn': 'กระปุก{festival} · +{amount}',
-  'season.bonus.today': 'วันนี้',
-  'season.bonus.payday': '{date} · วันเงินเดือนออก',
-  'season.bonus.spread': 'กระจาย {amount} · +{daily} ต่อวันถึง {date}',
-  'season.bonus.allIn': 'ใส่กระปุกทั้งหมด',
-  'season.bonus.yes': 'ใช่ แบ่งแบบนี้เลย',
-  'season.bonus.yesAll': 'ใช่ ใส่กระปุกเลย',
-  'season.bonus.save': 'เก็บ {amount} แทน',
 };

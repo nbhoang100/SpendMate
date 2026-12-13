@@ -14,8 +14,4 @@ export const enOwed = {
   'owed.account.neverSent': 'Never sent',
   'owed.account.movesNothing': 'Moves nothing',
   'owed.account.notSet': 'Not set',
-
-  'owed.close.title': '{name} paying back {amount}?',
-  'owed.close.titleNoName': 'Paying back {amount}?',
-  'owed.close.yes': 'Yes, stamp it paid',
 } as const;

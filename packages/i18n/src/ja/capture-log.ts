@@ -2,14 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enCaptureLog } from '../en-capture-log';
 
 export const jaCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry } = {
-  'captureLog.title': 'キャッチログを残す',
-  'captureLog.off': 'キャッチを一つずつ、順を追って',
-  'captureLog.on': '{date}からオン · 14日間、この端末だけ',
-  'captureLog.confirmOff': 'オフにしてログを消しますか？',
-  'captureLog.send': 'ログを送る',
-  'captureLog.sendNote':
-    '銀行から届いた文面がそのまま入っています。名前や金額も。送る相手はあなたが選びます。',
-  'captureLog.sendFailed': 'ログを送れませんでした。もう一度お試しください。',
   'captureLog.tape.head': 'キャッチログ · {date}から',
   'captureLog.tape.events': { one: '{count}件', other: '{count}件' },
   'captureLog.tape.empty': 'オンにしてからまだキャッチなし',

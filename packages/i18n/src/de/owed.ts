@@ -16,8 +16,4 @@ export const deOwed: { readonly [Key in keyof typeof enOwed]: Entry } = {
   'owed.account.neverSent': 'Nie gesendet',
   'owed.account.movesNothing': 'Bewegt nichts',
   'owed.account.notSet': 'Nicht eingerichtet',
-
-  'owed.close.title': '{name} zahlt {amount} zurück?',
-  'owed.close.titleNoName': '{amount} zurückgezahlt?',
-  'owed.close.yes': 'Ja, als bezahlt stempeln',
 };

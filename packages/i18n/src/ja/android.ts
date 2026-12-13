@@ -34,7 +34,6 @@ export const jaAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
 
   'privacy.ai.device.title': 'このスマホの中だけで',
   'privacy.ai.device.unavailable': 'Androidでは、SpendMateにはスマホの中で動くモデルがありません。',
-  'privacy.leaves.device.none': 'AIのためには何も出ません。すべてこのスマホの中で処理します。',
   'receiptEmail.deviceMode': 'AIがこのスマホの中だけの間はオフ',
   'receiptEmail.deviceMode.body':
     'レシートメールはサーバーでメールを読む必要があるため、SpendMateがAIをこのスマホの中だけで使っている間はオフになります。代わりにレシートをスキャンしてください。',
@@ -61,16 +60,6 @@ export const jaAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   // Android has no model to keep on the phone, so the step's card does not offer that.
   'capture.alerts.actionAdd': '通知へのアクセスを許可',
   'capture.alerts.actionOpen': '通知へのアクセスの設定',
-
-  'widgetsGuide.title': 'ウィジェットとタイル',
-  'widgetsGuide.home.title': 'ホーム画面のウィジェット',
-  'widgetsGuide.home.largeWhat':
-    '残りの金額と今日の最新の支出、それに「QRをスキャン」と「クイック追加」。',
-  'widgetsGuide.home.step1': 'ホーム画面の空いている所を長押しします。',
-  'widgetsGuide.home.step2': '「ウィジェット」をタップしてSpendMateを探します。',
-  'widgetsGuide.home.step3':
-    '「今日使えるお金」か「今日」を長押しして好きな場所へドラッグ。「今日使えるお金」は横に広げると「QRをスキャン」と「クイック追加」が付きます。',
-  // Settings pages: the receipts read and the money kept on this phone.
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
   'notify.quiet.soft':

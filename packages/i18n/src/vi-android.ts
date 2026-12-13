@@ -30,8 +30,6 @@ export const viAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
 
   'privacy.ai.device.title': 'Chỉ trên điện thoại này',
   'privacy.ai.device.unavailable': 'Trên Android, SpendMate không có mô hình chạy ngay trên máy.',
-  'privacy.leaves.device.none':
-    'Không gì liên quan AI. Mọi thứ được tính ngay trên điện thoại này.',
   'receiptEmail.deviceMode': 'Tắt khi AI chạy ngay trên điện thoại',
   'receiptEmail.deviceMode.body':
     'Biên lai qua email cần máy chủ của chúng tôi đọc thư, nên tính năng này tắt khi SpendMate giữ AI ngay trên điện thoại. Bạn có thể quét biên lai thay thế.',
@@ -57,16 +55,6 @@ export const viAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   // Android has no model to keep on the phone, so the step's card does not offer that.
   'capture.alerts.actionAdd': 'Cho phép truy cập thông báo',
   'capture.alerts.actionOpen': 'Cài đặt truy cập thông báo',
-
-  'widgetsGuide.title': 'Tiện ích & ô nhanh',
-  'widgetsGuide.home.title': 'Tiện ích màn hình chính',
-  'widgetsGuide.home.largeWhat':
-    'Số còn lại, các khoản mới nhất hôm nay, kèm Quét QR và Thêm nhanh.',
-  'widgetsGuide.home.step1': 'Chạm và giữ một chỗ trống trên màn hình chính.',
-  'widgetsGuide.home.step2': 'Chạm Tiện ích, rồi tìm 6pm.',
-  'widgetsGuide.home.step3':
-    'Giữ Hôm nay tiêu được hoặc Hôm nay rồi kéo vào chỗ. Kéo rộng Hôm nay tiêu được là có thêm Quét QR và Thêm nhanh.',
-  // Settings pages: the receipts read and the money kept on this phone.
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
   'notify.quiet.soft':

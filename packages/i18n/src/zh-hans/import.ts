@@ -3,7 +3,6 @@ import type { enImport } from '../en-import';
 
 export const zhHansImport: { readonly [Key in keyof typeof enImport]: Entry } = {
   'import.row.title': '带上你的记录',
-  'import.row.sub': '来自 Money Lover、MISA 或 MoMo',
   'import.cancel': '取消',
   'import.back': '返回',
   'import.app.moneyLover': 'Money Lover',

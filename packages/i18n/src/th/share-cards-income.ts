@@ -2,19 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enShareCardsIncome } from '../en-share-cards-income';
 
 export const thShareCardsIncome: { readonly [Key in keyof typeof enShareCardsIncome]: Entry } = {
-  'shareCards.covered.kicker': '{month} · มาเมื่อไหร่ก็เมื่อนั้น',
-  'shareCards.covered.title': '{landed} {covered}',
-  'shareCards.covered.oneJob': 'เงินงานเข้า 1 งาน',
-  'shareCards.covered.jobs': { other: 'เงินงานเข้า {count} งาน' },
-  'shareCards.covered.once': 'เงินเข้า 1 ครั้ง',
-  'shareCards.covered.times': { other: 'เงินเข้า {count} ครั้ง' },
-  'shareCards.covered.days': { other: 'พอใช้ {count} วัน' },
-  'shareCards.covered.toEnd': 'ถึงสิ้นเดือน',
-  'shareCards.covered.inHandLabel': 'สำรอง',
-  'shareCards.covered.landings': 'ครั้งที่เงินเข้า',
-  'shareCards.covered.quiet': 'เงียบมาแล้ว',
-  'shareCards.covered.inHand': 'เงินสำรอง',
-
   'shareCards.fifth.kickerWeekly': '{month} · รับเงินทุก{weekday}',
   'shareCards.fifth.kickerFortnight': '{month} · รับเงินทุกสองสัปดาห์',
   'shareCards.fifth.titleWeekly': 'มี{weekday}ห้าวัน เก็บงวดที่ห้าไว้',
@@ -34,13 +21,6 @@ export const thShareCardsIncome: { readonly [Key in keyof typeof enShareCardsInc
   'shareCards.shop.transfers': 'เงินโอนที่จับได้',
   'shareCards.shop.regulars': 'ลูกค้าประจำ',
   'shareCards.shop.kept': 'เหลือเก็บ',
-
-  'shareCards.thanks.kicker': '{date} · จาก {name}',
-  'shareCards.thanks.title': 'ได้รับครบแล้ว ขอบคุณคุณ{name}',
-  'shareCards.thanks.titleNoName': 'ได้รับครบแล้ว ขอบคุณมาก',
-  'shareCards.thanks.asked': 'ขอเมื่อ {date}',
-  'shareCards.thanks.landed': 'เข้า {date} · {time}',
-  'shareCards.thanks.paid': 'ชำระแล้ว',
 
   'companion.coveredCard.soft': 'เงียบมา {count} วัน แต่ก็ยังโอเคนะ',
   'companion.coveredCard.cheeky': 'เงียบ {count} วัน ยังสบาย',

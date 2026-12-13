@@ -12,14 +12,6 @@ export const enSeason = {
   'season.envelope.seollal': 'Sebaetdon',
   'season.envelope.chunjie': 'Red envelopes',
 
-  'season.card.title': 'A jar for {festival}?',
-  'season.card.sub': {
-    one: '{festival} is a week away. Fill it a little each payday.',
-    other: '{festival} is {count} weeks away. Fill it a little each payday.',
-  },
-  'season.card.open': 'Set it up',
-  'season.card.later': 'Not now',
-
   'season.offer.later': 'Later',
   'season.offer.title': 'A jar for {festival}',
   'season.offer.kicker': {
@@ -35,16 +27,4 @@ export const enSeason = {
   'season.offer.none': 'None',
   'season.offer.daily': 'Each day until {festival}',
   'season.offer.start': 'Start the {festival} jar',
-
-  'season.bonus.title': 'Your {festival} bonus?',
-  'season.bonus.slipJar': '{festival} jar',
-  'season.bonus.jarFull': '{festival} jar · full',
-  'season.bonus.jarIn': '{festival} jar · +{amount}',
-  'season.bonus.today': 'TODAY',
-  'season.bonus.payday': '{date} · PAYDAY',
-  'season.bonus.spread': '{amount} spread · +{daily} a day to {date}',
-  'season.bonus.allIn': 'All of it goes in the jar',
-  'season.bonus.yes': 'Yes, split it like that',
-  'season.bonus.yesAll': 'Yes, into the jar',
-  'season.bonus.save': 'Save the {amount} instead',
 } as const;

@@ -2,14 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enCaptureLog } from '../en-capture-log';
 
 export const frCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry } = {
-  'captureLog.title': 'Tenir un journal des prises',
-  'captureLog.off': 'Chaque prise, étape par étape',
-  'captureLog.on': 'Activé depuis le {date} · 14 jours, sur ce téléphone seulement',
-  'captureLog.confirmOff': 'Désactiver et effacer le journal ?',
-  'captureLog.send': 'Envoyer le journal',
-  'captureLog.sendNote':
-    'Il contient les mots envoyés par ta banque, noms et montants compris. Tu choisis qui le reçoit.',
-  'captureLog.sendFailed': 'Le journal n’a pas pu être envoyé. Réessaie.',
   'captureLog.tape.head': 'JOURNAL DES PRISES · DEPUIS LE {date}',
   'captureLog.tape.events': { one: '{count} ÉVÉNEMENT', other: '{count} ÉVÉNEMENTS' },
   'captureLog.tape.empty': 'RIEN D’ATTRAPÉ DEPUIS L’ACTIVATION',

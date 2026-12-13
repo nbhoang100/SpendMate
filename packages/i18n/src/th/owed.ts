@@ -16,8 +16,4 @@ export const thOwed: { readonly [Key in keyof typeof enOwed]: Entry } = {
   'owed.account.neverSent': 'ไม่ส่งออกไป',
   'owed.account.movesNothing': 'ไม่ย้ายเงิน',
   'owed.account.notSet': 'ยังไม่ตั้ง',
-
-  'owed.close.title': '{name} คืน {amount} ใช่ไหม?',
-  'owed.close.titleNoName': 'คืน {amount} ใช่ไหม?',
-  'owed.close.yes': 'ใช่ ประทับว่าจ่ายแล้ว',
 };

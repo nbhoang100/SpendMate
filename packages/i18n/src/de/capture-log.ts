@@ -2,14 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enCaptureLog } from '../en-capture-log';
 
 export const deCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry } = {
-  'captureLog.title': 'Erfassungsprotokoll führen',
-  'captureLog.off': 'Jeder Fang, Schritt für Schritt',
-  'captureLog.on': 'An seit {date} · 14 Tage, nur auf diesem Handy',
-  'captureLog.confirmOff': 'Ausschalten und Protokoll löschen?',
-  'captureLog.send': 'Protokoll senden',
-  'captureLog.sendNote':
-    'Es enthält die Worte deiner Bank, auch Namen und Beträge. Du wählst, wer es bekommt.',
-  'captureLog.sendFailed': 'Das Protokoll konnte nicht gesendet werden. Versuch es noch mal.',
   'captureLog.tape.head': 'ERFASSUNGSPROTOKOLL · SEIT {date}',
   'captureLog.tape.events': { one: '{count} EREIGNIS', other: '{count} EREIGNISSE' },
   'captureLog.tape.empty': 'SEIT DEM EINSCHALTEN NICHTS ERFASST',

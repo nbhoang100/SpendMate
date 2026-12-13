@@ -3,7 +3,6 @@ import type { enImport } from '../en-import';
 
 export const deImport: { readonly [Key in keyof typeof enImport]: Entry } = {
   'import.row.title': 'Bring deinen Verlauf mit',
-  'import.row.sub': 'Aus Money Lover, MISA oder MoMo',
   'import.cancel': 'Abbrechen',
   'import.back': 'Zurück',
   'import.app.moneyLover': 'Money Lover',

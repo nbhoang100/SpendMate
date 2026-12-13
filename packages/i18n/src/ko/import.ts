@@ -3,7 +3,6 @@ import type { enImport } from '../en-import';
 
 export const koImport: { readonly [Key in keyof typeof enImport]: Entry } = {
   'import.row.title': '지난 기록 가져오기',
-  'import.row.sub': 'Money Lover, MISA, MoMo에서',
   'import.cancel': '취소',
   'import.back': '뒤로',
   'import.app.moneyLover': 'Money Lover',

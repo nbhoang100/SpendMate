@@ -9,14 +9,6 @@ export const esSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.envelope.seollal': 'Dinero de Año Nuevo',
   'season.envelope.chunjie': 'Sobres rojos',
 
-  'season.card.title': '¿Una hucha para {festival}?',
-  'season.card.sub': {
-    one: 'Queda una semana para {festival}. Llénala un poco cada día de cobro.',
-    other: 'Quedan {count} semanas para {festival}. Llénala un poco cada día de cobro.',
-  },
-  'season.card.open': 'Crearla',
-  'season.card.later': 'Ahora no',
-
   'season.offer.later': 'Luego',
   'season.offer.title': 'Una hucha para {festival}',
   'season.offer.kicker': {
@@ -32,16 +24,4 @@ export const esSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.offer.none': 'Nada',
   'season.offer.daily': 'Cada día hasta {festival}',
   'season.offer.start': 'Empezar la hucha de {festival}',
-
-  'season.bonus.title': '¿Tu paga extra de {festival}?',
-  'season.bonus.slipJar': 'Hucha de {festival}',
-  'season.bonus.jarFull': 'Hucha de {festival} · llena',
-  'season.bonus.jarIn': 'Hucha de {festival} · +{amount}',
-  'season.bonus.today': 'HOY',
-  'season.bonus.payday': '{date} · DÍA DE COBRO',
-  'season.bonus.spread': '{amount} repartido · +{daily} al día hasta el {date}',
-  'season.bonus.allIn': 'Todo va a la hucha',
-  'season.bonus.yes': 'Sí, repártelo así',
-  'season.bonus.yesAll': 'Sí, a la hucha',
-  'season.bonus.save': 'Mejor guardar {amount}',
 };

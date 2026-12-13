@@ -2,14 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enCaptureLog } from '../en-capture-log';
 
 export const thCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry } = {
-  'captureLog.title': 'เก็บบันทึกการจับรายการ',
-  'captureLog.off': 'ทุกรายการที่จับได้ ทีละขั้น',
-  'captureLog.on': 'เปิดตั้งแต่ {date} · 14 วัน เฉพาะเครื่องนี้',
-  'captureLog.confirmOff': 'ปิดและล้างบันทึกไหม',
-  'captureLog.send': 'ส่งบันทึก',
-  'captureLog.sendNote':
-    'ในบันทึกมีข้อความที่ธนาคารส่งมา รวมทั้งชื่อและจำนวนเงิน คุณเลือกเองว่าจะส่งให้ใคร',
-  'captureLog.sendFailed': 'ส่งบันทึกไม่สำเร็จ ลองอีกครั้ง',
   'captureLog.tape.head': 'บันทึกการจับรายการ · ตั้งแต่ {date}',
   'captureLog.tape.events': { one: '{count} เหตุการณ์', other: '{count} เหตุการณ์' },
   'captureLog.tape.empty': 'ยังไม่มีรายการตั้งแต่เปิด',

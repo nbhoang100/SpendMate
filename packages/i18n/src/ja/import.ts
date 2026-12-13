@@ -3,7 +3,6 @@ import type { enImport } from '../en-import';
 
 export const jaImport: { readonly [Key in keyof typeof enImport]: Entry } = {
   'import.row.title': 'これまでの記録を持ってくる',
-  'import.row.sub': 'Money Lover、MISA、MoMo から',
   'import.cancel': 'キャンセル',
   'import.back': '戻る',
   'import.app.moneyLover': 'Money Lover',

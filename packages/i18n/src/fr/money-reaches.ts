@@ -2,22 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enMoneyReaches } from '../en-money-reaches';
 
 export const frMoneyReaches: { readonly [Key in keyof typeof enMoneyReaches]: Entry } = {
-  'onboarding.reach.title': 'Comment l’argent t’arrive-t-il ?',
-  'onboarding.reach.sub': 'Choisis tout ce qui colle.',
-  'onboarding.reach.salary': 'Un salaire, chaque mois',
-  'onboarding.reach.salarySub': 'Un jour de paie',
-  'onboarding.reach.weekly': 'Chaque semaine ou deux',
-  'onboarding.reach.weeklySub': 'Toujours le même jour',
-  'onboarding.reach.landed': 'Il arrive quand il arrive',
-  'onboarding.reach.landedSub': 'Freelance, horaires, commissions',
-  'onboarding.reach.sell': 'Je vends ou je tiens quelque chose',
-  'onboarding.reach.sellSub': 'Une boutique, un stand, en ligne',
-  'onboarding.salary.title': 'Ton salaire',
-  'onboarding.pay.title': 'Chaque paie',
-  'onboarding.pay.sub': 'Ce qui arrive à chaque fois, après impôts.',
-  'onboarding.pay.weekly': 'Chaque semaine',
-  'onboarding.pay.fortnightly': 'Toutes les 2 semaines',
-  'onboarding.pay.twiceMonthly': 'Deux fois par mois',
   'onboarding.pay.day0': 'lun',
   'onboarding.pay.day1': 'mar',
   'onboarding.pay.day2': 'mer',
@@ -25,17 +9,4 @@ export const frMoneyReaches: { readonly [Key in keyof typeof enMoneyReaches]: En
   'onboarding.pay.day4': 'ven',
   'onboarding.pay.day5': 'sam',
   'onboarding.pay.day6': 'dim',
-  'onboarding.pay.everyWeekday': 'Payé chaque {weekday}. Prochaine paie {date}.',
-  'onboarding.pay.thisOne': 'Ce {date}',
-  'onboarding.pay.nextOne': 'Le suivant, {date}',
-  'onboarding.pay.twiceOn': 'Payé le {first} et le {second} de chaque mois.',
-  'onboarding.pay.twiceLast': 'Payé le {first} et le dernier jour de chaque mois.',
-  'onboarding.pay.firstPay': 'Première paie',
-  'onboarding.pay.secondPay': 'Deuxième paie',
-  'onboarding.pay.carryWeekly':
-    'Quatre paies couvrent les factures du mois. Une cinquième va à tes jours de réserve.',
-  'onboarding.pay.carryFortnight':
-    'Deux paies couvrent les factures du mois. Une troisième va à tes jours de réserve.',
-  'onboarding.pay.carryTwice': 'Deux paies couvrent les factures du mois.',
-  'onboarding.landed.lastUntil': 'Faire durer jusqu’au',
 };

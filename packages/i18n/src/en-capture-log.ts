@@ -3,14 +3,6 @@
  * catches with what 6pm decided for each, and the one way the log leaves the phone.
  */
 export const enCaptureLog = {
-  'captureLog.title': 'Keep a capture log',
-  'captureLog.off': 'Every catch, step by step',
-  'captureLog.on': 'On since {date} · 14 days, this phone only',
-  'captureLog.confirmOff': 'Turn off and clear the log?',
-  'captureLog.send': 'Send the log',
-  'captureLog.sendNote':
-    'It holds the words your bank sent, names and amounts too. You pick who gets it.',
-  'captureLog.sendFailed': 'The log couldn’t be sent. Try again.',
   'captureLog.tape.head': 'CAPTURE LOG · SINCE {date}',
   'captureLog.tape.events': { one: '{count} EVENT', other: '{count} EVENTS' },
   'captureLog.tape.empty': 'NOTHING CAUGHT SINCE IT WAS TURNED ON',

@@ -4,19 +4,6 @@ import type { enShareCardsIncome } from './en-share-cards-income';
 // "In hand" is "dự phòng"; a job stays "job", as freelancers say it. The thank-you leaves the
 // pronoun out ("Cảm ơn cô Diệp"): who is older is not something 6pm knows.
 export const viShareCardsIncome: { readonly [Key in keyof typeof enShareCardsIncome]: Entry } = {
-  'shareCards.covered.kicker': '{month} · khi có thì có',
-  'shareCards.covered.title': '{landed} {covered}',
-  'shareCards.covered.oneJob': 'Một job về.',
-  'shareCards.covered.jobs': { other: '{count} job về.' },
-  'shareCards.covered.once': 'Tiền về một lần.',
-  'shareCards.covered.times': { other: 'Tiền về {count} lần.' },
-  'shareCards.covered.days': { other: 'Đủ tiêu {count} ngày.' },
-  'shareCards.covered.toEnd': 'đến cuối tháng',
-  'shareCards.covered.inHandLabel': 'dự phòng',
-  'shareCards.covered.landings': 'Khoản về',
-  'shareCards.covered.quiet': 'Ngày im ắng từ đó',
-  'shareCards.covered.inHand': 'Dự phòng',
-
   'shareCards.fifth.kickerWeekly': '{month} · lương mỗi {weekday}',
   'shareCards.fifth.kickerFortnight': '{month} · lương hai tuần một lần',
   'shareCards.fifth.titleWeekly': 'Năm {weekday}. Mình giữ lại cái thứ năm.',
@@ -36,13 +23,6 @@ export const viShareCardsIncome: { readonly [Key in keyof typeof enShareCardsInc
   'shareCards.shop.transfers': 'Lượt chuyển khoản',
   'shareCards.shop.regulars': 'Khách quen',
   'shareCards.shop.kept': 'Còn lại',
-
-  'shareCards.thanks.kicker': '{date} · {name} gửi',
-  'shareCards.thanks.title': 'Đã nhận đủ. Cảm ơn {name}.',
-  'shareCards.thanks.titleNoName': 'Đã nhận đủ. Cảm ơn nhiều.',
-  'shareCards.thanks.asked': 'Gửi {date}',
-  'shareCards.thanks.landed': 'Nhận {date} · {time}',
-  'shareCards.thanks.paid': 'Đã nhận',
 
   'companion.coveredCard.soft': '{count} ngày im ắng, mà vẫn ổn.',
   'companion.coveredCard.cheeky': '{count} ngày im ắng. Vẫn ổn.',

@@ -35,7 +35,6 @@ export const idAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'privacy.ai.device.title': 'Hanya di ponsel ini',
   'privacy.ai.device.unavailable':
     'Di Android, SpendMate tidak punya model yang berjalan di ponsel.',
-  'privacy.leaves.device.none': 'Tidak ada AI. Semuanya dihitung di ponsel ini.',
   'receiptEmail.deviceMode': 'Mati selama AI tetap di ponsel ini',
   'receiptEmail.deviceMode.body':
     'Email struk butuh server kami untuk membaca emailmu, jadi fitur ini mati selama SpendMate menjaga AI tetap di ponsel ini. Pindai struknya saja.',
@@ -62,16 +61,6 @@ export const idAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   // Android has no model to keep on the phone, so the step's card does not offer that.
   'capture.alerts.actionAdd': 'Izinkan akses notifikasi',
   'capture.alerts.actionOpen': 'Setelan akses notifikasi',
-
-  'widgetsGuide.title': 'Widget & kartu',
-  'widgetsGuide.home.title': 'Widget layar utama',
-  'widgetsGuide.home.largeWhat':
-    'Sisa hari ini, pengeluaran terbaru hari ini, plus Pindai QR dan Tambah cepat.',
-  'widgetsGuide.home.step1': 'Sentuh lama bagian kosong di layar utama.',
-  'widgetsGuide.home.step2': 'Ketuk Widget, lalu cari 6pm.',
-  'widgetsGuide.home.step3':
-    'Tahan Aman hari ini atau Hari ini lalu seret ke tempatnya. Lebarkan Aman hari ini untuk mendapat Pindai QR dan Tambah cepat.',
-  // Settings pages: the receipts read and the money kept on this phone.
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
   'notify.quiet.soft':

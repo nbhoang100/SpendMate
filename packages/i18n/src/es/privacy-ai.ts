@@ -11,14 +11,4 @@ export const esPrivacyAi: { readonly [Key in keyof typeof enPrivacyAi]: Entry } 
   'privacy.ai.device.text':
     'Nada de IA sale de tu teléfono. Se descarga un modelo una sola vez, por Wi‑Fi.',
   'privacy.ai.device.unavailable': 'Este iPhone no tiene memoria para un modelo propio.',
-  'privacy.leaves.title': 'Qué sale de tu teléfono',
-  'privacy.leaves.server.ask':
-    'Una pregunta, con los nombres de tus categorías y frascos, para entenderla',
-  'privacy.leaves.server.lines': 'Los pocos datos de una frase del compañero',
-  'privacy.leaves.server.receipts': 'Una foto de ticket que tu teléfono no pueda leer',
-  'privacy.leaves.server.voice': 'Tu voz mientras hablas, para pasarla a texto',
-  'privacy.leaves.device.none': 'Nada de IA. Todo se calcula en este iPhone.',
-  'privacy.leaves.device.network':
-    'Los tipos de cambio (solo una fecha), las actualizaciones de la app y las compras siguen usando internet.',
-  'privacy.leaves.device.emails': 'El correo de recibos está desactivado en este modo.',
 };

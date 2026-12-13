@@ -16,7 +16,6 @@ import { thIntents } from './intents';
 import { thLooks } from './looks';
 import { thMoneyIn } from './money-in';
 import { thPotsClose } from './pots-close';
-import { thPotsPlan } from './pots-plan';
 import { thPots } from './pots';
 import { thNative } from './native';
 import { thOnboarding } from './onboarding';
@@ -32,7 +31,6 @@ import { thSurfaces } from './surfaces';
 import { thWidgets } from './widgets';
 import { thToday } from './today';
 import { thTravel } from './travel';
-import { thWidgetsGuide } from './widgets-guide';
 import { thFirstCatch } from './first-catch';
 import { thCaptureLog } from './capture-log';
 import { thSettingsPages } from './settings-pages';
@@ -80,11 +78,9 @@ export const th: Catalogue = {
   ...thReceiptEmail,
   ...thTravel,
   ...thCompanions,
-  ...thWidgetsGuide,
   ...thDuo,
   ...thMoneyIn,
   ...thPotsClose,
-  ...thPotsPlan,
   ...thPots,
   ...thFirstCatch,
   ...thCaptureLog,

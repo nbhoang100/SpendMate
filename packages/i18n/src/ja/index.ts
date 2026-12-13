@@ -16,7 +16,6 @@ import { jaIntents } from './intents';
 import { jaLooks } from './looks';
 import { jaMoneyIn } from './money-in';
 import { jaPotsClose } from './pots-close';
-import { jaPotsPlan } from './pots-plan';
 import { jaPots } from './pots';
 import { jaNative } from './native';
 import { jaOnboarding } from './onboarding';
@@ -32,7 +31,6 @@ import { jaSurfaces } from './surfaces';
 import { jaWidgets } from './widgets';
 import { jaToday } from './today';
 import { jaTravel } from './travel';
-import { jaWidgetsGuide } from './widgets-guide';
 import { jaFirstCatch } from './first-catch';
 import { jaCaptureLog } from './capture-log';
 import { jaSettingsPages } from './settings-pages';
@@ -80,11 +78,9 @@ export const ja: Catalogue = {
   ...jaReceiptEmail,
   ...jaTravel,
   ...jaCompanions,
-  ...jaWidgetsGuide,
   ...jaDuo,
   ...jaMoneyIn,
   ...jaPotsClose,
-  ...jaPotsPlan,
   ...jaPots,
   ...jaFirstCatch,
   ...jaCaptureLog,

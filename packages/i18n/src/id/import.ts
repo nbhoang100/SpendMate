@@ -3,7 +3,6 @@ import type { enImport } from '../en-import';
 
 export const idImport: { readonly [Key in keyof typeof enImport]: Entry } = {
   'import.row.title': 'Bawa riwayatmu',
-  'import.row.sub': 'Dari Money Lover, MISA, atau MoMo',
   'import.cancel': 'Batal',
   'import.back': 'Kembali',
   'import.app.moneyLover': 'Money Lover',
@@ -20,7 +19,8 @@ export const idImport: { readonly [Key in keyof typeof enImport]: Entry } = {
   'import.guide.momo.2': 'Tải dữ liệu giao dịch',
   'import.guide.momo.3': 'Pilih tanggal → Tải về',
   'import.guide.step': 'Langkah {n}: {caption}',
-  'import.guide.share': 'Atau bagikan file ke SpendMate dari Files atau Zalo. File terbuka di sini.',
+  'import.guide.share':
+    'Atau bagikan file ke SpendMate dari Files atau Zalo. File terbuka di sini.',
   'import.guide.pick': 'Pilih file',
   'import.guide.private': 'Dibuka di ponsel ini. Tidak pernah diunggah.',
   'import.sketch.ml.account': 'Account',

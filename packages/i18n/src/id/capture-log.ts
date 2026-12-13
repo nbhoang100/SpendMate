@@ -2,14 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enCaptureLog } from '../en-capture-log';
 
 export const idCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry } = {
-  'captureLog.title': 'Simpan log tangkapan',
-  'captureLog.off': 'Setiap tangkapan, langkah demi langkah',
-  'captureLog.on': 'Aktif sejak {date} · 14 hari, hanya di ponsel ini',
-  'captureLog.confirmOff': 'Matikan dan hapus log?',
-  'captureLog.send': 'Kirim log',
-  'captureLog.sendNote':
-    'Isinya kata-kata dari bankmu, termasuk nama dan jumlah. Kamu yang pilih siapa penerimanya.',
-  'captureLog.sendFailed': 'Log belum bisa dikirim. Coba lagi.',
   'captureLog.tape.head': 'LOG TANGKAPAN · SEJAK {date}',
   'captureLog.tape.events': { one: '{count} KEJADIAN', other: '{count} KEJADIAN' },
   'captureLog.tape.empty': 'BELUM ADA TANGKAPAN SEJAK DIAKTIFKAN',

@@ -2,19 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enShareCardsIncome } from '../en-share-cards-income';
 
 export const idShareCardsIncome: { readonly [Key in keyof typeof enShareCardsIncome]: Entry } = {
-  'shareCards.covered.kicker': '{month} · datang kapan saja',
-  'shareCards.covered.title': '{landed} {covered}',
-  'shareCards.covered.oneJob': 'Satu pekerjaan dibayar.',
-  'shareCards.covered.jobs': { other: '{count} pekerjaan dibayar.' },
-  'shareCards.covered.once': 'Uang masuk sekali.',
-  'shareCards.covered.times': { other: 'Uang masuk {count} kali.' },
-  'shareCards.covered.days': { other: '{count} hari tercukupi.' },
-  'shareCards.covered.toEnd': 'sampai akhir bulan',
-  'shareCards.covered.inHandLabel': 'cadangan',
-  'shareCards.covered.landings': 'Uang masuk',
-  'shareCards.covered.quiet': 'Hari sepi sejak itu',
-  'shareCards.covered.inHand': 'Cadangan',
-
   'shareCards.fifth.kickerWeekly': '{month} · gajian tiap {weekday}',
   'shareCards.fifth.kickerFortnight': '{month} · gajian tiap dua minggu',
   'shareCards.fifth.titleWeekly': 'Lima kali {weekday}. Yang kelima kusimpan.',
@@ -34,13 +21,6 @@ export const idShareCardsIncome: { readonly [Key in keyof typeof enShareCardsInc
   'shareCards.shop.transfers': 'Transfer tercatat',
   'shareCards.shop.regulars': 'Pelanggan tetap',
   'shareCards.shop.kept': 'Tersisa',
-
-  'shareCards.thanks.kicker': '{date} · dari {name}',
-  'shareCards.thanks.title': 'Lunas. Terima kasih, {name}.',
-  'shareCards.thanks.titleNoName': 'Lunas. Terima kasih.',
-  'shareCards.thanks.asked': 'Ditagih {date}',
-  'shareCards.thanks.landed': 'Masuk {date} · {time}',
-  'shareCards.thanks.paid': 'Lunas',
 
   'companion.coveredCard.soft': '{count} hari sepi, dan kamu baik-baik saja.',
   'companion.coveredCard.cheeky': '{count} hari sepi. Masih aman.',

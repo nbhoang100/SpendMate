@@ -16,8 +16,4 @@ export const koOwed: { readonly [Key in keyof typeof enOwed]: Entry } = {
   'owed.account.neverSent': '보내지 않음',
   'owed.account.movesNothing': '돈은 안 움직임',
   'owed.account.notSet': '설정 안 됨',
-
-  'owed.close.title': '{name}이 {amount} 갚는 거예요?',
-  'owed.close.titleNoName': '{amount} 갚는 거예요?',
-  'owed.close.yes': '네, 받음 도장 찍기',
 };

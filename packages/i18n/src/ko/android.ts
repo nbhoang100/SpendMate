@@ -31,7 +31,6 @@ export const koAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
 
   'privacy.ai.device.title': '이 폰에서만',
   'privacy.ai.device.unavailable': 'Android에서는 SpendMate이 폰 안에서 돌릴 모델이 없어요.',
-  'privacy.leaves.device.none': 'AI로 나가는 건 없어요. 모든 처리는 이 폰에서 해요.',
   'receiptEmail.deviceMode': 'AI를 이 폰에서만 쓰는 동안 꺼짐',
   'receiptEmail.deviceMode.body':
     '영수증 이메일은 저희 서버가 메일을 읽어야 해서, SpendMate이 AI를 이 폰에서만 쓰는 동안은 꺼져 있어요. 대신 영수증을 스캔하세요.',
@@ -57,15 +56,6 @@ export const koAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   // Android has no model to keep on the phone, so the step's card does not offer that.
   'capture.alerts.actionAdd': '알림 접근 허용',
   'capture.alerts.actionOpen': '알림 접근 설정',
-
-  'widgetsGuide.title': '위젯과 타일',
-  'widgetsGuide.home.title': '홈 화면용 위젯',
-  'widgetsGuide.home.largeWhat': '남은 돈과 오늘의 최근 지출, 그리고 QR 스캔과 빠른 추가.',
-  'widgetsGuide.home.step1': '홈 화면의 빈 곳을 길게 누르세요.',
-  'widgetsGuide.home.step2': '위젯을 탭하고 SpendMate을 찾으세요.',
-  'widgetsGuide.home.step3':
-    '오늘 쓸 수 있는 돈이나 오늘을 길게 눌러 원하는 곳에 놓으세요. 오늘 쓸 수 있는 돈을 넓히면 QR 스캔과 빠른 추가가 생겨요.',
-  // Settings pages: the receipts read and the money kept on this phone.
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
   'notify.quiet.soft':

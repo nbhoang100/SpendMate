@@ -9,12 +9,4 @@ export const zhHansPrivacyAi: { readonly [Key in keyof typeof enPrivacyAi]: Entr
   'privacy.ai.device.title': '只在这台 iPhone 上',
   'privacy.ai.device.text': 'AI 相关的内容都不会离开你的手机。模型只需通过无线局域网下载一次。',
   'privacy.ai.device.unavailable': '这台 iPhone 的内存不够运行自己的模型。',
-  'privacy.leaves.title': '会离开手机的内容',
-  'privacy.leaves.server.ask': '一个问题，连同你的分类和罐子名称，用来读懂它',
-  'privacy.leaves.server.lines': '一句小伙伴的话里用到的几条信息',
-  'privacy.leaves.server.receipts': '手机读不出的小票照片',
-  'privacy.leaves.server.voice': '你说话时的声音，用来转成文字',
-  'privacy.leaves.device.none': '不涉及任何 AI。一切都在这台 iPhone 上算好。',
-  'privacy.leaves.device.network': '汇率（只发送日期）、App 更新和购买仍需要联网。',
-  'privacy.leaves.device.emails': '这个模式下，小票邮件功能会关闭。',
 };

@@ -3,7 +3,6 @@ import type { enImport } from './en-import';
 
 export const viImport: { readonly [Key in keyof typeof enImport]: Entry } = {
   'import.row.title': 'Mang lịch sử theo',
-  'import.row.sub': 'Từ Money Lover, MISA hoặc MoMo',
   'import.cancel': 'Huỷ',
   'import.back': 'Quay lại',
   'import.app.moneyLover': 'Money Lover',

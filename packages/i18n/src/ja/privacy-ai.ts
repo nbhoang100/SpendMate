@@ -10,13 +10,4 @@ export const jaPrivacyAi: { readonly [Key in keyof typeof enPrivacyAi]: Entry } 
   'privacy.ai.device.text':
     'AIのためにスマホから出るものはありません。モデルはWi‑Fiで一度だけダウンロードします。',
   'privacy.ai.device.unavailable': 'このiPhoneには、専用モデルを動かすだけのメモリがありません。',
-  'privacy.leaves.title': 'スマホから出るもの',
-  'privacy.leaves.server.ask': '質問と、それを読むためのカテゴリ名と瓶の名前',
-  'privacy.leaves.server.lines': '相棒のひとことに使う、いくつかの事実',
-  'privacy.leaves.server.receipts': 'スマホで読み取れなかったレシートの写真',
-  'privacy.leaves.server.voice': '話している間の音声（文字にするため）',
-  'privacy.leaves.device.none': 'AIのためには何も出ません。すべてこのiPhoneの中で処理します。',
-  'privacy.leaves.device.network':
-    '為替レート（日付のみ）、アプリのアップデート、購入にはインターネットを使います。',
-  'privacy.leaves.device.emails': 'このモードではレシートメールはオフになります。',
 };

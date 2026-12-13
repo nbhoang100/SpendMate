@@ -16,8 +16,4 @@ export const frOwed: { readonly [Key in keyof typeof enOwed]: Entry } = {
   'owed.account.neverSent': 'Jamais envoyé',
   'owed.account.movesNothing': 'Ne bouge rien',
   'owed.account.notSet': 'Pas encore',
-
-  'owed.close.title': '{name} te rembourse {amount} ?',
-  'owed.close.titleNoName': 'Remboursement de {amount} ?',
-  'owed.close.yes': 'Oui, tamponner payé',
 };

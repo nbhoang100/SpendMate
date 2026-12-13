@@ -2,13 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enCaptureLog } from '../en-capture-log';
 
 export const zhHansCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry } = {
-  'captureLog.title': '保留捕获日志',
-  'captureLog.off': '每一笔捕获，一步一步记下',
-  'captureLog.on': '自{date}起开启 · 14 天，仅在这台手机',
-  'captureLog.confirmOff': '关闭并清空日志？',
-  'captureLog.send': '发送日志',
-  'captureLog.sendNote': '日志里有银行发来的原文，也有名字和金额。由你决定发给谁。',
-  'captureLog.sendFailed': '日志没能发送，请再试一次。',
   'captureLog.tape.head': '捕获日志 · 自{date}起',
   'captureLog.tape.events': { one: '{count} 条', other: '{count} 条' },
   'captureLog.tape.empty': '开启后还没有捕获',

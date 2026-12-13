@@ -2,19 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enShareCardsIncome } from '../en-share-cards-income';
 
 export const koShareCardsIncome: { readonly [Key in keyof typeof enShareCardsIncome]: Entry } = {
-  'shareCards.covered.kicker': '{month} · 들어올 때 들어와요',
-  'shareCards.covered.title': '{landed} {covered}',
-  'shareCards.covered.oneJob': '작업 한 건 입금.',
-  'shareCards.covered.jobs': { other: '작업 {count}건 입금.' },
-  'shareCards.covered.once': '돈이 한 번 들어옴.',
-  'shareCards.covered.times': { other: '돈이 {count}번 들어옴.' },
-  'shareCards.covered.days': { other: '{count}일 버틸 돈.' },
-  'shareCards.covered.toEnd': '월말까지',
-  'shareCards.covered.inHandLabel': '여유분',
-  'shareCards.covered.landings': '입금 횟수',
-  'shareCards.covered.quiet': '마지막 입금 후',
-  'shareCards.covered.inHand': '여유분',
-
   'shareCards.fifth.kickerWeekly': '{month} · 매주 {weekday} 급여',
   'shareCards.fifth.kickerFortnight': '{month} · 2주마다 급여',
   'shareCards.fifth.titleWeekly': '{weekday}이 다섯 번. 다섯 번째는 남겨 둠.',
@@ -34,13 +21,6 @@ export const koShareCardsIncome: { readonly [Key in keyof typeof enShareCardsInc
   'shareCards.shop.transfers': '잡아낸 이체',
   'shareCards.shop.regulars': '단골',
   'shareCards.shop.kept': '남은 돈',
-
-  'shareCards.thanks.kicker': '{date} · 보낸 분 {name}',
-  'shareCards.thanks.title': '전액 수령. {name} 님, 감사합니다.',
-  'shareCards.thanks.titleNoName': '전액 수령. 감사합니다.',
-  'shareCards.thanks.asked': '{date} 요청',
-  'shareCards.thanks.landed': '{date} · {time} 입금',
-  'shareCards.thanks.paid': '지급 완료',
 
   'companion.coveredCard.soft': '조용한 {count}일, 그래도 괜찮아.',
   'companion.coveredCard.cheeky': '조용한 {count}일. 아직 멀쩡.',

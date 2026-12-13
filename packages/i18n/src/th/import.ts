@@ -3,7 +3,6 @@ import type { enImport } from '../en-import';
 
 export const thImport: { readonly [Key in keyof typeof enImport]: Entry } = {
   'import.row.title': 'พาประวัติเดิมมาด้วย',
-  'import.row.sub': 'จาก Money Lover, MISA หรือ MoMo',
   'import.cancel': 'ยกเลิก',
   'import.back': 'กลับ',
   'import.app.moneyLover': 'Money Lover',

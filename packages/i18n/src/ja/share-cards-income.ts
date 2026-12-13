@@ -2,19 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enShareCardsIncome } from '../en-share-cards-income';
 
 export const jaShareCardsIncome: { readonly [Key in keyof typeof enShareCardsIncome]: Entry } = {
-  'shareCards.covered.kicker': '{month} · 入るときに入る',
-  'shareCards.covered.title': '{landed}{covered}',
-  'shareCards.covered.oneJob': '仕事1件が入金。',
-  'shareCards.covered.jobs': { other: '仕事{count}件が入金。' },
-  'shareCards.covered.once': '入金は1回。',
-  'shareCards.covered.times': { other: '入金{count}回。' },
-  'shareCards.covered.days': { other: '{count}日分もつ。' },
-  'shareCards.covered.toEnd': '月末まで',
-  'shareCards.covered.inHandLabel': '予備',
-  'shareCards.covered.landings': '入金回数',
-  'shareCards.covered.quiet': '最後の入金から',
-  'shareCards.covered.inHand': '予備',
-
   'shareCards.fifth.kickerWeekly': '{month} · 毎週{weekday}に給料',
   'shareCards.fifth.kickerFortnight': '{month} · 2週ごとに給料',
   'shareCards.fifth.titleWeekly': '{weekday}が5回。5回目は残す。',
@@ -34,13 +21,6 @@ export const jaShareCardsIncome: { readonly [Key in keyof typeof enShareCardsInc
   'shareCards.shop.transfers': '記録した振込',
   'shareCards.shop.regulars': '常連さん',
   'shareCards.shop.kept': '残った分',
-
-  'shareCards.thanks.kicker': '{date} · {name}より',
-  'shareCards.thanks.title': '全額受領。{name}さん、ありがとう。',
-  'shareCards.thanks.titleNoName': '全額受領。ありがとう。',
-  'shareCards.thanks.asked': '{date}に依頼',
-  'shareCards.thanks.landed': '{date} · {time}に入金',
-  'shareCards.thanks.paid': '支払い済み',
 
   'companion.coveredCard.soft': '{count}日静かでも、大丈夫だよ。',
   'companion.coveredCard.cheeky': '静かな{count}日。まだ平気。',

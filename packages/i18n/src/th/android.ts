@@ -30,7 +30,6 @@ export const thAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
 
   'privacy.ai.device.title': 'บนโทรศัพท์เครื่องนี้เท่านั้น',
   'privacy.ai.device.unavailable': 'บน Android SpendMate ไม่มีโมเดลที่รันบนเครื่องได้',
-  'privacy.leaves.device.none': 'ไม่มีอะไรด้าน AI ทุกอย่างคำนวณบนโทรศัพท์เครื่องนี้',
   'receiptEmail.deviceMode': 'ปิดอยู่ขณะที่ AI ทำงานบนโทรศัพท์เครื่องนี้',
   'receiptEmail.deviceMode.body':
     'อีเมลใบเสร็จต้องให้เซิร์ฟเวอร์ของเราอ่านเมลของคุณ จึงปิดไว้ขณะที่ SpendMate ให้ AI ทำงานบนโทรศัพท์เครื่องนี้ สแกนใบเสร็จแทนได้',
@@ -56,15 +55,6 @@ export const thAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   // Android has no model to keep on the phone, so the step's card does not offer that.
   'capture.alerts.actionAdd': 'อนุญาตการเข้าถึงการแจ้งเตือน',
   'capture.alerts.actionOpen': 'ตั้งค่าการเข้าถึงการแจ้งเตือน',
-
-  'widgetsGuide.title': 'วิดเจ็ตและไทล์',
-  'widgetsGuide.home.title': 'วิดเจ็ตบนหน้าจอหลัก',
-  'widgetsGuide.home.largeWhat': 'ยอดที่เหลือ รายจ่ายล่าสุดของวันนี้ พร้อมสแกนคิวอาร์และเพิ่มด่วน',
-  'widgetsGuide.home.step1': 'แตะค้างที่ที่ว่างบนหน้าจอหลัก',
-  'widgetsGuide.home.step2': 'แตะวิดเจ็ต แล้วหา SpendMate',
-  'widgetsGuide.home.step3':
-    'แตะค้าง วันนี้ใช้ได้ หรือ วันนี้ แล้วลากไปวาง ขยาย วันนี้ใช้ได้ ให้กว้างขึ้นเพื่อให้มีสแกนคิวอาร์และเพิ่มด่วน',
-  // Settings pages: the receipts read and the money kept on this phone.
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
   'notify.quiet.soft':

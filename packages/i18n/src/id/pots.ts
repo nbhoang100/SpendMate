@@ -3,9 +3,6 @@ import type { enPots } from '../en-pots';
 
 export const idPots: { readonly [Key in keyof typeof enPots]: Entry } = {
   'pots.futureYou': 'Masa depanmu',
-  'pots.shelf.title': 'Celengan',
-  'pots.shelf.each': '{amount} tiap gajian',
-  'pots.shelf.eachMonth': '{amount} tiap bulan',
   'pots.shelf.new': 'Celengan baru',
   'pots.all.title': 'Celengan',
   'pots.all.line': '{amount} ke celengan\ntiap gajian',

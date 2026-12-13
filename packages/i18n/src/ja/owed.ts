@@ -16,8 +16,4 @@ export const jaOwed: { readonly [Key in keyof typeof enOwed]: Entry } = {
   'owed.account.neverSent': '送信しない',
   'owed.account.movesNothing': 'お金は動かない',
   'owed.account.notSet': '未設定',
-
-  'owed.close.title': '{name}から{amount}の返金？',
-  'owed.close.titleNoName': '{amount}の返金？',
-  'owed.close.yes': 'はい、支払済にする',
 };

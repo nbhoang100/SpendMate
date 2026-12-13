@@ -9,14 +9,6 @@ export const frSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.envelope.seollal': 'Étrennes',
   'season.envelope.chunjie': 'Enveloppes rouges',
 
-  'season.card.title': 'Une cagnotte {festival} ?',
-  'season.card.sub': {
-    one: '{festival} arrive dans une semaine. Remplis-la un peu à chaque paie.',
-    other: '{festival} arrive dans {count} semaines. Remplis-la un peu à chaque paie.',
-  },
-  'season.card.open': 'La créer',
-  'season.card.later': 'Pas maintenant',
-
   'season.offer.later': 'Plus tard',
   'season.offer.title': 'Une cagnotte {festival}',
   'season.offer.kicker': {
@@ -32,16 +24,4 @@ export const frSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.offer.none': 'Aucun',
   'season.offer.daily': 'Chaque jour jusqu’à {festival}',
   'season.offer.start': 'Lancer la cagnotte {festival}',
-
-  'season.bonus.title': 'Ta prime de {festival} ?',
-  'season.bonus.slipJar': 'Cagnotte {festival}',
-  'season.bonus.jarFull': 'Cagnotte {festival} · pleine',
-  'season.bonus.jarIn': 'Cagnotte {festival} · +{amount}',
-  'season.bonus.today': 'AUJOURD’HUI',
-  'season.bonus.payday': '{date} · JOUR DE PAIE',
-  'season.bonus.spread': '{amount} répartis · +{daily} par jour jusqu’au {date}',
-  'season.bonus.allIn': 'Tout va dans la cagnotte',
-  'season.bonus.yes': 'Oui, répartis comme ça',
-  'season.bonus.yesAll': 'Oui, dans la cagnotte',
-  'season.bonus.save': 'Plutôt mettre {amount} de côté',
 };

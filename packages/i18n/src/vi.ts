@@ -27,11 +27,9 @@ import { viToday } from './vi-today';
 import { viCategories } from './vi-categories';
 import { viTravel } from './vi-travel';
 import { viCompanions } from './vi-companions';
-import { viWidgetsGuide } from './vi-widgets-guide';
 import { viDuo } from './vi-duo';
 import { viMoneyIn } from './vi-money-in';
 import { viPotsClose } from './vi-pots-close';
-import { viPotsPlan } from './vi-pots-plan';
 import { viPots } from './vi-pots';
 import { viFirstCatch } from './vi-first-catch';
 import { viCaptureLog } from './vi-capture-log';
@@ -76,11 +74,9 @@ export const vi: Catalogue = {
   ...viReceiptEmail,
   ...viTravel,
   ...viCompanions,
-  ...viWidgetsGuide,
   ...viDuo,
   ...viMoneyIn,
   ...viPotsClose,
-  ...viPotsPlan,
   ...viPots,
   ...viFirstCatch,
   ...viCaptureLog,

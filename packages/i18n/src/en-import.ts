@@ -5,7 +5,6 @@
  */
 export const enImport = {
   'import.row.title': 'Bring your history',
-  'import.row.sub': 'From Money Lover, MISA or MoMo',
   'import.cancel': 'Cancel',
   'import.back': 'Back',
   'import.app.moneyLover': 'Money Lover',

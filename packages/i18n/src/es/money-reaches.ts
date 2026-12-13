@@ -2,22 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enMoneyReaches } from '../en-money-reaches';
 
 export const esMoneyReaches: { readonly [Key in keyof typeof enMoneyReaches]: Entry } = {
-  'onboarding.reach.title': '¿Cómo te llega el dinero?',
-  'onboarding.reach.sub': 'Elige todas las que encajen.',
-  'onboarding.reach.salary': 'Un sueldo, cada mes',
-  'onboarding.reach.salarySub': 'Un día de cobro',
-  'onboarding.reach.weekly': 'Cada semana o dos',
-  'onboarding.reach.weeklySub': 'Siempre el mismo día',
-  'onboarding.reach.landed': 'Llega cuando llega',
-  'onboarding.reach.landedSub': 'Freelance, turnos, comisiones',
-  'onboarding.reach.sell': 'Vendo o llevo algo',
-  'onboarding.reach.sellSub': 'Una tienda, un puesto, online',
-  'onboarding.salary.title': 'Tu sueldo',
-  'onboarding.pay.title': 'Cada pago',
-  'onboarding.pay.sub': 'Lo que llega cada vez, después de impuestos.',
-  'onboarding.pay.weekly': 'Cada semana',
-  'onboarding.pay.fortnightly': 'Cada 2 semanas',
-  'onboarding.pay.twiceMonthly': 'Dos veces al mes',
   'onboarding.pay.day0': 'lun',
   'onboarding.pay.day1': 'mar',
   'onboarding.pay.day2': 'mié',
@@ -25,17 +9,4 @@ export const esMoneyReaches: { readonly [Key in keyof typeof enMoneyReaches]: En
   'onboarding.pay.day4': 'vie',
   'onboarding.pay.day5': 'sáb',
   'onboarding.pay.day6': 'dom',
-  'onboarding.pay.everyWeekday': 'Cobras cada {weekday}. Próximo pago {date}.',
-  'onboarding.pay.thisOne': 'Este {date}',
-  'onboarding.pay.nextOne': 'El siguiente {date}',
-  'onboarding.pay.twiceOn': 'Cobras el {first} y el {second} de cada mes.',
-  'onboarding.pay.twiceLast': 'Cobras el {first} y el último día de cada mes.',
-  'onboarding.pay.firstPay': 'Primer pago',
-  'onboarding.pay.secondPay': 'Segundo pago',
-  'onboarding.pay.carryWeekly':
-    'Cuatro pagos cubren las facturas del mes. Un quinto va a tus días de reserva.',
-  'onboarding.pay.carryFortnight':
-    'Dos pagos cubren las facturas del mes. Un tercero va a tus días de reserva.',
-  'onboarding.pay.carryTwice': 'Dos pagos cubren las facturas del mes.',
-  'onboarding.landed.lastUntil': 'Que dure hasta',
 };

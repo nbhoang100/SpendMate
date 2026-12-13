@@ -4,19 +4,6 @@ import type { enShareCardsIncome } from '../en-share-cards-income';
 export const zhHansShareCardsIncome: {
   readonly [Key in keyof typeof enShareCardsIncome]: Entry;
 } = {
-  'shareCards.covered.kicker': '{month} · 有钱就来',
-  'shareCards.covered.title': '{landed}{covered}',
-  'shareCards.covered.oneJob': '一单到账。',
-  'shareCards.covered.jobs': { other: '{count}单到账。' },
-  'shareCards.covered.once': '钱到账一次。',
-  'shareCards.covered.times': { other: '钱到账{count}次。' },
-  'shareCards.covered.days': { other: '够用{count}天。' },
-  'shareCards.covered.toEnd': '到月底',
-  'shareCards.covered.inHandLabel': '备用',
-  'shareCards.covered.landings': '到账次数',
-  'shareCards.covered.quiet': '距上次到账',
-  'shareCards.covered.inHand': '备用',
-
   'shareCards.fifth.kickerWeekly': '{month} · 每{weekday}发薪',
   'shareCards.fifth.kickerFortnight': '{month} · 两周发一次薪',
   'shareCards.fifth.titleWeekly': '五个{weekday}。第五份我留着。',
@@ -36,13 +23,6 @@ export const zhHansShareCardsIncome: {
   'shareCards.shop.transfers': '记下的转账',
   'shareCards.shop.regulars': '回头客',
   'shareCards.shop.kept': '店里留存',
-
-  'shareCards.thanks.kicker': '{date} · 来自{name}',
-  'shareCards.thanks.title': '已全额收到。谢谢{name}。',
-  'shareCards.thanks.titleNoName': '已全额收到。谢谢。',
-  'shareCards.thanks.asked': '{date}请款',
-  'shareCards.thanks.landed': '{date} · {time}到账',
-  'shareCards.thanks.paid': '已付清',
 
   'companion.coveredCard.soft': '安静了{count}天，你还好好的。',
   'companion.coveredCard.cheeky': '安静{count}天。照样没事。',

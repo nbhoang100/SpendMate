@@ -2,39 +2,7 @@ import type { Entry } from '../catalogue-types';
 import type { enCategories } from '../en-categories';
 
 export const frCategories: { readonly [Key in keyof typeof enCategories]: Entry } = {
-  'categories.title': 'Catégories',
-  'categories.intro':
-    'Je devine la catégorie d’après le marchand. Corrige-la une fois et je m’en souviendrai.',
-  'categories.yours': 'Tes catégories',
-  'categories.count': { one: '{count} catégorie', other: '{count} catégories' },
-  'categories.tally': {
-    one: '{count} ce mois-ci · {amount}',
-    other: '{count} ce mois-ci · {amount}',
-  },
-  'categories.tallyNone': 'Rien pour l’instant ce mois-ci',
-  'categories.notDaily': 'Hors quotidien',
-  'categories.new': 'Nouvelle catégorie',
-  'categories.learned': 'Appris de toi',
-  'categories.rulesCount': { one: '{count} règle', other: '{count} règles' },
-  'categories.rule.learned': {
-    one: 'Appris {count} fois',
-    other: 'Appris {count} fois',
-  },
-  'categories.rule.set': 'Défini par toi',
-  'categories.rule.remove': 'Oublier {merchant}',
-  'categories.noRules': 'Rien appris pour l’instant.',
-  'categories.rulesNote':
-    'Quand tu changes une catégorie, je te demande si je dois faire pareil la prochaine fois.',
-  'categories.edit.title': 'Modifier la catégorie',
-  'categories.edit.cancel': 'Annuler',
-  'categories.edit.save': 'Enregistrer',
-  'categories.edit.placeholder': 'Donne-lui un nom',
-  'categories.edit.icon': 'Icône',
-  'categories.edit.iconCount': '{free} gratuites · {more} avec Max',
   'categories.edit.colour': 'Couleur',
-  'categories.edit.daily': 'Compte dans ton chiffre du jour',
-  'categories.edit.dailySub': 'Désactive-le pour les frais remboursés, comme le travail.',
-  'categories.edit.delete': 'Supprimer · ses dépenses passent dans {name}',
   'categories.edit.locked': 'Inclus avec SpendMate Max',
   'categories.pack.free': 'Gratuit · {count}',
   'categories.pack.max': 'MAX',
@@ -48,12 +16,4 @@ export const frCategories: { readonly [Key in keyof typeof enCategories]: Entry 
   'categories.pack.people': 'Proches et animaux',
   'categories.pack.money': 'Argent, cadeaux et Tết',
   'categories.other': 'Autre',
-  'categories.delete': 'Supprimer',
-  'categories.moved': {
-    one: '{count} déplacée vers {name}',
-    other: '{count} déplacées vers {name}',
-  },
-  'categories.moveUp': 'Monter',
-  'categories.moveDown': 'Descendre',
-  'categories.dragHint': 'Maintenez puis glissez pour réordonner',
 };

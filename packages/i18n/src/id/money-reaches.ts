@@ -2,22 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enMoneyReaches } from '../en-money-reaches';
 
 export const idMoneyReaches: { readonly [Key in keyof typeof enMoneyReaches]: Entry } = {
-  'onboarding.reach.title': 'Bagaimana uang sampai ke kamu?',
-  'onboarding.reach.sub': 'Pilih semua yang cocok.',
-  'onboarding.reach.salary': 'Gaji, tiap bulan',
-  'onboarding.reach.salarySub': 'Satu hari gajian',
-  'onboarding.reach.weekly': 'Tiap minggu atau dua',
-  'onboarding.reach.weeklySub': 'Hari yang sama tiap kali',
-  'onboarding.reach.landed': 'Datang kapan saja',
-  'onboarding.reach.landedSub': 'Freelance, shift, komisi',
-  'onboarding.reach.sell': 'Saya jualan atau punya usaha',
-  'onboarding.reach.sellSub': 'Toko, lapak, online',
-  'onboarding.salary.title': 'Gajimu',
-  'onboarding.pay.title': 'Tiap bayaran',
-  'onboarding.pay.sub': 'Yang masuk tiap kali, setelah pajak.',
-  'onboarding.pay.weekly': 'Tiap minggu',
-  'onboarding.pay.fortnightly': 'Tiap 2 minggu',
-  'onboarding.pay.twiceMonthly': 'Dua kali sebulan',
   'onboarding.pay.day0': 'Sen',
   'onboarding.pay.day1': 'Sel',
   'onboarding.pay.day2': 'Rab',
@@ -25,17 +9,4 @@ export const idMoneyReaches: { readonly [Key in keyof typeof enMoneyReaches]: En
   'onboarding.pay.day4': 'Jum',
   'onboarding.pay.day5': 'Sab',
   'onboarding.pay.day6': 'Min',
-  'onboarding.pay.everyWeekday': 'Dibayar tiap {weekday}. Bayaran berikutnya {date}.',
-  'onboarding.pay.thisOne': '{date} ini',
-  'onboarding.pay.nextOne': '{date} berikutnya',
-  'onboarding.pay.twiceOn': 'Dibayar tanggal {first} dan {second} tiap bulan.',
-  'onboarding.pay.twiceLast': 'Dibayar tanggal {first} dan hari terakhir tiap bulan.',
-  'onboarding.pay.firstPay': 'Bayaran pertama',
-  'onboarding.pay.secondPay': 'Bayaran kedua',
-  'onboarding.pay.carryWeekly':
-    'Empat bayaran menanggung tagihan sebulan. Yang kelima jadi hari cadanganmu.',
-  'onboarding.pay.carryFortnight':
-    'Dua bayaran menanggung tagihan sebulan. Yang ketiga jadi hari cadanganmu.',
-  'onboarding.pay.carryTwice': 'Dua bayaran menanggung tagihan sebulan.',
-  'onboarding.landed.lastUntil': 'Cukupkan sampai',
 };

@@ -16,7 +16,6 @@ import { esIntents } from './intents';
 import { esLooks } from './looks';
 import { esMoneyIn } from './money-in';
 import { esPotsClose } from './pots-close';
-import { esPotsPlan } from './pots-plan';
 import { esPots } from './pots';
 import { esNative } from './native';
 import { esOnboarding } from './onboarding';
@@ -32,7 +31,6 @@ import { esSurfaces } from './surfaces';
 import { esWidgets } from './widgets';
 import { esToday } from './today';
 import { esTravel } from './travel';
-import { esWidgetsGuide } from './widgets-guide';
 import { esFirstCatch } from './first-catch';
 import { esCaptureLog } from './capture-log';
 import { esSettingsPages } from './settings-pages';
@@ -80,11 +78,9 @@ export const es: Catalogue = {
   ...esReceiptEmail,
   ...esTravel,
   ...esCompanions,
-  ...esWidgetsGuide,
   ...esDuo,
   ...esMoneyIn,
   ...esPotsClose,
-  ...esPotsPlan,
   ...esPots,
   ...esFirstCatch,
   ...esCaptureLog,

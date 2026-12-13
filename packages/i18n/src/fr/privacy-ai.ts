@@ -11,14 +11,4 @@ export const frPrivacyAi: { readonly [Key in keyof typeof enPrivacyAi]: Entry } 
   'privacy.ai.device.text':
     'Rien côté IA ne quitte ton téléphone. Un modèle est téléchargé une seule fois, en Wi‑Fi.',
   'privacy.ai.device.unavailable': 'Cet iPhone n’a pas assez de mémoire pour un modèle à lui.',
-  'privacy.leaves.title': 'Ce qui quitte ton téléphone',
-  'privacy.leaves.server.ask':
-    'Une question, avec les noms de tes catégories et bocaux, pour la lire',
-  'privacy.leaves.server.lines': 'Les quelques faits d’une réplique du compagnon',
-  'privacy.leaves.server.receipts': 'Une photo de ticket que ton téléphone ne sait pas lire',
-  'privacy.leaves.server.voice': 'Ta voix pendant que tu parles, pour la transformer en texte',
-  'privacy.leaves.device.none': 'Rien côté IA. Tout est calculé sur cet iPhone.',
-  'privacy.leaves.device.network':
-    'Les taux de change (seulement une date), les mises à jour et les achats passent toujours par Internet.',
-  'privacy.leaves.device.emails': 'Les tickets par e-mail sont désactivés dans ce mode.',
 };

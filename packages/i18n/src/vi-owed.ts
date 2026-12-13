@@ -17,8 +17,4 @@ export const viOwed: { readonly [Key in keyof typeof enOwed]: Entry } = {
   'owed.account.neverSent': 'Không gửi đi',
   'owed.account.movesNothing': 'Không chuyển tiền',
   'owed.account.notSet': 'Chưa có',
-
-  'owed.close.title': '{name} trả {amount} hả?',
-  'owed.close.titleNoName': 'Trả lại {amount} hả?',
-  'owed.close.yes': 'Đúng, đóng dấu đã trả',
 };

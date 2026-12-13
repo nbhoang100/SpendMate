@@ -2,14 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enCaptureLog } from '../en-capture-log';
 
 export const esCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry } = {
-  'captureLog.title': 'Llevar un registro de capturas',
-  'captureLog.off': 'Cada captura, paso a paso',
-  'captureLog.on': 'Activado desde el {date} · 14 días, solo en este móvil',
-  'captureLog.confirmOff': '¿Desactivar y borrar el registro?',
-  'captureLog.send': 'Enviar el registro',
-  'captureLog.sendNote':
-    'Incluye las palabras que envió tu banco, también nombres e importes. Tú eliges quién lo recibe.',
-  'captureLog.sendFailed': 'No se pudo enviar el registro. Inténtalo de nuevo.',
   'captureLog.tape.head': 'REGISTRO DE CAPTURAS · DESDE EL {date}',
   'captureLog.tape.events': { one: '{count} EVENTO', other: '{count} EVENTOS' },
   'captureLog.tape.empty': 'NADA CAPTURADO DESDE QUE SE ACTIVÓ',

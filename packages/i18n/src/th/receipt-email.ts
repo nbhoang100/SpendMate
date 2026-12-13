@@ -6,7 +6,6 @@ export const thReceiptEmail: { readonly [Key in keyof typeof enReceiptEmail]: En
   'receiptEmail.copy': 'คัดลอกที่อยู่',
   'receiptEmail.share': 'แชร์ที่อยู่ SpendMate ของคุณ',
   'receiptEmail.offline': 'ที่อยู่ของคุณจะแสดงเมื่อออนไลน์',
-  'receiptEmail.from': 'จาก {address}',
   'receiptEmail.deviceMode': 'ปิดอยู่ขณะที่ AI ทำงานบน iPhone เครื่องนี้',
   'receiptEmail.deviceMode.body':
     'อีเมลใบเสร็จต้องให้เซิร์ฟเวอร์ของเราอ่านเมลของคุณ จึงปิดไว้ขณะที่ SpendMate ให้ AI ทำงานบน iPhone เครื่องนี้ แชร์หรือสแกนใบเสร็จแทนได้',

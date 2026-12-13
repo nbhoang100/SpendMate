@@ -16,8 +16,4 @@ export const esOwed: { readonly [Key in keyof typeof enOwed]: Entry } = {
   'owed.account.neverSent': 'Nunca se envía',
   'owed.account.movesNothing': 'No mueve dinero',
   'owed.account.notSet': 'Sin configurar',
-
-  'owed.close.title': '¿{name} te devuelve {amount}?',
-  'owed.close.titleNoName': '¿Te devuelven {amount}?',
-  'owed.close.yes': 'Sí, sellar como pagado',
 };

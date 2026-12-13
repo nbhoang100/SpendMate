@@ -16,7 +16,6 @@ import { idIntents } from './intents';
 import { idLooks } from './looks';
 import { idMoneyIn } from './money-in';
 import { idPotsClose } from './pots-close';
-import { idPotsPlan } from './pots-plan';
 import { idPots } from './pots';
 import { idNative } from './native';
 import { idOnboarding } from './onboarding';
@@ -32,7 +31,6 @@ import { idSurfaces } from './surfaces';
 import { idWidgets } from './widgets';
 import { idToday } from './today';
 import { idTravel } from './travel';
-import { idWidgetsGuide } from './widgets-guide';
 import { idFirstCatch } from './first-catch';
 import { idCaptureLog } from './capture-log';
 import { idSettingsPages } from './settings-pages';
@@ -80,11 +78,9 @@ export const id: Catalogue = {
   ...idReceiptEmail,
   ...idTravel,
   ...idCompanions,
-  ...idWidgetsGuide,
   ...idDuo,
   ...idMoneyIn,
   ...idPotsClose,
-  ...idPotsPlan,
   ...idPots,
   ...idFirstCatch,
   ...idCaptureLog,

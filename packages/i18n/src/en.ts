@@ -26,11 +26,9 @@ import { enToday } from './en-today';
 import { enCategories } from './en-categories';
 import { enTravel } from './en-travel';
 import { enCompanions } from './en-companions';
-import { enWidgetsGuide } from './en-widgets-guide';
 import { enDuo } from './en-duo';
 import { enMoneyIn } from './en-money-in';
 import { enPotsClose } from './en-pots-close';
-import { enPotsPlan } from './en-pots-plan';
 import { enPots } from './en-pots';
 import { enFirstCatch } from './en-first-catch';
 import { enCaptureLog } from './en-capture-log';
@@ -75,11 +73,9 @@ export const en = {
   ...enReceiptEmail,
   ...enTravel,
   ...enCompanions,
-  ...enWidgetsGuide,
   ...enDuo,
   ...enMoneyIn,
   ...enPotsClose,
-  ...enPotsPlan,
   ...enPots,
   ...enFirstCatch,
   ...enCaptureLog,

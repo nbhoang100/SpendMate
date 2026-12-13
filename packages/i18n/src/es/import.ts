@@ -3,7 +3,6 @@ import type { enImport } from '../en-import';
 
 export const esImport: { readonly [Key in keyof typeof enImport]: Entry } = {
   'import.row.title': 'Trae tu historial',
-  'import.row.sub': 'Desde Money Lover, MISA o MoMo',
   'import.cancel': 'Cancelar',
   'import.back': 'Atrás',
   'import.app.moneyLover': 'Money Lover',

@@ -36,7 +36,6 @@ export const esAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'privacy.ai.device.title': 'Solo en este teléfono',
   'privacy.ai.device.unavailable':
     'En Android, SpendMate no tiene un modelo que funcione en el teléfono.',
-  'privacy.leaves.device.none': 'Nada de IA. Todo se calcula en este teléfono.',
   'receiptEmail.deviceMode': 'Desactivado mientras la IA siga en este teléfono',
   'receiptEmail.deviceMode.body':
     'El correo de recibos necesita que nuestro servidor lea tu correo, así que está desactivado mientras SpendMate mantenga la IA en este teléfono. Escanea el ticket en su lugar.',
@@ -63,16 +62,6 @@ export const esAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   // Android has no model to keep on the phone, so the step's card does not offer that.
   'capture.alerts.actionAdd': 'Permitir acceso a notificaciones',
   'capture.alerts.actionOpen': 'Ajustes de acceso a notificaciones',
-
-  'widgetsGuide.title': 'Widgets y recuadros',
-  'widgetsGuide.home.title': 'Widgets para la pantalla de inicio',
-  'widgetsGuide.home.largeWhat':
-    'Lo que queda, los gastos más nuevos de hoy, y Escanear QR y Añadir rápido.',
-  'widgetsGuide.home.step1': 'Mantén pulsado un espacio vacío de la pantalla de inicio.',
-  'widgetsGuide.home.step2': 'Toca Widgets y busca 6pm.',
-  'widgetsGuide.home.step3':
-    'Mantén pulsado Puedes gastar hoy o Hoy y arrástralo a su sitio. Ensancha Puedes gastar hoy para tener Escanear QR y Añadir rápido.',
-  // Settings pages: the receipts read and the money kept on this phone.
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
   'notify.quiet.soft':

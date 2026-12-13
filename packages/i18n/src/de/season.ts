@@ -9,14 +9,6 @@ export const deSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.envelope.seollal': 'Neujahrsgeld',
   'season.envelope.chunjie': 'Rote Umschläge',
 
-  'season.card.title': 'Ein Spartopf für {festival}?',
-  'season.card.sub': {
-    one: '{festival} ist in einer Woche. Füll ihn an jedem Zahltag ein bisschen.',
-    other: '{festival} ist in {count} Wochen. Füll ihn an jedem Zahltag ein bisschen.',
-  },
-  'season.card.open': 'Einrichten',
-  'season.card.later': 'Nicht jetzt',
-
   'season.offer.later': 'Später',
   'season.offer.title': 'Ein Spartopf für {festival}',
   'season.offer.kicker': {
@@ -32,16 +24,4 @@ export const deSeason: { readonly [Key in keyof typeof enSeason]: Entry } = {
   'season.offer.none': 'Keine',
   'season.offer.daily': 'Jeden Tag bis {festival}',
   'season.offer.start': 'Spartopf für {festival} starten',
-
-  'season.bonus.title': 'Dein Bonus für {festival}?',
-  'season.bonus.slipJar': 'Spartopf {festival}',
-  'season.bonus.jarFull': 'Spartopf {festival} · voll',
-  'season.bonus.jarIn': 'Spartopf {festival} · +{amount}',
-  'season.bonus.today': 'HEUTE',
-  'season.bonus.payday': '{date} · ZAHLTAG',
-  'season.bonus.spread': '{amount} verteilt · +{daily} pro Tag bis {date}',
-  'season.bonus.allIn': 'Alles kommt in den Spartopf',
-  'season.bonus.yes': 'Ja, so aufteilen',
-  'season.bonus.yesAll': 'Ja, in den Spartopf',
-  'season.bonus.save': 'Lieber {amount} sparen',
 };

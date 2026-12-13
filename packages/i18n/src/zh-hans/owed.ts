@@ -16,8 +16,4 @@ export const zhHansOwed: { readonly [Key in keyof typeof enOwed]: Entry } = {
   'owed.account.neverSent': '从不上传',
   'owed.account.movesNothing': '不动用资金',
   'owed.account.notSet': '未设置',
-
-  'owed.close.title': '{name}还你 {amount}？',
-  'owed.close.titleNoName': '还你 {amount}？',
-  'owed.close.yes': '是，盖章已付',
 };

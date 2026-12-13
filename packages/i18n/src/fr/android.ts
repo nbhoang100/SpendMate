@@ -35,7 +35,6 @@ export const frAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'privacy.ai.device.title': 'Uniquement sur ce téléphone',
   'privacy.ai.device.unavailable':
     'Sur Android, SpendMate n’a pas de modèle qui tourne sur le téléphone.',
-  'privacy.leaves.device.none': 'Rien côté IA. Tout est calculé sur ce téléphone.',
   'receiptEmail.deviceMode': 'Désactivé tant que l’IA reste sur ce téléphone',
   'receiptEmail.deviceMode.body':
     'Les tickets par e-mail ont besoin de notre serveur pour lire tes messages, donc c’est désactivé tant que SpendMate garde l’IA sur ce téléphone. Scanne plutôt le ticket.',
@@ -62,16 +61,6 @@ export const frAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   // Android has no model to keep on the phone, so the step's card does not offer that.
   'capture.alerts.actionAdd': 'Autoriser l’accès aux notifications',
   'capture.alerts.actionOpen': 'Réglages d’accès aux notifications',
-
-  'widgetsGuide.title': 'Widgets et blocs',
-  'widgetsGuide.home.title': 'Widgets pour l’écran d’accueil',
-  'widgetsGuide.home.largeWhat':
-    'Ce qui reste, les dépenses les plus récentes du jour, avec Scanner QR et Ajout rapide.',
-  'widgetsGuide.home.step1': 'Maintiens un espace vide de l’écran d’accueil.',
-  'widgetsGuide.home.step2': 'Touche Widgets, puis cherche 6pm.',
-  'widgetsGuide.home.step3':
-    'Maintiens À dépenser aujourd’hui ou Aujourd’hui et fais-le glisser à sa place. Élargis À dépenser aujourd’hui pour avoir Scanner QR et Ajout rapide.',
-  // Settings pages: the receipts read and the money kept on this phone.
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
   'notify.quiet.soft':

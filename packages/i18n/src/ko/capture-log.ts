@@ -2,14 +2,6 @@ import type { Entry } from '../catalogue-types';
 import type { enCaptureLog } from '../en-capture-log';
 
 export const koCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry } = {
-  'captureLog.title': '캐치 기록 남기기',
-  'captureLog.off': '잡은 내역을 하나하나 단계별로',
-  'captureLog.on': '{date}부터 켜짐 · 14일, 이 휴대폰에만',
-  'captureLog.confirmOff': '끄고 기록을 지울까요?',
-  'captureLog.send': '기록 보내기',
-  'captureLog.sendNote':
-    '은행이 보낸 문구가 그대로 담겨 있어요. 이름과 금액도요. 받을 사람은 직접 고르세요.',
-  'captureLog.sendFailed': '기록을 보내지 못했어요. 다시 해 보세요.',
   'captureLog.tape.head': '캐치 기록 · {date}부터',
   'captureLog.tape.events': { one: '{count}건', other: '{count}건' },
   'captureLog.tape.empty': '켠 뒤로 잡은 내역 없음',

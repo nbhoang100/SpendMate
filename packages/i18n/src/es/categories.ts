@@ -2,38 +2,7 @@ import type { Entry } from '../catalogue-types';
 import type { enCategories } from '../en-categories';
 
 export const esCategories: { readonly [Key in keyof typeof enCategories]: Entry } = {
-  'categories.title': 'Categorías',
-  'categories.intro': 'Adivino la categoría por el comercio. Corrígela una vez y me acordaré.',
-  'categories.yours': 'Tus categorías',
-  'categories.count': { one: '{count} categoría', other: '{count} categorías' },
-  'categories.tally': {
-    one: '{count} este mes · {amount}',
-    other: '{count} este mes · {amount}',
-  },
-  'categories.tallyNone': 'Nada este mes todavía',
-  'categories.notDaily': 'Fuera del día',
-  'categories.new': 'Nueva categoría',
-  'categories.learned': 'Aprendido de ti',
-  'categories.rulesCount': { one: '{count} regla', other: '{count} reglas' },
-  'categories.rule.learned': {
-    one: 'Aprendido de {count} vez',
-    other: 'Aprendido de {count} veces',
-  },
-  'categories.rule.set': 'Lo pusiste tú',
-  'categories.rule.remove': 'Olvidar {merchant}',
-  'categories.noRules': 'Aún no he aprendido nada.',
-  'categories.rulesNote':
-    'Cuando cambias una categoría, te pregunto si debo hacer lo mismo la próxima vez.',
-  'categories.edit.title': 'Editar categoría',
-  'categories.edit.cancel': 'Cancelar',
-  'categories.edit.save': 'Guardar',
-  'categories.edit.placeholder': 'Ponle nombre',
-  'categories.edit.icon': 'Icono',
-  'categories.edit.iconCount': '{free} gratis · {more} con Max',
   'categories.edit.colour': 'Color',
-  'categories.edit.daily': 'Cuenta en tu número del día',
-  'categories.edit.dailySub': 'Desactívalo para gastos que te reembolsan, como los del trabajo.',
-  'categories.edit.delete': 'Eliminar · sus gastos pasan a {name}',
   'categories.edit.locked': 'Incluido en SpendMate Max',
   'categories.pack.free': 'Gratis · {count}',
   'categories.pack.max': 'MAX',
@@ -47,9 +16,4 @@ export const esCategories: { readonly [Key in keyof typeof enCategories]: Entry 
   'categories.pack.people': 'Gente y mascotas',
   'categories.pack.money': 'Dinero, regalos y Tết',
   'categories.other': 'Otros',
-  'categories.delete': 'Eliminar',
-  'categories.moved': { one: '{count} movido a {name}', other: '{count} movidos a {name}' },
-  'categories.moveUp': 'Subir',
-  'categories.moveDown': 'Bajar',
-  'categories.dragHint': 'Mantén pulsado y arrastra para ordenar',
 };

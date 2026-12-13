@@ -33,7 +33,6 @@ export const deAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'privacy.ai.device.title': 'Nur auf diesem Handy',
   'privacy.ai.device.unavailable':
     'Auf Android hat SpendMate kein Modell, das auf dem Handy läuft.',
-  'privacy.leaves.device.none': 'Nichts für die KI. Alles wird auf diesem Handy berechnet.',
   'receiptEmail.deviceMode': 'Aus, solange die KI auf diesem Handy bleibt',
   'receiptEmail.deviceMode.body':
     'Für Beleg-E-Mails muss unser Server deine Mails lesen. Darum sind sie aus, solange SpendMate die KI auf diesem Handy hält. Scann stattdessen den Beleg.',
@@ -60,16 +59,6 @@ export const deAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   // Android has no model to keep on the phone, so the step's card does not offer that.
   'capture.alerts.actionAdd': 'Benachrichtigungszugriff erlauben',
   'capture.alerts.actionOpen': 'Einstellungen für Benachrichtigungszugriff',
-
-  'widgetsGuide.title': 'Widgets & Kacheln',
-  'widgetsGuide.home.title': 'Widgets auf dem Startbildschirm',
-  'widgetsGuide.home.largeWhat':
-    'Was übrig ist, die neuesten Ausgaben von heute, dazu „QR scannen“ und „Schnell erfassen“.',
-  'widgetsGuide.home.step1': 'Halte eine freie Stelle auf dem Startbildschirm gedrückt.',
-  'widgetsGuide.home.step2': 'Tippe auf „Widgets“ und such nach 6pm.',
-  'widgetsGuide.home.step3':
-    'Halte „Heute verfügbar“ oder „Heute“ gedrückt und zieh es an seinen Platz. Zieh „Heute verfügbar“ breiter für „QR scannen“ und „Schnell erfassen“.',
-  // Settings pages: the receipts read and the money kept on this phone.
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
   'notify.quiet.soft':

@@ -16,7 +16,6 @@ import { deIntents } from './intents';
 import { deLooks } from './looks';
 import { deMoneyIn } from './money-in';
 import { dePotsClose } from './pots-close';
-import { dePotsPlan } from './pots-plan';
 import { dePots } from './pots';
 import { deNative } from './native';
 import { deOnboarding } from './onboarding';
@@ -32,7 +31,6 @@ import { deSurfaces } from './surfaces';
 import { deWidgets } from './widgets';
 import { deToday } from './today';
 import { deTravel } from './travel';
-import { deWidgetsGuide } from './widgets-guide';
 import { deFirstCatch } from './first-catch';
 import { deCaptureLog } from './capture-log';
 import { deSettingsPages } from './settings-pages';
@@ -80,11 +78,9 @@ export const de: Catalogue = {
   ...deReceiptEmail,
   ...deTravel,
   ...deCompanions,
-  ...deWidgetsGuide,
   ...deDuo,
   ...deMoneyIn,
   ...dePotsClose,
-  ...dePotsPlan,
   ...dePots,
   ...deFirstCatch,
   ...deCaptureLog,

@@ -5,22 +5,6 @@
  * sender, and Paid thank you names only the client it thanks.
  */
 export const enShareCardsIncome = {
-  'shareCards.covered.kicker': '{month} · paid when it comes',
-  'shareCards.covered.title': '{landed} {covered}',
-  'shareCards.covered.oneJob': 'One job landed.',
-  'shareCards.covered.jobs': { one: '{count} job landed.', other: '{count} jobs landed.' },
-  'shareCards.covered.once': 'Money landed once.',
-  'shareCards.covered.times': {
-    one: 'Money landed {count} time.',
-    other: 'Money landed {count} times.',
-  },
-  'shareCards.covered.days': { one: '{count} day covered.', other: '{count} days covered.' },
-  'shareCards.covered.toEnd': 'to the end of the month',
-  'shareCards.covered.inHandLabel': 'in hand',
-  'shareCards.covered.landings': 'Landings',
-  'shareCards.covered.quiet': 'Quiet days since',
-  'shareCards.covered.inHand': 'In hand',
-
   'shareCards.fifth.kickerWeekly': '{month} · paid every {weekday}',
   'shareCards.fifth.kickerFortnight': '{month} · paid every two weeks',
   'shareCards.fifth.titleWeekly': 'Five {weekday}s. I kept the fifth.',
@@ -43,13 +27,6 @@ export const enShareCardsIncome = {
   'shareCards.shop.transfers': 'Transfers caught',
   'shareCards.shop.regulars': 'Regulars',
   'shareCards.shop.kept': 'Kept',
-
-  'shareCards.thanks.kicker': '{date} · from {name}',
-  'shareCards.thanks.title': 'Paid in full. Thank you, {name}.',
-  'shareCards.thanks.titleNoName': 'Paid in full. Thank you.',
-  'shareCards.thanks.asked': 'Asked {date}',
-  'shareCards.thanks.landed': 'Landed {date} · {time}',
-  'shareCards.thanks.paid': 'Paid',
 
   'companion.coveredCard.soft': '{count} quiet days, and you’re fine.',
   'companion.coveredCard.cheeky': '{count} quiet days. Still fine.',

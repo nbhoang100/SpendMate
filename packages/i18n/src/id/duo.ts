@@ -10,10 +10,6 @@ export const idDuo: { readonly [Key in keyof typeof enDuo]: Entry } = {
   'duo.day.ofLine': 'dari {line} hari itu',
   'duo.day.previous': 'Hari sebelumnya',
   'duo.day.next': 'Hari berikutnya',
-  'duo.close.kept': 'Disimpan hari ini',
-  'duo.close.ofLine': 'dari {line} hari ini · {left} masih milikmu',
-  'duo.close.foldLater': 'Putuskan satu per satu, lalu lipat ponselnya untuk tutup hari.',
-  'duo.close.foldNow': 'Lipat ponselnya untuk tutup hari.',
   'duo.market.title': 'Di kasir',
   'duo.market.left': 'Sisa hari ini',
   'duo.market.add': 'Tambah',
@@ -24,7 +20,8 @@ export const idDuo: { readonly [Key in keyof typeof enDuo]: Entry } = {
   'duo.scan.to': 'ke {payee}',
   'duo.scan.paid': 'Dibayar',
   'duo.drop.title': 'Taruh baris transaksi bank di sini',
-  'duo.drop.sub': 'SpendMate membaca nama toko dan jumlahnya, lalu memasukkannya ke kategori yang tepat.',
+  'duo.drop.sub':
+    'SpendMate membaca nama toko dan jumlahnya, lalu memasukkannya ke kategori yang tepat.',
   'duo.drop.caught': '{merchant} · {amount} tertangkap. Menunggu tutup hari.',
   'duo.drop.unread': 'Tidak ada jumlah di baris itu.',
 };
