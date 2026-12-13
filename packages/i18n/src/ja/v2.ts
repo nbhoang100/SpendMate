@@ -19,6 +19,7 @@ export const jaV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.look': '外観',
   'v2.settings.lookSub': 'ライト / ダークモード',
   'v2.settings.lookHint': 'SpendMateのライトまたはダークを選択してください。',
+  'v2.settings.dayNightToggle': 'ライト／ダーク表示を切り替え',
   'v2.settings.lightSub': '暖かいクリーム色で昼間も読みやすい',
   'v2.settings.darkSub': '深いブラウンで夜目にやさしい',
   'v2.settings.yourName': 'あなたの名前',

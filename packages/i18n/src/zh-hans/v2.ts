@@ -19,6 +19,7 @@ export const zhHansV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.look': '外观',
   'v2.settings.lookSub': '浅色 / 深色模式',
   'v2.settings.lookHint': '为 SpendMate 选择浅色或深色。',
+  'v2.settings.dayNightToggle': '切换浅色 / 深色外观',
   'v2.settings.lightSub': '暖奶油色，白天易读',
   'v2.settings.darkSub': '深棕色，夜间护眼',
   'v2.settings.yourName': '你的名字',

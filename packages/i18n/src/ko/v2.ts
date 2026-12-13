@@ -19,6 +19,7 @@ export const koV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.look': '화면',
   'v2.settings.lookSub': '라이트 / 다크 모드',
   'v2.settings.lookHint': 'SpendMate의 라이트 또는 다크를 선택하세요.',
+  'v2.settings.dayNightToggle': '라이트/다크 모드 전환',
   'v2.settings.lightSub': '따뜻한 크림색, 낮에 읽기 쉬움',
   'v2.settings.darkSub': '짙은 갈색, 밤에 눈에 편안함',
   'v2.settings.yourName': '당신의 이름',

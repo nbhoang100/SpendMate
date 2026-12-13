@@ -71,27 +71,22 @@ import {
   LanguagePanel,
   PrivacyPanel,
   QrBanksPanel,
+  ThemesPanel,
   UtilitiesPanel,
   WidgetPanel,
 } from './settings-v2-panels';
 import { CategorySheet, type CategorySheetMode } from './settings-v2-category-sheet';
-import {
-  CurrencySheet,
-  DeleteSheet,
-  ExportSheet,
-  NameSheet,
-  ThemeSheet,
-} from './settings-v2-sheets';
+import { CurrencySheet, DeleteSheet, ExportSheet, NameSheet } from './settings-v2-sheets';
 
-type SettingsSheet = 'name' | 'currency' | 'theme' | 'delete' | 'export' | null;
+type SettingsSheet = 'name' | 'currency' | 'delete' | 'export' | null;
 /** Panels Settings itself can push; only the request type may arrive from a link. */
-type InternalSettingsPanel = SettingsPanelRequest | 'backup';
+type InternalSettingsPanel = SettingsPanelRequest | 'backup' | 'themes';
 
 /**
  * Settings, Big Update V2: the five numbered groups of the item 5 sketch on the warm
  * cream / dark brown palette, with the Pro banner on top and the cat footer below.
  * The screens inside (categories, language, privacy) slide in as panels;
- * the small choices (name, currency, theme, delete, export, add/edit category)
+ * the small choices (name, currency, delete, export, add/edit category)
  * open as bottom sheets. Everything is Vietnamese, as the sketch is.
  */
 export function SettingsContent({
@@ -554,7 +549,7 @@ export function SettingsContent({
             icon="widgets"
             label={t('settings.group.spendmateUtilities')}
             sub={t('v2.settings.utilitiesRowSub')}
-            chip={t('v2.settings.countItems', { count: homeCurrency.code === 'VND' ? 7 : 6 })}
+            chip={t('v2.settings.countItems', { count: homeCurrency.code === 'VND' ? 8 : 7 })}
             onPress={() => pushPanel('utilities')}
           />
         </V2Group>
@@ -678,9 +673,19 @@ export function SettingsContent({
                 onBack={popPanel}
                 onOpenQrBanks={() => pushPanel('qrBanks')}
                 onOpenWidget={() => pushPanel('widget')}
-                onOpenTheme={() => setSheet('theme')}
+                onOpenThemes={() => pushPanel('themes')}
+                onToggleDark={(next) => setHomeDark(next)}
                 onOpenCurrency={() => setSheet('currency')}
                 onOpenBackup={() => pushPanel('backup')}
+              />
+            );
+          case 'themes':
+            return (
+              <ThemesPanel
+                key={key}
+                pal={pal}
+                onBack={popPanel}
+                onPick={(theme) => toast(t('v2.settings.themeComing', { name: t(theme.nameKey) }))}
               />
             );
           case 'widget':
@@ -702,13 +707,6 @@ export function SettingsContent({
       ) : null}
       {sheet === 'currency' ? (
         <CurrencySheet {...sheetProps} onClose={() => setSheet(null)} />
-      ) : null}
-      {sheet === 'theme' ? (
-        <ThemeSheet
-          {...sheetProps}
-          onClose={() => setSheet(null)}
-          onPickDark={(next) => setHomeDark(next)}
-        />
       ) : null}
       {sheet === 'delete' ? (
         <DeleteSheet

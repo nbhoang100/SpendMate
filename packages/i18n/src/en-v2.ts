@@ -23,6 +23,7 @@ export const enV2 = {
   'v2.settings.look': 'Appearance',
   'v2.settings.lookSub': 'Light / dark mode',
   'v2.settings.lookHint': 'Choose light or dark for SpendMate.',
+  'v2.settings.dayNightToggle': 'Switch light / dark appearance',
   'v2.settings.lightSub': 'Warm cream, easy to read by day',
   'v2.settings.darkSub': 'Deep brown, gentle on the eyes at night',
   'v2.settings.yourName': 'Your name',

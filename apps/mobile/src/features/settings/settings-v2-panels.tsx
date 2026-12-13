@@ -60,12 +60,16 @@ import {
 } from '../lock/app-lock';
 import { PinPad } from '../lock/app-lock-gate';
 import { SheetShell } from './settings-v2-sheets';
+import { DayNightToggle } from './day-night-toggle';
 import {
   QR_BANK_IDS,
   V2_LANGUAGE_CHOICES,
+  V2_THEME_PREVIEWS,
   type SettingsCategoryCell,
   type V2LanguageChoice,
+  type V2ThemePreview,
 } from './settings-v2-model';
+import { ThemePreviewCard } from './settings-v2-theme-card';
 import { CategoryCell, V2Chip, V2IconBadge, V2Row } from './settings-v2-parts';
 
 /** The sketch's panel motion, shared by every sub-screen: the panel rises from below in
@@ -1208,13 +1212,68 @@ export function QrBanksPanel({
   );
 }
 
+
+/** "Tuỳ chọn theme": the ten previews in two columns, all "Đang cập nhật". */
+export function ThemesPanel({
+  pal,
+  onBack,
+  onPick,
+}: {
+  readonly pal: V2Pal;
+  readonly onBack: () => void;
+  readonly onPick: (theme: V2ThemePreview) => void;
+}) {
+  const { t } = useI18n();
+  const { sheetBottom } = useDesignInsets();
+  return (
+    <PanelContainer pal={pal}>
+      <PanelHeader
+        pal={pal}
+        title={t('v2.settings.themeOptions')}
+        sub={t('v2.settings.themeCountComing', { count: 10 })}
+        chip="10"
+        onBack={onBack}
+      />
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{
+          paddingHorizontal: 18,
+          paddingTop: 4,
+          paddingBottom: sheetBottom,
+        }}
+      >
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+          {V2_THEME_PREVIEWS.map((theme) => (
+            <View key={theme.id} style={{ width: '48%', flexGrow: 1 }}>
+              <ThemePreviewCard pal={pal} theme={theme} onPress={() => onPick(theme)} />
+            </View>
+          ))}
+        </View>
+        <Text
+          style={{
+            ...body(12.5),
+            color: pal.ink3,
+            textAlign: 'center',
+            lineHeight: 19,
+            marginTop: 16,
+            marginHorizontal: 4,
+          }}
+        >
+          {t('v2.settings.themesComingNote', { count: 10 })}
+        </Text>
+      </ScrollView>
+    </PanelContainer>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Tiện ích SpendMate: the utilities in one place. */
 /* ------------------------------------------------------------------ */
 
 /**
- * "Tiện ích SpendMate": QR thanh toán, Tài khoản nhận tiền, Giao diện,
- * Đơn vị tiền, Cài đặt widget, Sao lưu. The receiving-account row moved here from
+ * "Tiện ích SpendMate": QR thanh toán, Tài khoản nhận tiền, Giao diện (the
+ * day/night toggle switches at once), Tuỳ chọn theme as its own row, Đơn vị tiền,
+ * Cài đặt widget, Sao lưu. The receiving-account row moved here from
  * the old Settings (6.0.7 stage 11) so the sheet stays reachable; the calendar
  * coming-soon stub went with the other stubs.
  */
@@ -1224,7 +1283,8 @@ export function UtilitiesPanel({
   onBack,
   onOpenQrBanks,
   onOpenWidget,
-  onOpenTheme,
+  onOpenThemes,
+  onToggleDark,
   onOpenCurrency,
   onOpenBackup,
 }: {
@@ -1233,7 +1293,8 @@ export function UtilitiesPanel({
   readonly onBack: () => void;
   readonly onOpenQrBanks: () => void;
   readonly onOpenWidget: () => void;
-  readonly onOpenTheme: () => void;
+  readonly onOpenThemes: () => void;
+  readonly onToggleDark: (next: boolean) => void;
   readonly onOpenCurrency: () => void;
   readonly onOpenBackup: () => void;
 }) {
@@ -1355,7 +1416,7 @@ export function UtilitiesPanel({
           title={t('v2.settings.utilitiesTitle')}
           sub={t('v2.settings.utilitiesSubtitle')}
           chip={t('v2.settings.countItems', {
-            count: (showReceiving ? 7 : 6) + (appLock.on ? 1 : 0),
+            count: (showReceiving ? 8 : 7) + (appLock.on ? 1 : 0),
           })}
           onBack={onBack}
         />
@@ -1408,9 +1469,25 @@ export function UtilitiesPanel({
               tone="purple"
               icon={dark ? 'bedtime' : 'flare'}
               label={t('v2.settings.look')}
-              sub={t('v2.settings.lookSub')}
-              chip={dark ? t('looks.variant.basic.2') : t('looks.variant.basic.1')}
-              onPress={onOpenTheme}
+              sub={dark ? t('v2.settings.darkSub') : t('v2.settings.lightSub')}
+              chevron={false}
+              trailing={
+                <DayNightToggle
+                  dark={dark}
+                  label={t('v2.settings.dayNightToggle')}
+                  onToggle={onToggleDark}
+                />
+              }
+            />
+            <V2Row
+              pal={pal}
+              dark={dark}
+              tone="pink"
+              icon="palette"
+              label={t('v2.settings.themeOptions')}
+              sub={t('v2.settings.themeStyles', { count: 10 })}
+              chip="10"
+              onPress={onOpenThemes}
             />
             <V2Row
               pal={pal}

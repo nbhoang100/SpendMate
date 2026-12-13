@@ -87,6 +87,7 @@ export function V2Cat({
   openEyes = false,
   smile = false,
   crowned = false,
+  waving = false,
 }: {
   readonly width: number;
   readonly burstKey?: number;
@@ -96,6 +97,9 @@ export function V2Cat({
   readonly smile?: boolean;
   /** The gold crown with pink/teal/purple gems, worn tilted (the Pro banner cat). */
   readonly crowned?: boolean;
+  /** Right paw raised and waving, big open smile (the report cat); the left paw
+   * stays on the coin. */
+  readonly waving?: boolean;
 }) {
   const { t } = useI18n();
   const reduce = useReducedMotion();
@@ -122,6 +126,27 @@ export function V2Cat({
   const style = useAnimatedStyle(() => ({
     transform: [{ translateY: bob.value + jump.value }],
   }));
+  // The waving paw swings from the shoulder (90, 102 in the 128-wide drawing).
+  const wave = useSharedValue(0);
+  useEffect(() => {
+    if (!waving || reduce) return;
+    wave.value = withRepeat(
+      withSequence(
+        withTiming(-0.3, { duration: 340, easing: Easing.inOut(Easing.ease) }),
+        withTiming(0.16, { duration: 340, easing: Easing.inOut(Easing.ease) }),
+      ),
+      -1,
+      true,
+    );
+    return () => cancelAnimation(wave);
+  }, [reduce, wave, waving]);
+  const waveTransform = useDerivedValue(() => [
+    { translateX: 90 },
+    { translateY: 102 },
+    { rotate: wave.value },
+    { translateX: -90 },
+    { translateY: -102 },
+  ]);
   const height = (width * 158) / 128;
   const font = matchFont({ fontFamily: 'System', fontSize: 17, fontWeight: '900' });
   return (
@@ -168,7 +193,12 @@ export function V2Cat({
             />
           )}
           <Path path={pathOf('M59 63 h10 l-5 6 Z')} color="#e86a7a" />
-          {smile ? (
+          {waving ? (
+            <>
+              <Path path={pathOf('M54 69 Q64 85 74 69 Q64 76 54 69 Z')} color="#8a3b2e" />
+              <Oval x={59} y={74.5} width={10} height={5.5} color="#f2789f" />
+            </>
+          ) : smile ? (
             <Path
               path={pathOf('M57 70 Q64 77 71 70')}
               color="#8a5a12"
@@ -199,7 +229,24 @@ export function V2Cat({
           <Circle cx={64} cy={116} r={15} color="#f2b705" style="stroke" strokeWidth={2} />
           <SkiaText x={58} y={122} text="đ" font={font} color="#a86e00" />
           <Oval x={31} y={96} width={22} height={32} color="#ffd166" />
-          <Oval x={75} y={96} width={22} height={32} color="#ffd166" />
+          {waving ? (
+            <Group transform={waveTransform}>
+              <Path
+                path={pathOf('M90 104 Q104 90 106 66')}
+                color="#ffd166"
+                style="stroke"
+                strokeWidth={13}
+                strokeCap="round"
+              />
+              <Circle cx={107} cy={58} r={11.5} color="#ffd166" />
+              <Oval x={102.5} y={56.5} width={9} height={7.5} color="#ffb3a7" />
+              <Oval x={98.6} y={49} width={4} height={5.4} color="#ffb3a7" />
+              <Oval x={105} y={46.8} width={4} height={5.4} color="#ffb3a7" />
+              <Oval x={111.4} y={49} width={4} height={5.4} color="#ffb3a7" />
+            </Group>
+          ) : (
+            <Oval x={75} y={96} width={22} height={32} color="#ffd166" />
+          )}
           {crowned ? (
             <Group
               transform={[

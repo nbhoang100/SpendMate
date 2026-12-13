@@ -21,6 +21,7 @@ export const viV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.look': 'Giao diện',
   'v2.settings.lookSub': 'Chế độ sáng / tối',
   'v2.settings.lookHint': 'Chọn chế độ sáng hoặc tối cho SpendMate.',
+  'v2.settings.dayNightToggle': 'Chuyển giao diện sáng / tối',
   'v2.settings.lightSub': 'Nền kem ấm, dễ đọc ban ngày',
   'v2.settings.darkSub': 'Nền nâu đậm, dịu mắt ban đêm',
   'v2.settings.yourName': 'Tên của bạn',

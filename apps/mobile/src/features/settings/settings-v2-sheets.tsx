@@ -315,68 +315,6 @@ export function CurrencySheet({
   );
 }
 
-/** "Giao diện": Sáng / Tối apply at once. The ten theme previews were a coming-soon
- * stub and went with the other stubs (6.0.7 stage 11); looks themselves are stage 18. */
-export function ThemeSheet({
-  pal,
-  dark,
-  bottomPadding,
-  onClose,
-  onPickDark,
-}: {
-  readonly pal: V2Pal;
-  readonly dark: boolean;
-  readonly bottomPadding: number;
-  readonly onClose: () => void;
-  readonly onPickDark: (next: boolean) => void;
-}) {
-  const { t } = useI18n();
-  return (
-    <SheetShell pal={pal} dark={dark} bottomPadding={bottomPadding} onClose={onClose}>
-      <SheetHead pal={pal} title={t('v2.settings.look')} onClose={onClose} />
-      <SheetHint pal={pal} text={t('v2.settings.lookHint')} />
-      <SheetChoiceRow
-        pal={pal}
-        dark={dark}
-        tone="amber"
-        icon="flare"
-        title={t('looks.variant.basic.1')}
-        sub={t('v2.settings.lightSub')}
-        selected={!dark}
-        onPress={() => onPickDark(false)}
-      />
-      <SheetChoiceRow
-        pal={pal}
-        dark={dark}
-        tone="purple"
-        icon="bedtime"
-        title={t('looks.variant.basic.2')}
-        sub={t('v2.settings.darkSub')}
-        selected={dark}
-        onPress={() => onPickDark(true)}
-      />
-      <View style={{ marginTop: 16 }}>
-        <PressScale
-          scaleTo={0.97}
-          accessibilityRole="button"
-          onPress={onClose}
-          style={{
-            height: 50,
-            borderRadius: 16,
-            backgroundColor: pal.surface3,
-            borderWidth: 1.5,
-            borderColor: pal.line,
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <Text style={{ ...body(15, 800), color: pal.ink }}>{t('v2.common.cancel')}</Text>
-        </PressScale>
-      </View>
-    </SheetShell>
-  );
-}
-
 /** "Xoá toàn bộ dữ liệu?": the confirm sheet; Hủy on the left, red Xoá on the right. */
 export function DeleteSheet({
   pal,

@@ -19,6 +19,7 @@ export const thV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.look': 'รูปลักษณ์',
   'v2.settings.lookSub': 'โหมดสว่าง / มืด',
   'v2.settings.lookHint': 'เลือกโหมดสว่างหรือมืดสำหรับ SpendMate',
+  'v2.settings.dayNightToggle': 'สลับโหมดสว่าง / มืด',
   'v2.settings.lightSub': 'พื้นครีมอุ่น อ่านง่ายตอนกลางวัน',
   'v2.settings.darkSub': 'พื้นน้ำตาลเข้ม ถนอมสายตาตอนกลางคืน',
   'v2.settings.yourName': 'ชื่อของคุณ',

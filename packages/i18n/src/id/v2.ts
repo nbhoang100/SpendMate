@@ -19,6 +19,7 @@ export const idV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.look': 'Tampilan',
   'v2.settings.lookSub': 'Mode terang / gelap',
   'v2.settings.lookHint': 'Pilih terang atau gelap untuk SpendMate.',
+  'v2.settings.dayNightToggle': 'Ganti tampilan terang / gelap',
   'v2.settings.lightSub': 'Krem hangat, mudah dibaca di siang hari',
   'v2.settings.darkSub': 'Cokelat pekat, lembut di mata saat malam',
   'v2.settings.yourName': 'Nama kamu',

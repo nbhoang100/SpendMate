@@ -21,6 +21,7 @@ export const deV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.look': 'Darstellung',
   'v2.settings.lookSub': 'Heller / dunkler Modus',
   'v2.settings.lookHint': 'Wähle hell oder dunkel für SpendMate.',
+  'v2.settings.dayNightToggle': 'Helle / dunkle Darstellung umschalten',
   'v2.settings.lightSub': 'Warmes Creme, tagsüber gut lesbar',
   'v2.settings.darkSub': 'Tiefes Braun, nachts augenschonend',
   'v2.settings.yourName': 'Dein Name',

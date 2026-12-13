@@ -24,8 +24,7 @@ import { body } from '../../ui/type/fonts';
 import { shareCsv } from '../export/share-csv';
 import { useHomePageScroll } from '../home/home-scroll';
 import { displayCategoryName, resolveV2CategoriesWithExtras } from '../today/home-v2-model';
-import { v2Pal, type V2Pal } from '../today/spendmate-v2-ui';
-import { ReportPig } from './report-pig';
+import { HeartBurst, V2Cat, v2Pal, type V2Pal } from '../today/spendmate-v2-ui';
 import { CategoryDetail, LimitSheet, MonthPickerSheet } from './report-v2-sheets';
 import {
   CategoryCard,
@@ -84,6 +83,7 @@ export function ReportV2({
   const [monthPickerOpen, setMonthPickerOpen] = useState(false);
   const [detailId, setDetailId] = useState<string | null>(null);
   const [limitId, setLimitId] = useState<string | null>(null);
+  const [burstKey, setBurstKey] = useState(0);
 
   const year = Number(monthKey.slice(0, 4));
   const fromMonth = [shiftMonthKey(monthKey, -5), `${year}-01`].sort()[0] as string;
@@ -280,7 +280,19 @@ export function ReportV2({
                     }}
                   />
                   <View style={{ flex: 1, alignItems: 'center', justifyContent: 'flex-end' }}>
-                    <ReportPig width={128} />
+                    <PressScale
+                      scaleTo={0.96}
+                      accessibilityRole="button"
+                      accessibilityLabel={t('v2.common.catLabel')}
+                      onPress={() => {
+                        haptics.tap();
+                        setBurstKey((value) => value + 1);
+                      }}
+                      style={{ minWidth: 44, minHeight: 44, alignItems: 'center' }}
+                    >
+                      <V2Cat width={128} burstKey={burstKey} openEyes smile waving />
+                      <HeartBurst burstKey={burstKey} />
+                    </PressScale>
                   </View>
                 </View>
                 <View
