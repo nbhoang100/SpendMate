@@ -1,13 +1,20 @@
 import {
+  alertSenderOf,
+  inboxItemSchema,
   inboxItemToNewSpend,
   likelyCategoriesAt,
   sightingOfInboxItem,
+  type InboxItem,
+  type InboxKept,
+  type InboxPaid,
   type InboxSpend,
+  type InboxTest,
   type SecondReadOutcome,
   type SightingChannel,
 } from '@6pm/domain';
 import type { Language } from '@6pm/i18n';
 
+import { billPayments } from './bill-payments';
 import { noteReceiptRead } from './first-catch';
 import { namedBefore } from './named-before';
 import type { moneyActions } from './money-actions';
@@ -31,6 +38,149 @@ export interface InboxImportDeps {
    * before onboarding has made the starter categories makes them, named in it.
    */
   readonly language?: Language;
+  /** The App Group inbox files left by share/intents/Android listener. */
+  readonly inbox?: InboxSource;
+  /** Told a self-sent test alert arrived; never saved as money. */
+  readonly testArrived?: (item: InboxTest) => void;
+  /** Told when a file is dropped; never given the file's content. */
+  readonly report?: (message: string) => void;
+  /** Keeps a shared receipt photo as the saved spend's photo. */
+  readonly keepPhoto?: (from: string, to: string) => Promise<void>;
+}
+
+export interface InboxSource {
+  readInbox(): Promise<
+    readonly { readonly id: string; readonly json: string; readonly photo?: string }[]
+  >;
+  removeInbox(ids: readonly string[]): Promise<void>;
+}
+
+export interface InboxImportResult {
+  readonly saved: number;
+  readonly removed: number;
+}
+
+function parseJson(json: string): unknown {
+  try {
+    return JSON.parse(json) as unknown;
+  } catch {
+    return null;
+  }
+}
+
+function fromUnknownApp(item: InboxItem): boolean {
+  const words =
+    item.kind === 'unread'
+      ? item.alertWords
+      : item.kind === 'heard'
+        ? item.words
+        : item.kind === 'spend' && item.source === 'alert'
+          ? (item.alertWords ?? item.words)
+          : undefined;
+  return words !== undefined && alertSenderOf(words.app, []) === 'other';
+}
+
+function withoutAlertWords(item: InboxSpend): InboxSpend {
+  const { alertWords: _alertWords, ...rest } = item;
+  return rest;
+}
+
+async function markPaid(deps: InboxImportDeps, item: InboxPaid): Promise<boolean> {
+  const row = await deps.store.tables.spends.get(item.spendId);
+  if (row?.status !== 'pending') return false;
+  await deps.actions.update(row.id, { status: 'kept' });
+  return true;
+}
+
+async function markKept(deps: InboxImportDeps, item: InboxKept): Promise<boolean> {
+  const own = await deps.store.tables.spends.get(item.spendId);
+  const merged = own
+    ? []
+    : await deps.store.db.getAllAsync<{ spend_id: string }>(
+        'SELECT spend_id FROM spend_sightings WHERE capture_id = ? LIMIT 1',
+        [item.spendId],
+      );
+  const into = merged[0]?.spend_id;
+  const row = own ?? (into ? await deps.store.tables.spends.get(into) : null);
+  if (row?.status !== 'caught') return false;
+  await deps.actions.update(row.id, { status: 'kept' });
+  return true;
+}
+
+/**
+ * Imports everything extensions left in the App Group inbox, oldest first as the native side
+ * returns it. Spends go through saveInboxSpend/ingest, so the same file, message, tap or receipt
+ * twice is deduped there. A file (and its photo) is removed only after its item was handled;
+ * unknown-app alerts and unread alerts are dropped without saving their words (there is no
+ * server second reader in SpendMate, so an unread alert can never become readable later).
+ */
+export async function importInbox(deps: InboxImportDeps): Promise<InboxImportResult> {
+  const inbox = deps.inbox;
+  if (!inbox) return { saved: 0, removed: 0 };
+  const report = deps.report ?? (() => undefined);
+  let saved = 0;
+  let removed = 0;
+  const remove = async (id: string) => {
+    await inbox.removeInbox([id]);
+    removed += 1;
+  };
+  const files = await inbox.readInbox();
+  for (const file of files) {
+    const parsed = inboxItemSchema.safeParse(parseJson(file.json));
+    if (!parsed.success) {
+      report('inbox: dropped a file that is not a known inbox item');
+      await remove(file.id);
+      continue;
+    }
+    const item = parsed.data;
+    if (fromUnknownApp(item)) {
+      report('inbox: dropped an alert from an app that is not a bank or wallet');
+      await remove(file.id);
+      continue;
+    }
+    if (item.kind === 'paid') {
+      if (await markPaid(deps, item)) saved += 1;
+    } else if (item.kind === 'kept') {
+      if (await markKept(deps, item)) saved += 1;
+    } else if (item.kind === 'heard') {
+      deps.actions.hear(item);
+    } else if (item.kind === 'test') {
+      deps.testArrived?.(item);
+    } else if (item.kind === 'unread') {
+      deps.actions.hear({
+        v: 1,
+        id: item.id,
+        kind: 'heard',
+        at: item.at,
+        bank: item.bank,
+        skipped: 'unread',
+        words: item.alertWords,
+      });
+    } else {
+      const spendId = await saveInboxSpend(deps, withoutAlertWords(item));
+      if (spendId !== null) {
+        saved += 1;
+        if (file.photo && deps.keepPhoto) {
+          const keep = deps.keepPhoto;
+          try {
+            await deps.actions.attachPhoto(
+              spendId,
+              async (to) => {
+                await keep(file.photo as string, to);
+                return true;
+              },
+              true,
+            );
+          } catch {
+            report('inbox: a capture photo could not be kept');
+          }
+        }
+      }
+    }
+    await remove(file.id);
+  }
+  await billPayments(deps.store).markCaught();
+  return { saved, removed };
 }
 
 /**
