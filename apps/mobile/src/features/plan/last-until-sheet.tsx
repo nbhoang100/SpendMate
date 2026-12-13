@@ -5,7 +5,18 @@ import Animated, { FadeIn, LinearTransition, ReduceMotion } from 'react-native-r
 
 import { cycleMonth, lastUntilChoices, lastUntilPreview, type LocalDate } from '@6pm/domain';
 import { inSentence } from '@6pm/i18n';
-import { incomeInk } from '@6pm/theme';
+
+// Inlined in 6.0.7 stage 18 when packages/theme dropped the old looks' inks;
+// this file is queued for deletion with stages 14-17.
+const incomeInk = {
+  inHand: '#2e2d55',
+  inHandInk: '#fbf4ec',
+  inHandDot: '#fbf4ec',
+  inHandDotOld: 'rgba(251,244,236,.45)',
+  rulerInHand: { dark: '#b3addf', light: '#5b5796' },
+  gap: { a: 'rgba(214,148,92,.55)', b: 'rgba(214,148,92,.18)', width: 4 },
+  gapInk: '#7a4a24',
+} as const;
 
 import { setLastUntil } from '../../data/income-plan-actions';
 import { dayOf, periodInputOf, periodOf } from '../../data/money-store';

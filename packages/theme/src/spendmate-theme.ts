@@ -36,10 +36,6 @@ export const THEMES = {
   },
 } as const satisfies Readonly<Record<ThemeId, ThemeTokens>>;
 
-export function isThemeId(value: unknown): value is ThemeId {
-  return value === DEFAULT_THEME;
-}
-
 /** Every legacy appearance migrates to Clean White. */
 export function migrateThemeId(_value: unknown): ThemeId {
   return DEFAULT_THEME;

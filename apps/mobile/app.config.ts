@@ -114,6 +114,8 @@ const PERMISSION = (
 const LAUNCH_BACKGROUND = '#FFFFFF';
 const NOTIFICATION_ACCENT = '#007AFF';
 
+// The faces the app actually sets: Bricolage (display), Be Vietnam Pro (Android body),
+// IBM Plex Mono, Patrick Hand and Material Symbols. The old looks' fonts went in 6.0.7 stage 18.
 const FONTS = [
   'BricolageGrotesque-Variable',
   'BeVietnamPro-Regular',
@@ -125,31 +127,6 @@ const FONTS = [
   'IBMPlexMono-SemiBold',
   'PatrickHand-Regular',
   'MaterialSymbolsRounded-Variable',
-  'Prata-Regular',
-  'Newsreader-Variable',
-  'DelaGothicOne-Regular',
-  'DarkerGrotesque-Variable',
-  'Alegreya-Variable',
-  'TiltNeon',
-  'BigShouldersDisplay-Variable',
-  'Grandstander-Variable',
-  'Spectral-Regular',
-  'Spectral-Medium',
-  'Spectral-SemiBold',
-  'Literata-Variable',
-  'Epilogue-Variable',
-  'Archivo-Variable',
-  'PlusJakartaSans-Variable',
-  'AlegreyaSans-Regular',
-  'AlegreyaSans-Medium',
-  'AlegreyaSans-Bold',
-  'AlegreyaSans-ExtraBold',
-  'BaiJamjuree-Regular',
-  'BaiJamjuree-Medium',
-  'BaiJamjuree-SemiBold',
-  'BaiJamjuree-Bold',
-  'Geist-Variable',
-  'Lexend-Variable',
 ].map((name) => `./assets/fonts/${name}.ttf`);
 
 export default ({ config }: ConfigContext): ExpoConfig => ({

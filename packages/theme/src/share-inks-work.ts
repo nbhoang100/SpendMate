@@ -1,4 +1,9 @@
-import { incomeInk } from './income-inks';
+// The in-hand indigo, inlined in 6.0.7 stage 18 when income-inks went with the old looks.
+const incomeInk = {
+  inHand: '#2e2d55',
+  inHandDot: '#fbf4ec',
+  rulerInHand: { light: '#5b5796' },
+} as const;
 import { oklchSrgbHex } from './oklch';
 import { PAPER } from './share-inks-types';
 

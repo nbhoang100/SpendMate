@@ -1,9 +1,9 @@
 import { Platform } from 'react-native';
 
 /**
- * Every face the looks name, by the first family of the look's CSS font stack, as the app ships it
+ * Every face the app names, by the first family of a CSS font stack, as the app ships it
  * (tools/fonts/build_fonts.py): a variable file with the axes it keeps, a static family with one
- * file per weight, or the system face.
+ * file per weight, or the system face. The old looks' faces went in 6.0.7 stage 18.
  */
 export type Face =
   | { readonly kind: 'system' }
@@ -69,23 +69,10 @@ const viet = (prefix: string) =>
     700: `${prefix}-Bold`,
   });
 
-/** Faces a look sets its display type in (the hero number, headings). */
+/** Faces display type is set in (the hero number, headings). */
 const DISPLAY: Readonly<Record<string, Face>> = {
   'Bricolage Grotesque': BRICOLAGE,
   'Be Vietnam Pro': cuts({ 500: 'BeVietnamPro-Medium', 600: 'BeVietnamPro-SemiBold' }),
-  // Sơn Mài names Bodoni Moda, which has no Vietnamese (ơ, ư, ầ…): Prata, a Didone that does, draws it.
-  'Bodoni Moda': cuts({ 400: 'Prata-Regular' }),
-  Newsreader: variable('Newsreader', [400, 700], [6, 72]),
-  'Dela Gothic One': cuts({ 400: 'DelaGothicOne-Regular' }),
-  'Darker Grotesque': variable('DarkerGrotesque', [400, 800]),
-  Alegreya: variable('Alegreya', [400, 800]),
-  'Tilt Neon': cuts({ 400: 'TiltNeon' }),
-  // Long Exposure and Paper Diorama name Barlow Condensed and Baloo 2; the app draws them in
-  // newer faces with Vietnamese, Big Shoulders Display and Grandstander.
-  'Barlow Condensed': variable('BigShouldersDisplay', [400, 800]),
-  // Grandstander's tabular figures stand wide apart for their shapes; the odometer closes them up.
-  'Baloo 2': variable('Grandstander', [400, 800], null, -0.07),
-  Spectral: cuts({ 400: 'Spectral-Regular', 500: 'Spectral-Medium', 600: 'Spectral-SemiBold' }),
   'IBM Plex Mono': cuts({
     400: 'IBMPlexMono-Regular',
     500: 'IBMPlexMono-Medium',
@@ -93,22 +80,8 @@ const DISPLAY: Readonly<Record<string, Face>> = {
   }),
 };
 
-/** Faces a look sets its interface text in (labels, rows, buttons). */
+/** Faces interface text is set in (labels, rows, buttons). */
 const UI: Readonly<Record<string, Face>> = {
-  Literata: variable('Literata', [400, 800], [7, 72]),
-  Epilogue: variable('Epilogue', [400, 800]),
-  Archivo: variable('Archivo', [400, 800]),
-  'Plus Jakarta Sans': variable('PlusJakartaSans', [400, 800]),
-  'Alegreya Sans': cuts({
-    400: 'AlegreyaSans-Regular',
-    500: 'AlegreyaSans-Medium',
-    700: 'AlegreyaSans-Bold',
-    800: 'AlegreyaSans-ExtraBold',
-  }),
-  'Bai Jamjuree': viet('BaiJamjuree'),
-  // Long Exposure's Barlow and Paper Diorama's Nunito are drawn in Geist and Lexend.
-  Barlow: variable('Geist', [400, 800]),
-  Nunito: variable('Lexend', [400, 800]),
   'Be Vietnam Pro': viet('BeVietnamPro'),
 };
 
@@ -126,7 +99,7 @@ const isSystem = (family: string) =>
   family === '-apple-system' || family === 'system-ui' || family.startsWith('SF Pro');
 
 /**
- * The face 6pm ships for a look's CSS font stack. The system stack (`-apple-system`) is SF Pro; an
+ * The face the app ships for a CSS font stack. The system stack (`-apple-system`) is SF Pro; an
  * unknown display face falls back to Bricolage Grotesque, an unknown interface face to SF Pro.
  */
 export function faceOf(cssFont: string, role: 'display' | 'ui'): Face {

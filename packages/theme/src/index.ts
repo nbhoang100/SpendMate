@@ -1,5 +1,4 @@
 export * from './bar-glass';
-export * from './mix-hex';
 export * from './look-types';
 export * from './motion';
 export * from './oklch';
@@ -7,13 +6,8 @@ export * from './paper-inks';
 export * from './catch-inks';
 export * from './import-inks';
 export * from './share-inks';
-export * from './income-inks';
 export * from './owed-inks';
-export * from './request-inks';
-export * from './quick-add-inks';
 export * from './season-inks';
-export * from './widget-inks';
-export * from './work-inks';
 
 export * from './spendmate-theme';
 export * from './spendmate-palette';

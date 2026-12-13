@@ -6,7 +6,6 @@ jest.mock('../../../modules/font-instance', () => ({ fontInstance: null }));
 import { FONT_METRICS } from './font-metrics.generated';
 import { body, display, leading, setDisplayFont } from './fonts';
 
-const SON_MAI = "'Bodoni Moda', 'Didot', serif";
 const GOLDEN = "'Bricolage Grotesque', ui-rounded, system-ui, sans-serif";
 
 const n = (v: TextStyle['marginTop']) => (typeof v === 'number' ? v : 0);
@@ -33,10 +32,10 @@ function baseline(style: TextStyle): number {
 }
 
 describe('leading on iOS', () => {
-  it('draws a Didone masthead whole and keeps it where the design sets it', () => {
-    setDisplayFont(SON_MAI);
+  it('draws a masthead whole and keeps it where the design sets it', () => {
+    setDisplayFont(GOLDEN);
     const style = leading(display(68, 500, -0.045), 61.2, true);
-    const face = FONT_METRICS['Prata-Regular']!;
+    const face = FONT_METRICS.BricolageGrotesque!;
     expect(outer(style)).toBeCloseTo(61.2);
     expect(baseline(style)).toBeGreaterThanOrEqual(face.inkTop * 68);
     const below =
@@ -45,14 +44,14 @@ describe('leading on iOS', () => {
   });
 
   it('gives a figure set tighter than its face room above the line', () => {
-    setDisplayFont(SON_MAI);
+    setDisplayFont(GOLDEN);
     const style = leading(display(18, 600), 18, true);
     expect(outer(style)).toBeCloseTo(18);
-    expect(baseline(style)).toBeGreaterThanOrEqual(FONT_METRICS['Prata-Regular']!.inkTop * 18);
+    expect(baseline(style)).toBeGreaterThanOrEqual(FONT_METRICS.BricolageGrotesque!.inkTop * 18);
   });
 
   it('keeps wrapped lines their designed distance apart', () => {
-    setDisplayFont(SON_MAI);
+    setDisplayFont(GOLDEN);
     expect(leading(display(27, 500), 29.7).lineHeight).toBe(29.7);
   });
 

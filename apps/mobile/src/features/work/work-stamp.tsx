@@ -8,7 +8,16 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import type { BankWork } from '@6pm/domain';
-import { workInk } from '@6pm/theme';
+import { oklchSrgbHex } from '@6pm/theme';
+
+// Inlined in 6.0.7 stage 18 when packages/theme dropped the old looks' inks;
+// this file is queued for deletion with stages 14-17.
+const workInk = {
+  paper: oklchSrgbHex(0.42, 0.13, 275),
+  onDark: oklchSrgbHex(0.84, 0.08, 275),
+  blankOnPaper: 'rgba(43,37,48,.14)',
+  blankOnDark: 'rgba(251,244,236,.18)',
+} as const;
 
 import { PressScale } from '../../ui/primitives/press-scale';
 import { mono } from '../../ui/type/fonts';

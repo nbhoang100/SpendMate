@@ -7,7 +7,9 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { quickAddInk } from '@6pm/theme';
+// Inlined in 6.0.7 stage 18 when packages/theme dropped the old looks' inks;
+// this file is queued for deletion with stages 14-17.
+const quickAddInk = { keepShadow: '0 8px 20px rgba(20,8,30,.25)' } as const;
 
 import { useI18n } from '../../i18n/i18n';
 import { Symbol } from '../../ui/icons/symbol';

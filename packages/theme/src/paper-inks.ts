@@ -53,31 +53,6 @@ export const moneyInInk = {
   hue: 150,
 } as const;
 
-/** Today's pull to add: the printer slot under the island and the ticket it feeds. */
-export const pullInk = {
-  /** The slot, as dark as the close receipt's printer. */
-  slot: '#0b0810',
-  /** The "+" disc on the ticket before the pull is far enough. */
-  discIdle: 'rgba(43,37,48,.08)',
-  /** The slot's depth inside, and the light catching its lower lip. */
-  slotDepth: 'rgba(0,0,0,.75)',
-  slotLip: 'rgba(255,255,255,.14)',
-  /** The slot's shadow on the paper just leaving it. */
-  slotShade: 'rgba(11,8,16,.28)',
-  /** The paper's top, a shade lighter than the sheet it fades into (as the close card's). */
-  paperTop: '#fdfaf3',
-  ticketShadow: 'rgba(20,10,30,.22)',
-} as const;
-
-/** The year book on the Diary shelf: dark cloth, gold lettering. */
-export const yearBookInk = {
-  cloth: '#1f1b26',
-  light: '#f6efe6',
-  gold: '#e6c27a',
-  soft: 'rgba(246,239,230,.65)',
-  badgeInk: '#16131c',
-} as const;
-
 /** The Plan tab's fixed inks: the payday marker, the bills colour and the warn tone. */
 export const planInk = {
   /** Ink on the accent (the payday marker), as on the scan button. */
@@ -107,21 +82,9 @@ export const duoInk = {
 } as const;
 
 /**
- * Budget together's round avatars (Plan card, `App:376`): the person's own in the prototype's
- * peach, the partner's in the same lightness at a cool hue, both with the prototype's dark ink.
- */
-export const togetherInk = {
-  /** oklch(0.8 0.1 30) */
-  me: '#f7a597',
-  /** oklch(0.8 0.1 220) */
-  partner: '#6ccdea',
-  ink: '#2a1408',
-} as const;
-
-/**
  * The Live Activity and the Lock Screen ring, drawn by iOS over any wallpaper and in the black
- * Dynamic Island: white ink at the prototype's strengths and the banner's dark glass, the same in
- * every look (`SS:44-64`, `SS:141-156`).
+ * Dynamic Island: white ink at the prototype's strengths and the banner's dark glass. The native
+ * generator copies this into ThemeTokens.swift for the widget extension.
  */
 export const activityInk = {
   banner: 'rgba(20,12,30,.55)',

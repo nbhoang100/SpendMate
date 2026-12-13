@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_THEME,
   THEME_IDS,
-  isThemeId,
   migrateThemeId,
   themeTokens,
 } from './spendmate-theme';
@@ -11,7 +10,6 @@ describe('SpendMate Clean White', () => {
   it('has exactly one appearance', () => {
     expect(THEME_IDS).toEqual(['white']);
     expect(DEFAULT_THEME).toBe('white');
-    expect(isThemeId('white')).toBe(true);
   });
 
   it('migrates every legacy appearance', () => {
@@ -21,7 +19,6 @@ describe('SpendMate Clean White', () => {
       'expo', 'paper', 'lantern',
       'emerald', 'midnight', 'sand',
     ]) {
-      expect(isThemeId(id)).toBe(false);
       expect(migrateThemeId(id)).toBe('white');
     }
   });

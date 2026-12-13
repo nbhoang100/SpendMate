@@ -19,8 +19,8 @@ function filesOf(face: Face): string[] {
   return [400, 500, 550, 600, 650, 700, 800].map(face.byWeight);
 }
 
-describe('look faces', () => {
-  it('ships every face each look names, display and interface', () => {
+describe('faces', () => {
+  it('ships every face the palette names, display and interface', () => {
     for (const look of THEME_IDS) {
       const p = spendmatePalette(look);
       const shown = faceOf(p.dispFont, 'display');
@@ -48,22 +48,19 @@ describe('look faces', () => {
   });
 
   it('sets the nearest static cut, and clamps a variable weight to the file', () => {
-    const bai = faceOf("'Bai Jamjuree', system-ui, sans-serif", 'ui');
-    expect(bai.kind === 'static' && bai.byWeight(650)).toBe('BaiJamjuree-Bold');
-    expect(bai.kind === 'static' && bai.byWeight(550)).toBe('BaiJamjuree-SemiBold');
-    const alegreya = faceOf("'Alegreya Sans', system-ui, sans-serif", 'ui');
-    expect(alegreya.kind === 'static' && alegreya.byWeight(600)).toBe('AlegreyaSans-Bold');
+    const viet = faceOf("'Be Vietnam Pro', system-ui, sans-serif", 'ui');
+    expect(viet.kind === 'static' && viet.byWeight(650)).toBe('BeVietnamPro-Bold');
+    expect(viet.kind === 'static' && viet.byWeight(550)).toBe('BeVietnamPro-SemiBold');
+    const mono = faceOf("'IBM Plex Mono', monospace", 'display');
+    expect(mono.kind === 'static' && mono.byWeight(600)).toBe('IBMPlexMono-SemiBold');
   });
 
-  it('draws the faces with no Vietnamese, and the dated ones, in their replacements', () => {
-    expect(faceOf("'Bodoni Moda', Didot, serif", 'display')).toMatchObject({ kind: 'static' });
-    const sonMai = faceOf("'Bodoni Moda', Didot, serif", 'display');
-    expect(sonMai.kind === 'static' && sonMai.byWeight(500)).toBe('Prata-Regular');
-    expect(faceOf("'Barlow Condensed', sans-serif", 'display')).toMatchObject({
-      family: 'BigShouldersDisplay',
+  it('falls back for faces the app no longer ships', () => {
+    // The old looks' faces went in 6.0.7 stage 18: an unknown display face is Bricolage,
+    // an unknown interface face is the system face.
+    expect(faceOf("'Bodoni Moda', Didot, serif", 'display')).toMatchObject({
+      family: 'BricolageGrotesque',
     });
-    expect(faceOf("'Baloo 2', sans-serif", 'display')).toMatchObject({ family: 'Grandstander' });
-    expect(faceOf("'Barlow', sans-serif", 'ui')).toMatchObject({ family: 'Geist' });
-    expect(faceOf("'Nunito', sans-serif", 'ui')).toMatchObject({ family: 'Lexend' });
+    expect(faceOf("'Barlow', sans-serif", 'ui').kind).toBe('system');
   });
 });

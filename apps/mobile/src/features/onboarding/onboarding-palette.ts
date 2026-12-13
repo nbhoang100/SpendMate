@@ -1,4 +1,38 @@
-import { categoryTile, mixHex, oklchSrgbHex } from '@6pm/theme';
+import { categoryTile, oklchSrgbHex } from '@6pm/theme';
+
+// Inlined in 6.0.7 stage 18 when packages/theme dropped the old looks' inks;
+// this file is queued for deletion with stages 14-17.
+/** Mix two RGB hex colours without the legacy look engine. */
+export function mixHex(a: string, b: string, t: number): string {
+  const parse = (value: string): number[] => {
+    let hex = value.replace(/^#/, '');
+    if (hex.length === 3) {
+      hex = hex
+        .split('')
+        .map((c) => c + c)
+        .join('');
+    }
+    if (!/^[0-9a-f]{6}$/i.test(hex)) {
+      throw new Error(`Invalid hex colour: ${value}`);
+    }
+    return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  };
+
+  const from = parse(a);
+  const to = parse(b);
+  const weight = Math.max(0, Math.min(1, t));
+
+  return (
+    '#' +
+    from
+      .map((value, i) =>
+        Math.round(value + (to[i]! - value) * weight)
+          .toString(16)
+          .padStart(2, '0'),
+      )
+      .join('')
+  );
+}
 
 import { parseColor } from '../../ui/sky/css-values';
 
