@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Modal, Text, TextInput, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import Animated, {
   FadeIn,
   ReduceMotion,
@@ -78,6 +79,7 @@ export function DiaryV2({
   readonly active?: boolean;
 }) {
   const { t, language } = useI18n();
+  const router = useRouter();
   const snap = useMoney();
   const dark = useHomeDark();
   const pal = v2Pal(dark);
@@ -90,7 +92,6 @@ export function DiaryV2({
   const [monthPickerOpen, setMonthPickerOpen] = useState(false);
   const [monthDirection, setMonthDirection] = useState(0);
   const [selectedDay, setSelectedDay] = useState<string | null>(null);
-  const [selectedSpendId, setSelectedSpendId] = useState<string | null>(null);
   const [photo, setPhoto] = useState<DiaryPhotoSelection | null>(null);
   const previousMonth = useRef(monthKey);
 
@@ -99,7 +100,6 @@ export function DiaryV2({
     setMonthDirection(monthKey > previousMonth.current ? 1 : -1);
     previousMonth.current = monthKey;
     setSelectedDay(null);
-    setSelectedSpendId(null);
     setPhoto(null);
     scrollRef.current?.scrollTo({ y: 0, animated: false });
   }, [monthKey, scrollRef]);
@@ -164,13 +164,16 @@ export function DiaryV2({
         : [],
     [selectedDay, spends],
   );
-  const selectedSpend = spends.find((spend) => spend.id === selectedSpendId) ?? null;
   const headerHeight = insets.top + 157;
   const loading = result?.queryKey !== queryKey;
 
+  // The full spend sheet (view/edit/delete). Close the diary overlay first: it is a
+  // Modal, and a pushed sheet would present underneath it.
   const openSpend = (spend: SpendRow) => {
     haptics.tap();
-    setSelectedSpendId(spend.id);
+    setSelectedDay(null);
+    setPhoto(null);
+    router.push(`/spend/${spend.id}`);
   };
   const resetFilters = () => {
     haptics.tick();
@@ -558,14 +561,12 @@ export function DiaryV2({
       <DiaryOverlay
         day={selectedDay}
         daySpends={daySpends}
-        spend={selectedSpend}
         photo={photo}
         pal={pal}
         dark={dark}
         categories={categories}
         photosBySpend={photosBySpend}
         onCloseDay={() => setSelectedDay(null)}
-        onCloseSpend={() => setSelectedSpendId(null)}
         onClosePhoto={() => setPhoto(null)}
         onOpenSpend={openSpend}
         onOpenPhoto={(selection) => {

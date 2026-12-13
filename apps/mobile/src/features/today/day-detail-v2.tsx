@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Image, Pressable, ScrollView, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import Animated, {
   Easing,
   FadeIn,
@@ -12,8 +13,9 @@ import type { CategoryRow, SpendRow } from '@6pm/domain';
 import { photoUri } from '../../data/device-photo-files';
 import { useI18n } from '../../i18n/i18n';
 import { dayLabel } from '../../i18n/month-labels';
-import { useDesignInsets } from '../../ui/layout/design-insets';
+import { haptics } from '../../ui/haptics';
 import { Symbol } from '../../ui/icons/symbol';
+import { useDesignInsets } from '../../ui/layout/design-insets';
 import { PressScale } from '../../ui/primitives/press-scale';
 import { body } from '../../ui/type/fonts';
 import { displayCategoryName, spendTitle } from './home-v2-model';
@@ -121,6 +123,7 @@ export function DayDetail({
   readonly onAdd: () => void;
 }) {
   const { t, language } = useI18n();
+  const router = useRouter();
   const pal = v2Pal(dark);
   // Drawn inside the home page, under the floating tab bar: its foot clears the bar.
   const { sheetBottom } = useDesignInsets();
@@ -133,6 +136,11 @@ export function DayDetail({
   const date = dateOfDay(day);
   const total = spends.reduce((sum, spend) => sum + Math.abs(spend.amount), 0);
   const title = dayLabel(date, language);
+  // The full spend sheet (view/edit/delete); back returns here, day sheet still open.
+  const openSpend = (spend: SpendRow) => {
+    haptics.tap();
+    router.push(`/spend/${spend.id}`);
+  };
 
   return (
     <Animated.View
@@ -256,8 +264,15 @@ export function DayDetail({
             spends.map((spend) => {
               const category = categories.get(spend.categoryId);
               return (
-                <View
+                <PressScale
                   key={spend.id}
+                  scaleTo={0.98}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('v2.diary.rowA11yShort', {
+                    title: spendTitle(spend, category, language),
+                    amount: moneyText(spend.amount),
+                  })}
+                  onPress={() => openSpend(spend)}
                   style={{
                     flexDirection: 'row',
                     alignItems: 'center',
@@ -281,7 +296,7 @@ export function DayDetail({
                   <Text style={{ ...body(14.5, 800), color: pal.red }}>
                     −{moneyText(spend.amount)}
                   </Text>
-                </View>
+                </PressScale>
               );
             })
           ) : (
@@ -328,7 +343,14 @@ export function DayDetail({
                       />
                     ) : null}
                   </View>
-                  <View
+                  <PressScale
+                    scaleTo={0.99}
+                    accessibilityRole="button"
+                    accessibilityLabel={t('v2.diary.rowA11yShort', {
+                      title,
+                      amount: moneyText(spend.amount),
+                    })}
+                    onPress={() => openSpend(spend)}
                     style={{
                       flex: 1,
                       minWidth: 0,
@@ -390,7 +412,7 @@ export function DayDetail({
                         ))}
                       </View>
                     ) : null}
-                  </View>
+                  </PressScale>
                 </View>
               );
             })

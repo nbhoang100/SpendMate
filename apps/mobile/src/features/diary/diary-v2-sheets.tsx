@@ -17,12 +17,11 @@ import {
   diaryDayLabel,
   diaryMoneyText,
   diarySourceLabel,
-  diarySpendNote,
   diarySpendTitle,
   diaryTimeText,
   type DiaryPhotoSelection,
 } from './diary-v2-model';
-import { DiaryDetailRow, DiaryPhotoViewer, DiarySpendRow } from './diary-v2-parts';
+import { DiaryPhotoViewer, DiarySpendRow } from './diary-v2-parts';
 
 interface SheetProps {
   readonly pal: V2Pal;
@@ -355,178 +354,33 @@ function DaySheet({
   );
 }
 
-function TransactionSheet({
-  spend,
-  pal,
-  dark,
-  categories,
-  photosBySpend,
-  onClose,
-  onOpenPhoto,
-}: Omit<SheetProps, 'onOpenSpend'> & {
-  readonly spend: SpendRow;
-  readonly onClose: () => void;
-}) {
-  const { t, language } = useI18n();
-  const category = categories.get(spend.categoryId);
-  const photos = photosBySpend.get(spend.id) ?? [];
-  const title = diarySpendTitle(spend, category, language);
-  const note = diarySpendNote(spend, category);
-  return (
-    <SheetFrame pal={pal} dark={dark} title={t('v2.diary.detailTitle')} onClose={onClose}>
-      <ScrollView showsVerticalScrollIndicator={false}>
-        {photos[0] ? (
-          <>
-            <PressScale
-              scaleTo={0.985}
-              accessibilityRole="imagebutton"
-              accessibilityLabel={t('v2.diary.viewLargePhoto')}
-              onPress={() => onOpenPhoto({ spend, name: photos[0] as string })}
-              style={{ borderRadius: 20, marginBottom: photos.length > 1 ? 10 : 16 }}
-            >
-              <Image
-                source={{ uri: photoUri(photos[0]) }}
-                resizeMode="cover"
-                accessibilityLabel={t('v2.diary.photoA11y', { title })}
-                style={{
-                  width: '100%',
-                  height: 212,
-                  borderRadius: 20,
-                  backgroundColor: pal.amberSoft,
-                }}
-              />
-            </PressScale>
-            {photos.length > 1 ? (
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={{ gap: 8, paddingBottom: 16 }}
-              >
-                {photos.map((name, index) => (
-                  <PressScale
-                    key={name}
-                    scaleTo={0.94}
-                    accessibilityRole="imagebutton"
-                    accessibilityLabel={t('v2.diary.viewLargePhotoN', { n: index + 1 })}
-                    onPress={() => onOpenPhoto({ spend, name })}
-                    style={{ width: 58, height: 58, borderRadius: 14 }}
-                  >
-                    <Image
-                      source={{ uri: photoUri(name) }}
-                      resizeMode="cover"
-                      style={{
-                        width: 58,
-                        height: 58,
-                        borderRadius: 14,
-                        backgroundColor: pal.amberSoft,
-                      }}
-                    />
-                  </PressScale>
-                ))}
-              </ScrollView>
-            ) : null}
-          </>
-        ) : (
-          <View style={{ alignItems: 'center', marginTop: 4, marginBottom: 14 }}>
-            <CategoryBadge category={category} dark={dark} size={76} />
-          </View>
-        )}
-        <Text
-          accessibilityRole="header"
-          style={{ ...body(19, 800), color: pal.ink, textAlign: 'center' }}
-        >
-          {title}
-        </Text>
-        <Text
-          style={{
-            ...body(30, 800),
-            fontWeight: '900',
-            color: pal.red,
-            textAlign: 'center',
-            marginTop: 4,
-            marginBottom: 14,
-          }}
-        >
-          −{diaryMoneyText(spend.amount)}
-        </Text>
-        <View style={{ borderTopWidth: 1, borderTopColor: pal.line }}>
-          <DiaryDetailRow
-            icon="category"
-            label={t('v2.diary.rowCategory')}
-            value={displayCategoryName(category, language)}
-            pal={pal}
-            dark={dark}
-            category={category}
-          />
-          <DiaryDetailRow
-            icon="schedule"
-            label={t('v2.diary.rowDateTime')}
-            value={`${diaryDayLabel(spend.day, language)} · ${diaryTimeText(spend.at)}`}
-            pal={pal}
-            dark={dark}
-          />
-          <DiaryDetailRow
-            icon="note"
-            label={t('v2.diary.rowNote')}
-            value={note ?? t('v2.diary.noNote')}
-            muted={!note}
-            pal={pal}
-            dark={dark}
-          />
-        </View>
-        <PressScale
-          scaleTo={0.975}
-          accessibilityRole="button"
-          onPress={onClose}
-          style={{
-            height: 48,
-            marginTop: 16,
-            borderRadius: 15,
-            borderWidth: 1.5,
-            borderColor: pal.line,
-            backgroundColor: pal.surface3,
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <Text style={{ ...body(15, 700), color: pal.ink }}>{t('v2.common.close')}</Text>
-        </PressScale>
-      </ScrollView>
-    </SheetFrame>
-  );
-}
-
 export function DiaryOverlay({
   day,
   daySpends,
-  spend,
   photo,
   pal,
   dark,
   categories,
   photosBySpend,
   onCloseDay,
-  onCloseSpend,
   onClosePhoto,
   onOpenSpend,
   onOpenPhoto,
 }: SheetProps & {
   readonly day: string | null;
   readonly daySpends: readonly SpendRow[];
-  readonly spend: SpendRow | null;
   readonly photo: DiaryPhotoSelection | null;
   readonly onCloseDay: () => void;
-  readonly onCloseSpend: () => void;
   readonly onClosePhoto: () => void;
 }) {
-  const visible = day !== null || spend !== null || photo !== null;
+  const visible = day !== null || photo !== null;
   return (
     <Modal
       transparent
       visible={visible}
       animationType="none"
       statusBarTranslucent
-      onRequestClose={photo ? onClosePhoto : spend ? onCloseSpend : onCloseDay}
+      onRequestClose={photo ? onClosePhoto : onCloseDay}
     >
       <View style={{ flex: 1 }}>
         {day ? (
@@ -539,17 +393,6 @@ export function DiaryOverlay({
             photosBySpend={photosBySpend}
             onClose={onCloseDay}
             onOpenSpend={onOpenSpend}
-            onOpenPhoto={onOpenPhoto}
-          />
-        ) : null}
-        {spend ? (
-          <TransactionSheet
-            spend={spend}
-            pal={pal}
-            dark={dark}
-            categories={categories}
-            photosBySpend={photosBySpend}
-            onClose={onCloseSpend}
             onOpenPhoto={onOpenPhoto}
           />
         ) : null}
