@@ -27,7 +27,7 @@ jobs:
     timeout-minutes: 180
 
     env:
-      APP_VARIANT: e2e-test
+      APP_VARIANT: spendmate
       APP_BUNDLE_ID: com.nbhoang.spendmate
       CI: "true"
       SENTRY_DISABLE_AUTO_UPLOAD: "true"
@@ -378,10 +378,10 @@ jobs:
                   "name": "SpendMate",
                   "bundleIdentifier": bundle,
                   "developerName": "SpendMate",
-                  "subtitle": "Quản lý thu chi cá nhân",
+                  "subtitle": "Quản lý chi tiêu cá nhân",
                   "localizedDescription": "SpendMate — Personal expense tracker",
                   "iconURL": f"{base}/download/{tag}/spendmate-icon.png",
-                  "tintColor": "007AFF",
+                  "tintColor": "DD8A0B",
                   "versions": [release]
               }]
           }

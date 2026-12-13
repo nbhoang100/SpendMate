@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - spendmate-v2.3.0
+      - spendmate
     paths:
       - '.github/workflows/build-apk.yml'
 
