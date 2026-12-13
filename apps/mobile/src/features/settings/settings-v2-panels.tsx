@@ -1,7 +1,9 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useRef, useState, type ElementRef } from 'react';
 import {
+  Alert,
   findNodeHandle,
+  PanResponder,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -221,7 +223,113 @@ export function PanelHeader({
   );
 }
 
-/** "Danh mục chi tiêu": the 4-column grid, the add button, and the hint. */
+/** "Danh mục chi tiêu": a long list — tap to edit, trash deletes the whole item
+ * (with confirm), long-press and drag up/down to reorder. The order is the shared
+ * category order, so every picker (add spend, photo, scan, QR) follows it. */
+const CATEGORY_ROW_H = 64;
+const CATEGORY_ROW_GAP = 8;
+
+function CategoryListRow({
+  pal,
+  dark,
+  cell,
+  dragging,
+  offsetY,
+  onEdit,
+  onDelete,
+  onDragStart,
+  onDragMove,
+  onDragEnd,
+}: {
+  readonly pal: V2Pal;
+  readonly dark: boolean;
+  readonly cell: SettingsCategoryCell;
+  readonly dragging: boolean;
+  readonly offsetY: number;
+  readonly onEdit: () => void;
+  readonly onDelete: () => void;
+  readonly onDragStart: () => void;
+  readonly onDragMove: (dy: number) => void;
+  readonly onDragEnd: () => void;
+}) {
+  const { t } = useI18n();
+  const name = cell.labelKey ? t(cell.labelKey) : cell.name;
+  const deletable = cell.row.id !== 'other' && cell.exists;
+  const pan = useRef(
+    PanResponder.create({
+      onMoveShouldSetPanResponder: () => false,
+      onPanResponderMove: (_, g) => onDragMove(g.dy),
+      onPanResponderRelease: () => onDragEnd(),
+      onPanResponderTerminate: () => onDragEnd(),
+    }),
+  ).current;
+  return (
+    <View
+      {...(dragging ? pan.panHandlers : {})}
+      style={{
+        height: CATEGORY_ROW_H,
+        borderRadius: 20,
+        backgroundColor: pal.surface,
+        borderWidth: dragging ? 1.5 : 1,
+        borderColor: dragging ? pal.amber : pal.line,
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingHorizontal: 12,
+        gap: 12,
+        transform: [{ translateY: offsetY }, { scale: dragging ? 1.02 : 1 }],
+        zIndex: dragging ? 2 : 0,
+        boxShadow: dragging ? '0 10px 24px rgba(185,110,4,.28)' : undefined,
+      }}
+    >
+      <PressScale
+        scaleTo={0.98}
+        accessibilityRole="button"
+        accessibilityLabel={name}
+        onPress={onEdit}
+        onLongPress={() => {
+          haptics.tap();
+          onDragStart();
+        }}
+        delayLongPress={260}
+        style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48 }}
+      >
+        <View
+          style={{
+            width: 44,
+            height: 44,
+            borderRadius: 14,
+            backgroundColor: dark ? cell.pastel.darkBg : cell.pastel.lightBg,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <Symbol name={cell.symbol} size={22} color={dark ? cell.pastel.darkFg : cell.pastel.lightFg} />
+        </View>
+        <Text numberOfLines={1} style={{ ...body(15.5, 700), color: pal.ink, flex: 1 }}>
+          {name}
+        </Text>
+      </PressScale>
+      {deletable ? (
+        <PressScale
+          scaleTo={0.9}
+          accessibilityRole="button"
+          accessibilityLabel={t('v2.settings.categoryDelete')}
+          onPress={onDelete}
+          style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}
+        >
+          <Symbol name="delete" size={20} color={pal.red} />
+        </PressScale>
+      ) : null}
+      <View
+        accessibilityElementsHidden
+        style={{ width: 28, height: 44, alignItems: 'center', justifyContent: 'center' }}
+      >
+        <Symbol name="unfold_more" size={20} color={pal.ink3} />
+      </View>
+    </View>
+  );
+}
+
 export function CategoriesPanel({
   pal,
   dark,
@@ -229,6 +337,8 @@ export function CategoriesPanel({
   onBack,
   onEdit,
   onAdd,
+  onDelete,
+  onReorder,
 }: {
   readonly pal: V2Pal;
   readonly dark: boolean;
@@ -236,9 +346,51 @@ export function CategoriesPanel({
   readonly onBack: () => void;
   readonly onEdit: (cell: SettingsCategoryCell) => void;
   readonly onAdd: () => void;
+  readonly onDelete: (cell: SettingsCategoryCell) => void;
+  readonly onReorder: (ids: readonly string[]) => void;
 }) {
   const { t } = useI18n();
   const { sheetBottom } = useDesignInsets();
+  const [dragId, setDragId] = useState<string | null>(null);
+  const [dragDy, setDragDy] = useState(0);
+  const [localOrder, setLocalOrder] = useState<readonly string[] | null>(null);
+  const ordered = localOrder
+    ? [...cells].sort((a, b) => localOrder.indexOf(a.row.id) - localOrder.indexOf(b.row.id))
+    : cells;
+  const dragIndex = dragId ? ordered.findIndex((c) => c.row.id === dragId) : -1;
+  const shift = Math.round(dragDy / (CATEGORY_ROW_H + CATEGORY_ROW_GAP));
+  const targetIndex =
+    dragIndex < 0 ? -1 : Math.max(0, Math.min(ordered.length - 1, dragIndex + shift));
+
+  const endDrag = () => {
+    if (dragId && dragIndex >= 0 && targetIndex !== dragIndex) {
+      const ids = ordered.map((c) => c.row.id);
+      const [moved] = ids.splice(dragIndex, 1);
+      if (moved) ids.splice(targetIndex, 0, moved);
+      setLocalOrder(ids);
+      onReorder(ids);
+      haptics.success();
+    }
+    setDragId(null);
+    setDragDy(0);
+  };
+
+  const confirmDelete = (cell: SettingsCategoryCell) => {
+    const name = cell.labelKey ? t(cell.labelKey) : cell.name;
+    Alert.alert(
+      t('v2.settings.categoryDeleteTitle', { name }),
+      t('v2.settings.categoryDeleteBody'),
+      [
+        { text: t('v2.common.cancel'), style: 'cancel' },
+        {
+          text: t('v2.settings.categoryDelete'),
+          style: 'destructive',
+          onPress: () => onDelete(cell),
+        },
+      ],
+    );
+  };
+
   return (
     <PanelContainer pal={pal}>
       <PanelFade delay={100}>
@@ -252,6 +404,7 @@ export function CategoriesPanel({
       </PanelFade>
       <ScrollView
         showsVerticalScrollIndicator={false}
+        scrollEnabled={dragId === null}
         contentContainerStyle={{
           paddingHorizontal: 18,
           paddingTop: 4,
@@ -259,22 +412,33 @@ export function CategoriesPanel({
         }}
       >
         <PanelFade delay={160}>
-          <View style={{ gap: 7 }}>
-            {Array.from({ length: Math.ceil(cells.length / 4) }, (_, rowIndex) => (
-              <View key={rowIndex} style={{ flexDirection: 'row', gap: 7 }}>
-                {cells.slice(rowIndex * 4, rowIndex * 4 + 4).map((cell) => (
-                  <View key={cell.row.id} style={{ flex: 1 }}>
-                    <CategoryCell pal={pal} dark={dark} cell={cell} onPress={() => onEdit(cell)} />
-                  </View>
-                ))}
-                {cells.slice(rowIndex * 4, rowIndex * 4 + 4).length < 4
-                  ? Array.from(
-                      { length: 4 - cells.slice(rowIndex * 4, rowIndex * 4 + 4).length },
-                      (_, i) => <View key={`pad-${i}`} style={{ flex: 1 }} />,
-                    )
-                  : null}
-              </View>
-            ))}
+          <View style={{ gap: CATEGORY_ROW_GAP }}>
+            {ordered.map((cell, index) => {
+              let offsetY = 0;
+              if (dragId === cell.row.id) offsetY = dragDy;
+              else if (dragIndex >= 0 && targetIndex > dragIndex && index > dragIndex && index <= targetIndex)
+                offsetY = -(CATEGORY_ROW_H + CATEGORY_ROW_GAP);
+              else if (dragIndex >= 0 && targetIndex < dragIndex && index < dragIndex && index >= targetIndex)
+                offsetY = CATEGORY_ROW_H + CATEGORY_ROW_GAP;
+              return (
+                <CategoryListRow
+                  key={cell.row.id}
+                  pal={pal}
+                  dark={dark}
+                  cell={cell}
+                  dragging={dragId === cell.row.id}
+                  offsetY={offsetY}
+                  onEdit={() => onEdit(cell)}
+                  onDelete={() => confirmDelete(cell)}
+                  onDragStart={() => {
+                    setDragId(cell.row.id);
+                    setDragDy(0);
+                  }}
+                  onDragMove={setDragDy}
+                  onDragEnd={endDrag}
+                />
+              );
+            })}
           </View>
           <PressScale
             scaleTo={0.98}

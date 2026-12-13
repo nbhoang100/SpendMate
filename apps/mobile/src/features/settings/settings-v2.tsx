@@ -15,7 +15,7 @@ import {
   shortThreshold,
   useAnalysisSettings,
 } from '../../data/analysis-settings';
-import { useCategoryOrder } from '../../data/category-order';
+import { setCategoryOrder, useCategoryOrder } from '../../data/category-order';
 import { deviceCaptureLog } from '../../data/device-capture-log';
 import { useCategoryActions, type CategoryInput } from '../../data/category-actions';
 import { useMoney, useMoneyStore } from '../../data/money-provider';
@@ -629,6 +629,8 @@ export function SettingsContent({
                 onBack={popPanel}
                 onEdit={(cell) => setCatMode({ kind: 'edit', cell })}
                 onAdd={() => setCatMode({ kind: 'add' })}
+                onDelete={(cell) => void deleteCategory(cell)}
+                onReorder={(ids) => setCategoryOrder(ids)}
               />
             );
           case 'language':

@@ -160,7 +160,7 @@ export function AddExpenseV2({
   const amount = amountOfDigits(digits);
   // 2 rows × 4 across per page; swipe sideways for the rest.
   const pageWidth = windowWidth - 36;
-  const tileWidth = (pageWidth - 24) / 4;
+  const tileWidth = Math.floor((pageWidth - 24) / 4);
   const categoryPages: ResolvedV2Category[][] = [];
   for (let i = 0; i < categories.length; i += 8) {
     categoryPages.push(categories.slice(i, i + 8));
@@ -375,6 +375,10 @@ export function AddExpenseV2({
           <ScrollView
             horizontal
             pagingEnabled
+            snapToInterval={pageWidth}
+            decelerationRate="fast"
+            disableIntervalMomentum
+            nestedScrollEnabled
             showsHorizontalScrollIndicator={false}
             scrollEventThrottle={16}
             onMomentumScrollEnd={(event) =>
@@ -383,26 +387,22 @@ export function AddExpenseV2({
             style={{ width: pageWidth, alignSelf: 'center' }}
           >
             {categoryPages.map((page, pageIndex) => (
-              <View
-                key={pageIndex}
-                style={{
-                  width: pageWidth,
-                  flexDirection: 'row',
-                  flexWrap: 'wrap',
-                  gap: 8,
-                }}
-              >
-                {page.map((category) => (
-                  <CategoryTile
-                    key={category.spec.key}
-                    category={category}
-                    selected={category.spec.key === categoryKey}
-                    badgeSize={waitingPhoto.photo ? 28 : 38}
-                    tileWidth={tileWidth}
-                    dark={dark}
-                    pal={pal}
-                    onSelect={selectCategory}
-                  />
+              <View key={pageIndex} style={{ width: pageWidth, gap: 8 }}>
+                {[page.slice(0, 4), page.slice(4, 8)].map((row, rowIndex) => (
+                  <View key={rowIndex} style={{ flexDirection: 'row', gap: 8 }}>
+                    {row.map((category) => (
+                      <CategoryTile
+                        key={category.spec.key}
+                        category={category}
+                        selected={category.spec.key === categoryKey}
+                        badgeSize={waitingPhoto.photo ? 28 : 38}
+                        tileWidth={tileWidth}
+                        dark={dark}
+                        pal={pal}
+                        onSelect={selectCategory}
+                      />
+                    ))}
+                  </View>
                 ))}
               </View>
             ))}
