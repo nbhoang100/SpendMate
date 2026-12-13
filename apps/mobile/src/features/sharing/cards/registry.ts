@@ -1,12 +1,9 @@
 import type { ShareCardDefinition } from './card-definition';
-import { coveredShareCard } from './covered-card';
 import { fifthShareCard } from './fifth-card';
 import { goalShareCard } from './goal-card';
 import { habitShareCard } from './habit-card';
 import { shopShareCard } from './shop-card';
-import { splitShareCard } from './split-card';
 import { streakShareCard } from './streak-card';
-import { thanksShareCard } from './thanks-card';
 import { yearShareCard } from './year-card';
 
 /**
@@ -29,12 +26,9 @@ export const cardRegistry = {
   goal: goalShareCard,
   habit: habitShareCard,
   streak: streakShareCard,
-  split: splitShareCard,
   year: yearShareCard,
-  covered: coveredShareCard,
   fifth: fifthShareCard,
   shop: shopShareCard,
-  thanks: thanksShareCard,
 } as const satisfies Readonly<Record<string, ShareCardDefinition<unknown>>>;
 
 export type CardId = keyof typeof cardRegistry;

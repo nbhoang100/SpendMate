@@ -21,10 +21,4 @@ export const viQuickAdd: { readonly [Key in keyof typeof enQuickAdd]: Entry } = 
   'quick.in.payLast': 'Tiền lương, như lần trước',
   'quick.in.landing': { other: '+{count} NGÀY · ĐỦ ĐẾN {date}' },
   'quick.in.work': 'VIỆC',
-  'voice.missed': 'Mình chưa nghe rõ.',
-  'voice.heardFirst': 'Mình nghe được {said}. Nói số tiền trước: “45k, phở”.',
-  'voice.sayFirst': 'Nói số tiền trước: “45k, phở”.',
-  'voice.nothingHeard': 'Mình không nghe thấy gì. Micrô đã được cho phép chưa?',
-  'voice.tryAgain': 'Nói lại',
-  'voice.toKeypad': 'Quay lại bàn phím số',
 };

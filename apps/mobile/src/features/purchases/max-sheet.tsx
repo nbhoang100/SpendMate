@@ -35,7 +35,6 @@ import {
 } from './products';
 import { usePurchases } from './purchases-provider';
 import { useMaxStatusLine } from './use-max-status-line';
-import { noteFunnel, noteMaxBought } from '../funnel/funnel-sync';
 import { MAX_CREAM, MAX_FONT, MAX_SOFT } from './max-colours';
 
 /**
@@ -116,12 +115,9 @@ export function MaxSheet() {
   useEffect(() => {
     if (!on || !opened.current) return;
     opened.current = false;
-    // Codes are made for the yearly plan; a redeemed one counts as Max bought.
-    noteMaxBought('yearly');
     haptics.success();
     router.replace({ pathname: '/max-welcome', params: { from } });
   }, [on, opened, router, from]);
-  useEffect(() => noteFunnel({ step: 'max_shown', detail: from }), [from]);
   // The yearly plan is the one the sheet opens on, if the store sells it.
   const plan: MaxSubscription =
     chosen ??
@@ -148,7 +144,6 @@ export function MaxSheet() {
     if (outcome.kind === 'failed') return toast(t('max.failed'));
     if (outcome.kind !== 'purchased') return;
     haptics.success();
-    noteMaxBought(plan);
     if (wanted) companionStore.choose(wanted, (form) => canUseCompanion(form, outcome.customer));
     router.replace({
       pathname: '/max-welcome',

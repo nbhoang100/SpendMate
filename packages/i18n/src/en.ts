@@ -6,7 +6,6 @@ import { enShareCards } from './en-share-cards';
 import { enShareCardsIncome } from './en-share-cards-income';
 import { enShareExt } from './en-share-ext';
 import { enIntents } from './en-intents';
-import { enVoice } from './en-voice';
 import { enSurfaces } from './en-surfaces';
 import { enWidgets } from './en-widgets';
 import { enTogether } from './en-together';
@@ -88,7 +87,6 @@ export const en = {
   ...enIntents,
   ...enCaptureWalk,
   ...enCaptureAlerts,
-  ...enVoice,
   ...enSurfaces,
   ...enWidgets,
   ...enTogether,

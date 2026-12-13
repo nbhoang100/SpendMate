@@ -80,7 +80,6 @@ export const enAndroid = {
   'sharing.photosOff': 'Photo access is off for 6pm.',
 
   'startup.failedSub': 'Nothing is lost. Try again, and if it keeps happening, restart your phone.',
-  'voice.unavailable': 'Voice needs {language} dictation on this phone',
 
   // The privacy promise: this phone, and a backup key that stays on it.
   'onboarding.privacy.phone': 'Only on this phone',

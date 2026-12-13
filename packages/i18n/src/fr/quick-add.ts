@@ -24,10 +24,4 @@ export const frQuickAdd: { readonly [Key in keyof typeof enQuickAdd]: Entry } = 
     other: '+{count} JOURS · COUVERT JUSQU’AU {date}',
   },
   'quick.in.work': 'TRAVAIL',
-  'voice.missed': 'Je n’ai pas compris.',
-  'voice.heardFirst': 'J’ai entendu {said}. Dis d’abord le montant : « 45k, phở ».',
-  'voice.sayFirst': 'Dis d’abord le montant : « 45k, phở ».',
-  'voice.nothingHeard': 'Je n’ai rien entendu. Le micro est-il autorisé ?',
-  'voice.tryAgain': 'Redire',
-  'voice.toKeypad': 'Revenir au pavé',
 };

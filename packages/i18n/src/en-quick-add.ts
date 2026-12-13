@@ -25,10 +25,4 @@ export const enQuickAdd = {
     other: '+{count} DAYS · COVERED TO {date}',
   },
   'quick.in.work': 'WORK',
-  'voice.missed': 'Didn’t catch that.',
-  'voice.heardFirst': 'I heard {said}. Say the amount first: “45k, phở”.',
-  'voice.sayFirst': 'Say the amount first: “45k, phở”.',
-  'voice.nothingHeard': 'I didn’t hear anything. Is the mic allowed?',
-  'voice.tryAgain': 'Try again',
-  'voice.toKeypad': 'Back to the keypad',
 } as const;

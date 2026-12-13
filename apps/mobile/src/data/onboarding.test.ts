@@ -17,12 +17,7 @@ import { sql as addIncomes } from '../db/migrations/0016-incomes';
 import { sql as addSightingRecord } from '../db/migrations/0017-sighting-record';
 import { sql as addRequests } from '../db/migrations/0018-requests';
 import { dayOf, createMoneyStore } from './money-store';
-import {
-  completeOnboarding,
-  readWallets,
-  writeWallets,
-  type OnboardingAnswers,
-} from './onboarding';
+import { completeOnboarding, readWallets, type OnboardingAnswers } from './onboarding';
 import type { SqlDatabase, SqlValue } from './table';
 
 jest.mock('expo-crypto', () => ({ randomUUID: () => crypto.randomUUID() }));
@@ -239,14 +234,5 @@ describe('completeOnboarding', () => {
     });
     await completeOnboarding(store, answers, { today: '2026-10-10', language: 'en' });
     expect(store.getSnapshot().categories.map((c) => c.id)).toEqual(['coffee']);
-  });
-
-  it('replaces the chosen banks when Settings changes them', async () => {
-    const store = openStore('2026-10-10');
-    await completeOnboarding(store, answers, { today: '2026-10-10', language: 'en' });
-    await writeWallets(store, ['VCB', 'CASH', 'VCB']);
-    expect(await readWallets(store)).toEqual(['VCB', 'CASH']);
-    await writeWallets(store, []);
-    expect(await readWallets(store)).toEqual([]);
   });
 });

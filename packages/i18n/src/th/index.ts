@@ -39,7 +39,6 @@ import { thWidgets } from './widgets';
 import { thToday } from './today';
 import { thTogether } from './together';
 import { thTravel } from './travel';
-import { thVoice } from './voice';
 import { thWidgetsGuide } from './widgets-guide';
 import { thYearBook } from './year-book';
 import { thFirstCatch } from './first-catch';
@@ -93,7 +92,6 @@ export const th: Catalogue = {
   ...thIntents,
   ...thCaptureWalk,
   ...thCaptureAlerts,
-  ...thVoice,
   ...thSurfaces,
   ...thWidgets,
   ...thTogether,

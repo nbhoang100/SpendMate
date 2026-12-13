@@ -39,7 +39,6 @@ import { zhHansWidgets } from './widgets';
 import { zhHansToday } from './today';
 import { zhHansTogether } from './together';
 import { zhHansTravel } from './travel';
-import { zhHansVoice } from './voice';
 import { zhHansWidgetsGuide } from './widgets-guide';
 import { zhHansYearBook } from './year-book';
 import { zhHansFirstCatch } from './first-catch';
@@ -93,7 +92,6 @@ export const zhHans: Catalogue = {
   ...zhHansIntents,
   ...zhHansCaptureWalk,
   ...zhHansCaptureAlerts,
-  ...zhHansVoice,
   ...zhHansSurfaces,
   ...zhHansWidgets,
   ...zhHansTogether,

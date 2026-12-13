@@ -36,8 +36,6 @@ const settingsSchema = z.object({
   amounts: z.boolean().optional(),
 });
 
-const memorySchema = z.object({ quietTold: z.record(z.string(), z.string()).optional() });
-
 export interface NotificationMemory {
   readonly quietTold: Readonly<Record<string, string>>;
 }
@@ -74,23 +72,6 @@ export async function writeNotificationSettings(
     store.db.runAsync('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', [
       NOTIFICATION_SETTINGS_KEY,
       JSON.stringify(settings),
-    ]),
-  );
-}
-
-export async function readNotificationMemory(db: SqlDatabase): Promise<NotificationMemory> {
-  const parsed = memorySchema.safeParse(await readJson(db, NOTIFICATION_MEMORY_KEY));
-  return { quietTold: parsed.success ? (parsed.data.quietTold ?? {}) : {} };
-}
-
-export async function writeNotificationMemory(
-  store: Pick<MoneyStore, 'db' | 'exclusive'>,
-  memory: NotificationMemory,
-): Promise<void> {
-  await store.exclusive(() =>
-    store.db.runAsync('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', [
-      NOTIFICATION_MEMORY_KEY,
-      JSON.stringify(memory),
     ]),
   );
 }

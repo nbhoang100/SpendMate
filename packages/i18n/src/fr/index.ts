@@ -39,7 +39,6 @@ import { frWidgets } from './widgets';
 import { frToday } from './today';
 import { frTogether } from './together';
 import { frTravel } from './travel';
-import { frVoice } from './voice';
 import { frWidgetsGuide } from './widgets-guide';
 import { frYearBook } from './year-book';
 import { frFirstCatch } from './first-catch';
@@ -93,7 +92,6 @@ export const fr: Catalogue = {
   ...frIntents,
   ...frCaptureWalk,
   ...frCaptureAlerts,
-  ...frVoice,
   ...frSurfaces,
   ...frWidgets,
   ...frTogether,

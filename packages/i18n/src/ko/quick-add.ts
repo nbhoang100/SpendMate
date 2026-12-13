@@ -21,10 +21,4 @@ export const koQuickAdd: { readonly [Key in keyof typeof enQuickAdd]: Entry } = 
   'quick.in.payLast': '내 월급, 지난번처럼',
   'quick.in.landing': { other: '+{count}일 · {date}까지 충분' },
   'quick.in.work': '일',
-  'voice.missed': '잘 못 들었어요.',
-  'voice.heardFirst': '{said}(이)라고 들었어요. 금액을 먼저 말해 주세요: “45k, 쌀국수”.',
-  'voice.sayFirst': '금액을 먼저 말해 주세요: “45k, 쌀국수”.',
-  'voice.nothingHeard': '아무것도 안 들렸어요. 마이크가 허용돼 있나요?',
-  'voice.tryAgain': '다시 말하기',
-  'voice.toKeypad': '키패드로 돌아가기',
 };

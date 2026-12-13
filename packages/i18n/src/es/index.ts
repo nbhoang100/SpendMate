@@ -39,7 +39,6 @@ import { esWidgets } from './widgets';
 import { esToday } from './today';
 import { esTogether } from './together';
 import { esTravel } from './travel';
-import { esVoice } from './voice';
 import { esWidgetsGuide } from './widgets-guide';
 import { esYearBook } from './year-book';
 import { esFirstCatch } from './first-catch';
@@ -93,7 +92,6 @@ export const es: Catalogue = {
   ...esIntents,
   ...esCaptureWalk,
   ...esCaptureAlerts,
-  ...esVoice,
   ...esSurfaces,
   ...esWidgets,
   ...esTogether,

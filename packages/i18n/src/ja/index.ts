@@ -39,7 +39,6 @@ import { jaWidgets } from './widgets';
 import { jaToday } from './today';
 import { jaTogether } from './together';
 import { jaTravel } from './travel';
-import { jaVoice } from './voice';
 import { jaWidgetsGuide } from './widgets-guide';
 import { jaYearBook } from './year-book';
 import { jaFirstCatch } from './first-catch';
@@ -93,7 +92,6 @@ export const ja: Catalogue = {
   ...jaIntents,
   ...jaCaptureWalk,
   ...jaCaptureAlerts,
-  ...jaVoice,
   ...jaSurfaces,
   ...jaWidgets,
   ...jaTogether,

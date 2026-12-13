@@ -39,7 +39,6 @@ import { idWidgets } from './widgets';
 import { idToday } from './today';
 import { idTogether } from './together';
 import { idTravel } from './travel';
-import { idVoice } from './voice';
 import { idWidgetsGuide } from './widgets-guide';
 import { idYearBook } from './year-book';
 import { idFirstCatch } from './first-catch';
@@ -93,7 +92,6 @@ export const id: Catalogue = {
   ...idIntents,
   ...idCaptureWalk,
   ...idCaptureAlerts,
-  ...idVoice,
   ...idSurfaces,
   ...idWidgets,
   ...idTogether,

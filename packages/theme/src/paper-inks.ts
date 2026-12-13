@@ -158,15 +158,6 @@ export const shareCardInk = {
 /** The dim behind a keypad sheet laid over a screen, the same in every look. */
 export const sheetScrim = 'rgba(10,6,18,.45)';
 
-/**
- * Voice's fixed inks, the same in every look: the status dot once a spend is heard, and the glow
- * under the microphone while it listens.
- */
-export const voiceInk = {
-  heard: '#3cb371',
-  listeningGlow: '0 10px 26px rgba(255,120,70,.4)',
-} as const;
-
 /** A spend's photo, paper-clipped to it: the print's white frame, the clip, the empty slot. */
 export const photoInk = {
   /** The white border of the print. */

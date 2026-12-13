@@ -21,10 +21,4 @@ export const idQuickAdd: { readonly [Key in keyof typeof enQuickAdd]: Entry } = 
   'quick.in.payLast': 'Gajimu, seperti terakhir kali',
   'quick.in.landing': { other: '+{count} HARI · CUKUP SAMPAI {date}' },
   'quick.in.work': 'KERJA',
-  'voice.missed': 'Aku belum menangkapnya.',
-  'voice.heardFirst': 'Aku dengar {said}. Sebut jumlahnya dulu: “45k, phở”.',
-  'voice.sayFirst': 'Sebut jumlahnya dulu: “45k, phở”.',
-  'voice.nothingHeard': 'Aku tidak dengar apa-apa. Mikrofon sudah diizinkan?',
-  'voice.tryAgain': 'Coba lagi',
-  'voice.toKeypad': 'Kembali ke papan angka',
 };

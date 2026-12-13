@@ -39,7 +39,6 @@ import { deWidgets } from './widgets';
 import { deToday } from './today';
 import { deTogether } from './together';
 import { deTravel } from './travel';
-import { deVoice } from './voice';
 import { deWidgetsGuide } from './widgets-guide';
 import { deYearBook } from './year-book';
 import { deFirstCatch } from './first-catch';
@@ -93,7 +92,6 @@ export const de: Catalogue = {
   ...deIntents,
   ...deCaptureWalk,
   ...deCaptureAlerts,
-  ...deVoice,
   ...deSurfaces,
   ...deWidgets,
   ...deTogether,

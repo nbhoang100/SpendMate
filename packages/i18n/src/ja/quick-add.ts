@@ -21,10 +21,4 @@ export const jaQuickAdd: { readonly [Key in keyof typeof enQuickAdd]: Entry } = 
   'quick.in.payLast': 'あなたの給料、前回と同じ',
   'quick.in.landing': { other: '+{count}日 · {date}まで足りる' },
   'quick.in.work': '仕事',
-  'voice.missed': 'うまく聞き取れませんでした。',
-  'voice.heardFirst': '{said}と聞こえました。先に金額を言ってください：「45k、フォー」。',
-  'voice.sayFirst': '先に金額を言ってください：「45k、フォー」。',
-  'voice.nothingHeard': '何も聞こえませんでした。マイクは許可されていますか？',
-  'voice.tryAgain': 'もう一度',
-  'voice.toKeypad': 'キーパッドに戻る',
 };

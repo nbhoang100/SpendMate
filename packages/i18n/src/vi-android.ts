@@ -71,7 +71,6 @@ export const viAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'sharing.photosOff': 'SpendMate chưa được lưu vào thư viện ảnh.',
 
   'startup.failedSub': 'Không mất gì đâu. Thử lại nhé, nếu vẫn vậy thì khởi động lại điện thoại.',
-  'voice.unavailable': 'Giọng nói cần tính năng đọc chính tả {language} trên điện thoại này',
 
   'onboarding.privacy.phone': 'Chỉ trên điện thoại này',
   'onboarding.privacy.backupSub': 'Khoá bằng chìa không bao giờ rời máy này',

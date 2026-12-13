@@ -6,7 +6,6 @@ import { openMemoryDb } from '../features/backup/test/memory-db';
 import { moneyActions } from './money-actions';
 import { createMoneyStore, periodOf } from './money-store';
 import { DEFAULT_PLAN, writePlan } from './plan-settings';
-import { readRememberedMoney } from './remembered-money';
 
 jest.mock('expo-crypto', () => ({ randomUUID: () => crypto.randomUUID() }));
 
@@ -93,8 +92,11 @@ describe('placing a pay', () => {
 
   it('remembers the sender: its pay, and where other money from a sender was saved', async () => {
     const { store, actions, row } = await open();
-    const remembered = await readRememberedMoney(store);
-    expect(remembered.get(merchantKeyOf(SENDER))).toMatchObject({
+    const remembered = await store.tables.rules.select(
+      'WHERE money_in IS NOT NULL OR work IS NOT NULL',
+      [],
+    );
+    expect(remembered.find((rule) => rule.merchantKey === merchantKeyOf(SENDER))).toMatchObject({
       moneyIn: 'pay',
       incomeId: 'shifts',
       learnedTimes: 0,
@@ -103,7 +105,11 @@ describe('placing a pay', () => {
 
     const gift = await row(TODAY, 500_000, 'Mẹ');
     await actions.placeMoneyIn(gift.id, { moneyIn: 'saved', savedTo: 'dalat' });
-    expect((await readRememberedMoney(store)).get(merchantKeyOf('Mẹ'))).toMatchObject({
+    const after = await store.tables.rules.select(
+      'WHERE money_in IS NOT NULL OR work IS NOT NULL',
+      [],
+    );
+    expect(after.find((rule) => rule.merchantKey === merchantKeyOf('Mẹ'))).toMatchObject({
       moneyIn: 'saved',
       savedTo: 'dalat',
     });

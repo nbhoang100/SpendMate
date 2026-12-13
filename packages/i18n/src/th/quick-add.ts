@@ -21,10 +21,4 @@ export const thQuickAdd: { readonly [Key in keyof typeof enQuickAdd]: Entry } = 
   'quick.in.payLast': 'เงินเดือนของคุณ เหมือนครั้งก่อน',
   'quick.in.landing': { other: '+{count} วัน · พอถึง {date}' },
   'quick.in.work': 'งาน',
-  'voice.missed': 'ยังฟังไม่ทัน',
-  'voice.heardFirst': 'ได้ยินว่า {said} บอกยอดเงินก่อนนะ เช่น “45k ก๋วยเตี๋ยว”',
-  'voice.sayFirst': 'บอกยอดเงินก่อนนะ เช่น “45k ก๋วยเตี๋ยว”',
-  'voice.nothingHeard': 'ไม่ได้ยินอะไรเลย อนุญาตไมค์แล้วหรือยัง',
-  'voice.tryAgain': 'พูดอีกครั้ง',
-  'voice.toKeypad': 'กลับไปที่แป้นตัวเลข',
 };

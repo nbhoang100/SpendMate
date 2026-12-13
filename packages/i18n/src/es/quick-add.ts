@@ -24,10 +24,4 @@ export const esQuickAdd: { readonly [Key in keyof typeof enQuickAdd]: Entry } = 
     other: '+{count} DÍAS · CUBIERTO HASTA {date}',
   },
   'quick.in.work': 'TRABAJO',
-  'voice.missed': 'No te he entendido.',
-  'voice.heardFirst': 'He oído {said}. Di primero el importe: “45k, phở”.',
-  'voice.sayFirst': 'Di primero el importe: “45k, phở”.',
-  'voice.nothingHeard': 'No he oído nada. ¿Está permitido el micro?',
-  'voice.tryAgain': 'Otra vez',
-  'voice.toKeypad': 'Volver al teclado',
 };

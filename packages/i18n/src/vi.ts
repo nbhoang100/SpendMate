@@ -6,7 +6,6 @@ import { viShareCards } from './vi-share-cards';
 import { viShareCardsIncome } from './vi-share-cards-income';
 import { viShareExt } from './vi-share-ext';
 import { viIntents } from './vi-intents';
-import { viVoice } from './vi-voice';
 import { viSurfaces } from './vi-surfaces';
 import { viWidgets } from './vi-widgets';
 import { viTogether } from './vi-together';
@@ -89,7 +88,6 @@ export const vi: Catalogue = {
   ...viIntents,
   ...viCaptureWalk,
   ...viCaptureAlerts,
-  ...viVoice,
   ...viSurfaces,
   ...viWidgets,
   ...viTogether,

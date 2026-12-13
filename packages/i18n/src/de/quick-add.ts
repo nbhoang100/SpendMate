@@ -24,10 +24,4 @@ export const deQuickAdd: { readonly [Key in keyof typeof enQuickAdd]: Entry } = 
     other: '+{count} TAGE · REICHT BIS {date}',
   },
   'quick.in.work': 'ARBEIT',
-  'voice.missed': 'Das hab ich nicht verstanden.',
-  'voice.heardFirst': 'Ich habe {said} gehört. Sag zuerst den Betrag: „45k, Pho“.',
-  'voice.sayFirst': 'Sag zuerst den Betrag: „45k, Pho“.',
-  'voice.nothingHeard': 'Ich habe nichts gehört. Ist das Mikro erlaubt?',
-  'voice.tryAgain': 'Noch mal',
-  'voice.toKeypad': 'Zurück zum Ziffernblock',
 };

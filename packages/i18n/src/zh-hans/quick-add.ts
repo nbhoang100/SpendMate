@@ -21,10 +21,4 @@ export const zhHansQuickAdd: { readonly [Key in keyof typeof enQuickAdd]: Entry 
   'quick.in.payLast': '你的工资，和上次一样',
   'quick.in.landing': { other: '+{count} 天 · 够用到 {date}' },
   'quick.in.work': '工作',
-  'voice.missed': '我没听清。',
-  'voice.heardFirst': '我听到的是{said}。先说金额：“45k，河粉”。',
-  'voice.sayFirst': '先说金额：“45k，河粉”。',
-  'voice.nothingHeard': '什么都没听到。麦克风允许了吗？',
-  'voice.tryAgain': '再说一次',
-  'voice.toKeypad': '回到键盘',
 };

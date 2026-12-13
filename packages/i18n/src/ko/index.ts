@@ -39,7 +39,6 @@ import { koWidgets } from './widgets';
 import { koToday } from './today';
 import { koTogether } from './together';
 import { koTravel } from './travel';
-import { koVoice } from './voice';
 import { koWidgetsGuide } from './widgets-guide';
 import { koYearBook } from './year-book';
 import { koFirstCatch } from './first-catch';
@@ -93,7 +92,6 @@ export const ko: Catalogue = {
   ...koIntents,
   ...koCaptureWalk,
   ...koCaptureAlerts,
-  ...koVoice,
   ...koSurfaces,
   ...koWidgets,
   ...koTogether,
