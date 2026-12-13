@@ -1,11 +1,15 @@
 import { useState } from 'react';
-import { Image, Pressable, ScrollView, Text, View } from 'react-native';
+import { Image, Pressable, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import Animated, {
   Easing,
   FadeIn,
+  interpolate,
   ReduceMotion,
   SlideInDown,
+  useAnimatedScrollHandler,
+  useAnimatedStyle,
+  useSharedValue,
 } from 'react-native-reanimated';
 
 import type { CategoryRow, SpendRow } from '@6pm/domain';
@@ -133,6 +137,19 @@ export function DayDetail({
     title: string;
     subtitle: string;
   } | null>(null);
+  // Lucian #309 parallax, synced with Home: the day header drifts slower and
+  // fades while the rows rise over it.
+  const scrollY = useSharedValue(0);
+  const onScroll = useAnimatedScrollHandler((event) => {
+    scrollY.value = event.contentOffset.y;
+  });
+  const headStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(scrollY.value, [0, 90], [1, 0.35], 'clamp'),
+    transform: [
+      { translateY: interpolate(scrollY.value, [0, 120], [0, 18], 'clamp') },
+      { scale: interpolate(scrollY.value, [0, 120], [1, 0.96], 'clamp') },
+    ],
+  }));
   const date = dateOfDay(day);
   const total = spends.reduce((sum, spend) => sum + Math.abs(spend.amount), 0);
   const title = dayLabel(date, language);
@@ -188,7 +205,7 @@ export function DayDetail({
             backgroundColor: pal.surface2,
           }}
         />
-        <View style={{ alignItems: 'center', gap: 2 }}>
+        <Animated.View style={[{ alignItems: 'center', gap: 2 }, headStyle]}>
           <Text style={{ ...body(18, 800), color: pal.ink, textAlign: 'center' }}>{title}</Text>
           <Text style={{ ...body(11, 800), letterSpacing: 1.3, color: pal.ink3, marginTop: 6 }}>
             {t('v2.common.dayTotal')}
@@ -196,7 +213,7 @@ export function DayDetail({
           <Text style={{ ...body(27, 800), fontWeight: '900', color: pal.red }}>
             {moneyText(total)}
           </Text>
-        </View>
+        </Animated.View>
 
         <View
           style={{
@@ -243,7 +260,9 @@ export function DayDetail({
           })}
         </View>
 
-        <ScrollView
+        <Animated.ScrollView
+          onScroll={onScroll}
+          scrollEventThrottle={16}
           style={{ height: gridHeight }}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ gap: 8, paddingBottom: 4 }}
@@ -365,7 +384,35 @@ export function DayDetail({
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                       {photos.length === 0 ? (
                         <CategoryBadge category={category} dark={dark} size={42} />
-                      ) : null}
+                      ) : (
+                        <PressScale
+                          scaleTo={0.96}
+                          accessibilityRole="imagebutton"
+                          accessibilityLabel={t('v2.today.viewPhoto', { title })}
+                          onPress={() =>
+                            setViewing({
+                              uri: photoUri(photos[0] as string),
+                              title,
+                              subtitle: `${timeText(spend.at)} · −${moneyText(spend.amount)}`,
+                            })
+                          }
+                          style={{
+                            width: 46,
+                            height: 46,
+                            borderRadius: 14,
+                            overflow: 'hidden',
+                            borderWidth: 1,
+                            borderColor: pal.line,
+                            backgroundColor: pal.surface2,
+                          }}
+                        >
+                          <Image
+                            source={{ uri: photoUri(photos[0] as string) }}
+                            resizeMode="cover"
+                            style={{ width: '100%', height: '100%' }}
+                          />
+                        </PressScale>
+                      )}
                       <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
                         <Text numberOfLines={1} style={{ ...body(14.5, 800), color: pal.ink }}>
                           {title}
@@ -378,9 +425,9 @@ export function DayDetail({
                         −{moneyText(spend.amount)}
                       </Text>
                     </View>
-                    {photos.length > 0 ? (
+                    {photos.length > 1 ? (
                       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 7 }}>
-                        {photos.map((name) => (
+                        {photos.slice(1).map((name) => (
                           <PressScale
                             key={name}
                             scaleTo={0.96}
@@ -417,7 +464,7 @@ export function DayDetail({
               );
             })
           )}
-        </ScrollView>
+        </Animated.ScrollView>
 
         <View style={{ flexDirection: 'row', gap: 10 }}>
           <PressScale

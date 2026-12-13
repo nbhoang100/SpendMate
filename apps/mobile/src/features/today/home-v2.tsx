@@ -158,12 +158,20 @@ export function HomeV2() {
   const heroWrapStyle = useAnimatedStyle(() => ({
     height: interpolate(scrollY.value, [0, 162], [HERO_OPEN_HEIGHT, HERO_MIN_HEIGHT], 'clamp'),
   }));
+  // Lucian #309 parallax: the cat card drifts slower than the scroll and fades,
+  // the calendar rises over it, and a warm hue wash deepens with the scroll.
   const heroCardStyle = useAnimatedStyle(() => ({
-    opacity: interpolate(scrollY.value, [0, 64], [1, 0], 'clamp'),
+    opacity: interpolate(scrollY.value, [0, 118], [1, 0], 'clamp'),
     transform: [
-      { translateY: interpolate(scrollY.value, [0, 162], [0, -178], 'clamp') },
-      { scale: interpolate(scrollY.value, [0, 162], [1, 0.97], 'clamp') },
+      { translateY: interpolate(scrollY.value, [0, 162], [0, 44], 'clamp') },
+      { scale: interpolate(scrollY.value, [0, 162], [1, 0.94], 'clamp') },
     ],
+  }));
+  const calendarStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: interpolate(scrollY.value, [0, 162], [26, 0], 'clamp') }],
+  }));
+  const hueStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(scrollY.value, [0, 320], [0, dark ? 0.16 : 0.22], 'clamp'),
   }));
   const headerRowStyle = useAnimatedStyle(() => ({
     height: interpolate(scrollY.value, [0, 162], [rowH, 0], 'clamp'),
@@ -395,6 +403,19 @@ export function HomeV2() {
   return (
     <View style={{ flex: 1, backgroundColor: pal.bg }}>
       <SystemBars dark={dark} />
+      <Animated.View
+        pointerEvents="none"
+        style={[
+          {
+            position: 'absolute',
+            inset: 0,
+            experimental_backgroundImage: dark
+              ? 'linear-gradient(180deg,#7C4A03,#3A1E28)'
+              : 'linear-gradient(180deg,#F6BD60,#FBE0E6)',
+          },
+          hueStyle,
+        ]}
+      />
       <Animated.ScrollView
         onScroll={onScroll}
         scrollEventThrottle={16}
@@ -481,16 +502,19 @@ export function HomeV2() {
             monthPhotoCount > 0 ? t('v2.today.photosChip', { count: monthPhotoCount }) : undefined
           }
         />
-        <View
-          style={{
-            backgroundColor: pal.surface,
-            borderWidth: 1,
-            borderColor: pal.line,
-            borderRadius: 22,
-            padding: 14,
-            gap: 10,
-            boxShadow: pal.shadow,
-          }}
+        <Animated.View
+          style={[
+            {
+              backgroundColor: pal.surface,
+              borderWidth: 1,
+              borderColor: pal.line,
+              borderRadius: 22,
+              padding: 14,
+              gap: 10,
+              boxShadow: pal.shadow,
+            },
+            calendarStyle,
+          ]}
         >
           <View style={{ flexDirection: 'row' }}>
             {weekdayHeaderLabels(language).map((label) => (
@@ -701,7 +725,7 @@ export function HomeV2() {
               <Symbol name="settings" size={18} color={pal.ink2} />
             </PressScale>
           </View>
-        </View>
+        </Animated.View>
 
         <SectionHeading
           pal={pal}
