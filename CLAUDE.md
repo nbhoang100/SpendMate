@@ -1,59 +1,82 @@
-# 6pm: agent contract
+# SpendMate: agent contract
 
-Binding for every coding agent working on 6pm v2 (branch `main` of `at6pm/6pm`).
+Binding for every coding agent working on SpendMate (`nbhoang100/SpendMate`, branch
+`spendmate`). SpendMate is a customized fork of the open-source
+[6pm](https://github.com/at6pm/6pm) by Odd Eggs Studio (Apache-2.0, see `NOTICE`).
+It is not an official 6pm release.
 
-## Read before coding
+## Product rules that never bend
 
-1. [docs/product-decisions.md](docs/product-decisions.md) §1 (rules that never bend) and the section your task touches.
-2. Your phase file in `plans/261010-1743-6pm-v2-full-build/`, then your task.
-3. [docs/tech-decisions.md](docs/tech-decisions.md) §1 and §4 (motion contract); [docs/design-system.md](docs/design-system.md) for any UI.
-4. For interface work: the prototype markup for your screen (`design/prototype/6pm App.dc.html`, line refs in `plans/reports/design-inventory-*.md`) and its renders in `design/renders/`.
+- **Spending only.** No income entry, no income statistics. Removed upstream
+  features stay removed: work/takings, owed/split, together/shared pots,
+  travel/FX, inbox, old looks/themes/fonts, Ask/Insights generators, voice input.
+- **No upstream server.** No calls to at6pm services, no upstream keys/DSNs.
+  Backup/restore is local-file only (encrypted export/import).
+- **Keep old data readable.** Schema, migrations and backup fields for removed
+  features are never deleted; downgrading must still read existing data.
+- **Max framework stays as-is** until the owner decides otherwise. All 10
+  languages stay. `apps/api`, `apps/web` and Android code stay for a future APK.
+- **UI syncs with Home:** warm paper `#FAF5EC`, cream cards `#FFFDF6`, amber
+  `#dd8a0b`/`#f6bd60`, orange-cat mascot. Reuse existing components; never
+  invent a new style. Tabs: Hôm nay / Báo cáo / Nhật ký / Cài đặt. VND only.
+- **No voice recording/input anywhere.** Camera stays mic-free.
 
-Precedence: product decisions > phase file > prototype > older reports.
+## How work is approved
 
-## The bar
+- Bug-fix rounds: owner sends a bug list → list is recorded → owner approves →
+  code and build right away. No sketching for bug fixes.
+- New UI: sketch first, owner picks, then build exactly as chosen. Sketch
+  approval is not implementation approval.
+- Only change what the approved list asks. Touch nothing else
+  (`karpathy-guidelines` is the default for all coding).
+- One commit per approved item/stage. The branch stays green after every commit.
 
-- **Native feel is the product.** UI-thread animation only (Reanimated worklets, Gesture Handler). Every state change animates with the prototype's curve. No layout jumps, no blank frames, no JS-thread `Animated`.
-- **Pixel- and colour-exact.** Sizes, radii, spacing, type and colour come from the prototype; colour only through `@6pm/theme`. Compare against `design/renders/` before calling UI done.
-- **Real behaviour only.** No fake timers standing in for real work (the prototype fakes camera, payments and Ask; we don't).
+## Release process
 
-## How to work
-
-- **Owns list.** Change only files your task lists. Needing more: stop and report `NEEDS_CONTEXT`.
-- **Tests where they protect behaviour:** money maths, the close state machine, parsers (VietQR, amounts, receipts), sync/backup, permissions, purchases. No snapshot tests. Run only the file you changed locally: `pnpm --filter @6pm/<pkg> test -- <file>`.
-- **No ids in code.** No plan, phase or task ids in code, comments, test names or commits. No "MVP", "v2", "later" for designed behaviour.
-- **Undesigned states** are built from existing components and logged in `docs/undesigned-states.md` (screen, state, reason).
-- Copy is never hard-coded in a screen: it comes from `@6pm/i18n` (en + vi). Companion lines come from the companion catalogue.
+- Version lives in `APP_VERSION` (`apps/mobile/app.config.ts`). The git tag must
+  match it exactly: `spendmate-v${APP_VERSION}`. If a Release for that tag
+  already exists, bump the version first — never republish.
+- Before tagging: `git switch spendmate && git pull && git log -1 --oneline`
+  and verify HEAD is the intended commit. The owner tags and pushes tags
+  himself; agents never tag.
+- `.github/workflows/build-ipa.yml` builds the unsigned IPA on tag push and
+  publishes the Release plus `spendmate-source.json` (forced-update check reads
+  it; `minVersion` has a 3-day grace). Agents cannot edit workflow files.
+- `release-notes.md` holds only the latest release's notes; it becomes the
+  Release notes and the source JSON description verbatim.
+- File deletions that span many files are queued as one explicit `git rm` line
+  for the owner to run, in stage order, after the edit commit that removed all
+  references. Simulate the deletion locally before handing over the line.
 
 ## Repo conventions
 
-- Packages are `@6pm/<dir>`, ESM, export TS source. Versions live in the `catalog:` of `pnpm-workspace.yaml`; pnpm 12 blocks install scripts unless listed under `allowBuilds`.
-- TypeScript 6 strict (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `verbatimModuleSyntax`). Named exports except route files and configs. Files ≤ 600 lines.
+- Packages are `@6pm/<dir>` (upstream names kept), ESM, export TS source.
+  Versions live in the `catalog:` of `pnpm-workspace.yaml`; pnpm 12 blocks
+  install scripts unless listed under `allowBuilds`.
+- TypeScript strict (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`,
+  `verbatimModuleSyntax`). Named exports except route files and configs.
+  Files ≤ 600 lines.
 - Relative imports are extensionless (Metro cannot map `.js` to `.ts`).
-- Money is integer đồng. All money/time maths lives in `@6pm/domain`, never in a screen.
+- Money is integer đồng. All money/time maths lives in `@6pm/domain`, never in
+  a screen. Copy comes from `@6pm/i18n` (10 languages), never hard-coded.
+- Native feel: UI-thread animation only (Reanimated worklets, Gesture Handler).
+  No JS-thread `Animated`, no layout jumps.
 - Run `pnpm exec prettier --write` on what you changed.
 
-## This Mac
+## Verification gate (before every push)
 
-- Native work is checked on the local iOS simulator (Xcode 27, iOS 27 runtime): the commands are in [docs/tech-decisions.md](docs/tech-decisions.md) §6. CI's `native-build.yml` stays the gate for signed and TestFlight builds. `apps/mobile/ios` is generated and ignored; regenerate it after any native change (`expo prebuild -p ios --clean`).
-- Kill only process ids you started. Never `pkill -f` / `killall`. Never `git stash`.
-- Temp files go in the session scratchpad, never the repo.
+- Typecheck + relevant tests locally; domain tests with `TZ=Asia/Ho_Chi_Minh`.
+- Gate is "no new reds" against the known baseline; never push red.
+- Swift/native does not compile locally — CI build is the final gate for native
+  changes. Say so when a change touches native code or config.
 
 ## Secrets
 
-Only `.env.example` files are committed. Never print a secret value; list names only.
+Only `.env.example` files are committed. Never print a secret value; list names
+only. No upstream Sentry/RevenueCat credentials — owner's own keys only, when
+the owner provides them.
 
 ## Commits
 
-Branch from `main` as `feat/<area>-<behaviour>`; conventional commits; one commit per task; no AI references or attribution lines.
-
-## Status
-
-End every pass with:
-
-```
-Status: DONE | DONE_WITH_CONCERNS | BLOCKED | NEEDS_CONTEXT
-Summary: one or two sentences
-Evidence: tests run, screenshots compared; what was not checked
-Concerns/Blockers: optional
-```
+Conventional commits on branch `spendmate`; one commit per approved item; no AI
+references or attribution lines. Decisions are recorded in `docs/adr/`.

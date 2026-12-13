@@ -1,5 +1,5 @@
 {
-  "name": "6pm",
+  "name": "spendmate",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.6.0",
@@ -25,7 +25,11 @@
     "typescript-eslint": "catalog:",
     "vitest": "catalog:"
   },
-  "homepage": "https://at6pm.app",
-  "author": "Odd Eggs Studio <hello@at6pm.app> (https://oddeggs.studio)",
-  "license": "Apache-2.0"
+  "homepage": "https://github.com/nbhoang100/SpendMate",
+  "author": "NB",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nbhoang100/SpendMate.git"
+  }
 }

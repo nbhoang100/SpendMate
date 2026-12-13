@@ -8,7 +8,7 @@
 
 Ứng dụng quản lý chi tiêu cá nhân cho iPhone
 
-![Version](https://img.shields.io/badge/Version-6.0.5-005548)
+![Version](https://img.shields.io/badge/Version-6.0.6-005548)
 ![Platform](https://img.shields.io/badge/Platform-iOS-black)
 ![iOS](https://img.shields.io/badge/iOS-17%2B-blue)
 ![License](https://img.shields.io/badge/License-Apache%202.0-orange)
@@ -163,7 +163,8 @@ và phát hành IPA. Nhánh phát hành hiện tại: `spendmate`.
 
 ## Phiên bản
 
-- **6.0.5** (2026-12-11) — bản hiện tại: sửa theo list sau khi test 6.0.2 — mở đầu hạ cụm
+- **6.0.6** (2026-12-12) — bản hiện tại.
+- **6.0.5** (2026-12-11) — sửa theo list sau khi test 6.0.2 — mở đầu hạ cụm
   chào mừng, thẻ biểu đồ to hơn; Hôm nay thẻ vàng nổi bật hơn, cụm Ghi gần nhất dài xuống
   gần thanh tab, danh mục Thêm chi tiêu về lưới 2 hàng; Cài đặt đồng bộ animation và sửa
   nút bị thanh tab che; widget hiện xem trước dữ liệu thật, chỉ còn 3 kiểu.

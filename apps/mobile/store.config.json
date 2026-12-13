@@ -1,57 +1,53 @@
 {
   "configVersion": 0,
   "apple": {
-    "copyright": "2026 Odd Eggs Studio",
-    "categories": ["FINANCE", "PRODUCTIVITY"],
+    "copyright": "2026 NB",
+    "categories": [
+      "FINANCE",
+      "PRODUCTIVITY"
+    ],
     "info": {
       "en-US": {
-        "title": "6pm: Safe to Spend",
-        "subtitle": "Daily budget & expense tracker",
-        "description": "Most budget apps want an hour a week. 6pm wants one minute a day. All day it catches what you spend — Apple Pay, receipt photos, bank emails, your voice. At six, you swipe once to close the day. Tomorrow morning you get one number: what’s safe to spend today.\n\nKNOW WHAT’S SAFE TO SPEND TODAY\nOne number on your Today screen, worked out from your pay, your bills and what you have already spent. Spend less today and tomorrow’s number grows.\n\nCLOSE YOUR DAY IN ONE SWIPE\nAt six, 6pm shows what it caught. Keep it, edit it, or mark it not yours, then swipe once. The day is closed.\n\nSIX WAYS TO LOG, ONE INBOX\nApple Pay taps, receipt photos, forwarded bank emails, VietQR scans, your voice and a quick keypad. Everything lands in one inbox for the close.\n\nASK BEFORE YOU SPEND\nCan I afford a dinner on Saturday? Ask 6pm answers from your own numbers.\n\nA BUDGET PLANNER THAT PAYS YOU FIRST\nBills are set aside and pots fill each pay cycle before anything is called spendable.\n\nA MONEY DIARY YOU’LL ACTUALLY KEEP\nEvery closed day is a page. Look back at a month in one glance.\n\nLOOKS AND COMPANIONS\nEleven looks, from Sơn Mài lacquer to Neon Alley, that follow your real clock from dawn to midnight. Six companions keep you company, and your Home Screen icon can follow the one you pick.\n\nPRIVATE BY DESIGN\nNo bank login, ever. Your money stays encrypted on your iPhone. Ask can run on this iPhone, offline. 6pm is open source.\n\n6pm is free. 6pm Max adds every look, unlimited Ask and pots, Travel mode, the Year book, encrypted backup and export, and widgets in your look.\n\n6pm is not affiliated with or endorsed by any bank, wallet or payment network it works with. Bank and wallet names belong to their owners.\n\nTerms of Use: https://at6pm.app/terms\nPrivacy Policy: https://at6pm.app/privacy",
+        "title": "SpendMate",
+        "subtitle": "Personal expense tracker",
+        "description": "SpendMate is a personal expense tracker for iPhone. Expenses only — no income entry, no income statistics. Every screen and report is about money spent.\n\nTODAY\nA warm calendar of your spending month, with receipt photos stacked on each day. Tap a day to see its spends as a list or timeline, then tap any spend for full detail.\n\nLOG IN SECONDS\nQuick keypad, VietQR scan, receipt photo or photo picker. Amounts in Vietnamese đồng.\n\nREPORTS AND POTS\nMonthly totals, daily average, top categories, per-category limits, and savings pots with progress.\n\nPRIVATE BY DESIGN\nNo bank login, ever. Your data stays encrypted on your iPhone, with local-file backup and restore. No upstream server.\n\nSpendMate is a customized fork of the open-source 6pm project by Odd Eggs Studio, licensed under Apache-2.0. It is not an official 6pm release and is not affiliated with or endorsed by any bank, wallet or payment network. Bank and wallet names belong to their owners.",
         "keywords": [
           "money",
-          "planner",
-          "saving",
+          "expense",
+          "tracker",
           "finance",
           "receipt",
           "scanner",
-          "allowance",
           "vietqr",
-          "couple",
-          "travel",
-          "wallet",
           "diary",
-          "cash"
+          "cash",
+          "budget"
         ],
-        "promoText": "Catch every spend all day, swipe once at six, wake up to one number you can safely spend. Free, private, no bank login.",
-        "marketingUrl": "https://at6pm.app",
-        "supportUrl": "https://at6pm.app",
-        "privacyPolicyUrl": "https://at6pm.app/privacy"
+        "promoText": "Expenses only, private by design: log in seconds, see your month at a glance. No bank login.",
+        "marketingUrl": "https://github.com/nbhoang100/SpendMate",
+        "supportUrl": "https://github.com/nbhoang100/SpendMate",
+        "privacyPolicyUrl": "https://github.com/nbhoang100/SpendMate"
       },
       "vi": {
-        "title": "6pm: Quản lý chi tiêu",
-        "subtitle": "Sổ thu chi tự ghi, chốt lúc 6h",
-        "description": "Phần lớn app chi tiêu cần một giờ mỗi tuần. 6pm chỉ cần một phút mỗi ngày. Cả ngày, app tự ghi: VietQR, biên lai, email từ 31 ngân hàng và ví, giọng nói. Sáu giờ tối, bạn vuốt một lần để chốt ngày. Sáng mai, chỉ một con số: hôm nay tiêu được bao nhiêu.\n\nBIẾT HÔM NAY TIÊU ĐƯỢC BAO NHIÊU\nMột con số trên màn hình Hôm nay, tính từ lương, hoá đơn và những gì bạn đã tiêu. Hôm nay tiêu ít hơn, ngày mai con số lớn hơn.\n\nCHỐT NGÀY BẰNG MỘT CÚ VUỐT\nSáu giờ tối, 6pm cho bạn xem những gì đã ghi. Giữ, sửa hoặc đánh dấu không phải của bạn, rồi vuốt một lần. Ngày đã chốt.\n\nSÁU CÁCH GHI, MỘT HỘP THƯ\nQuét VietQR, chụp biên lai, chuyển tiếp email ngân hàng, Apple Pay, giọng nói và bàn phím nhanh. Mọi khoản về một hộp thư để chốt ngày.\n\nHỎI TRƯỚC KHI TIÊU\nThứ Bảy đi ăn 2 triệu có được không? Hỏi 6pm trả lời từ chính con số của bạn.\n\nKẾ HOẠCH CHI TIÊU TRẢ CHO BẠN TRƯỚC\nHoá đơn được để riêng, các hũ được nạp mỗi kỳ lương trước khi tính tiền được tiêu.\n\nNHẬT KÝ CHI TIÊU BẠN SẼ GIỮ ĐƯỢC\nMỗi ngày đã chốt là một trang. Nhìn lại cả tháng trong một cái liếc.\n\nGIAO DIỆN VÀ BẠN ĐỒNG HÀNH\nMười một giao diện, từ Sơn Mài đến Neon Alley, đổi theo giờ thật từ bình minh đến nửa đêm. Sáu bạn đồng hành ở bên bạn, và icon trên màn hình chính có thể theo bạn đồng hành bạn chọn.\n\nRIÊNG TƯ TỪ ĐẦU\nKhông bao giờ hỏi mật khẩu ngân hàng. Dữ liệu được mã hoá trên iPhone. Hỏi 6pm có thể chạy ngay trên máy, không cần mạng. 6pm là mã nguồn mở.\n\n6pm miễn phí. 6pm Max mở mọi giao diện, Hỏi và hũ không giới hạn, chế độ Du lịch, Sổ năm, sao lưu mã hoá và xuất dữ liệu, cùng widget theo giao diện của bạn.\n\n6pm không liên kết với, và không được bảo trợ bởi, bất kỳ ngân hàng, ví điện tử hay mạng thanh toán nào. Tên ngân hàng và ví thuộc về chủ sở hữu của chúng.\n\nĐiều khoản sử dụng: https://at6pm.app/vi/terms\nChính sách quyền riêng tư: https://at6pm.app/vi/privacy",
+        "title": "SpendMate",
+        "subtitle": "Quản lý chi tiêu cá nhân",
+        "description": "SpendMate là ứng dụng quản lý chi tiêu cá nhân cho iPhone. Chỉ quản lý chi tiêu — không nhập thu nhập, không thống kê thu nhập. Mọi màn hình và báo cáo đều nói về khoản đã chi.\n\nHÔM NAY\nLịch chi tiêu theo tháng trên nền giấy ấm, ảnh hoá đơn chồng trên từng ngày. Bấm vào ngày xem Danh sách hoặc Dòng thời gian, bấm khoản chi xem chi tiết đầy đủ.\n\nGHI TRONG VÀI GIÂY\nBàn phím số nhanh, quét VietQR, chụp hoá đơn hoặc chọn ảnh. Số tiền theo đồng Việt Nam.\n\nBÁO CÁO VÀ HŨ TIẾT KIỆM\nTổng chi tháng, trung bình mỗi ngày, danh mục chi nhiều nhất, hạn mức từng danh mục và hũ tiết kiệm có tiến độ.\n\nRIÊNG TƯ TỪ ĐẦU\nKhông bao giờ hỏi mật khẩu ngân hàng. Dữ liệu mã hoá trên iPhone của bạn, sao lưu và khôi phục bằng file local. Không máy chủ gốc.\n\nSpendMate là bản phát triển tùy chỉnh dựa trên dự án mã nguồn mở 6pm của Odd Eggs Studio, giấy phép Apache-2.0. Đây không phải bản phát hành chính thức của 6pm, không liên kết với và không được bảo trợ bởi ngân hàng, ví điện tử hay mạng thanh toán nào. Tên ngân hàng và ví thuộc về chủ sở hữu của chúng.",
         "keywords": [
-          "ngân sách",
-          "tiết kiệm",
+          "chi tiêu",
           "ghi chép",
           "tiền",
           "cá nhân",
           "tài chính",
           "hũ",
-          "lọ",
           "vietqr",
           "hoá đơn",
           "biên lai",
-          "lương",
-          "ví",
-          "kế hoạch"
+          "ngân sách"
         ],
-        "promoText": "Tự ghi mọi khoản chi, vuốt một lần lúc sáu giờ, sáng mai chỉ một con số để tiêu. Miễn phí, riêng tư, không đăng nhập ngân hàng.",
-        "marketingUrl": "https://at6pm.app/vi",
-        "supportUrl": "https://at6pm.app/vi",
-        "privacyPolicyUrl": "https://at6pm.app/vi/privacy"
+        "promoText": "Chỉ chi tiêu, riêng tư từ đầu: ghi trong vài giây, nhìn cả tháng trong một cái liếc. Không đăng nhập ngân hàng.",
+        "marketingUrl": "https://github.com/nbhoang100/SpendMate",
+        "supportUrl": "https://github.com/nbhoang100/SpendMate",
+        "privacyPolicyUrl": "https://github.com/nbhoang100/SpendMate"
       }
     }
   }
