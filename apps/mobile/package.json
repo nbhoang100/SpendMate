@@ -36,7 +36,6 @@
     "expo-localization": "catalog:",
     "expo-media-library": "catalog:",
     "expo-notifications": "catalog:",
-    "expo-print": "catalog:",
     "expo-router": "catalog:",
     "expo-secure-store": "catalog:",
     "expo-sharing": "catalog:",
@@ -64,7 +63,6 @@
     "@react-native/jest-preset": "catalog:",
     "@types/react": "catalog:",
     "babel-preset-expo": "catalog:",
-    "expo-doctor": "catalog:",
     "jest": "catalog:",
     "jest-expo": "catalog:",
     "typescript": "catalog:"

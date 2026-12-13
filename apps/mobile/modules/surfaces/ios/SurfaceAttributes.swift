@@ -12,7 +12,7 @@ public struct SurfaceAttributes: ActivityAttributes {
     }
   }
 
-  /// `pendingPay` or `travel`.
+  /// `pendingPay`.
   public var kind: String
   /// What the activity follows: the waiting spend's id, or the trip's.
   public var key: String

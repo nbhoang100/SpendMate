@@ -28,23 +28,6 @@ struct PendingPayState: Decodable {
   let since: String?
 }
 
-struct TravelState: Decodable {
-  let icon: String
-  let place: String
-  let left: String
-  let spent: String
-  let of: String
-  let fraction: Double
-  let path: String
-  let accent: String
-  let leftAmount: String?
-  let leftDetail: String?
-  let leftHome: String?
-  let log: String?
-  let logIcon: String?
-  let logPath: String?
-  let onAccent: String?
-}
 
 extension SurfaceAttributes.ContentState {
   func decoded<T: Decodable>(_ type: T.Type) -> T? {
@@ -56,7 +39,7 @@ extension SurfaceAttributes.ContentState {
 /// The look's display face, as the widgets last wrote it.
 var activityDisplayFont: String? { SurfaceSnapshot.load()?.strings["font.display"] }
 
-/// Live Activities for waiting QR payments and travel.
+/// Live Activity for waiting QR payments.
 struct SurfaceActivityWidget: Widget {
   var body: some WidgetConfiguration {
     ActivityConfiguration(for: SurfaceAttributes.self) { context in
@@ -67,32 +50,22 @@ struct SurfaceActivityWidget: Widget {
       let attributes = context.attributes
       let state = context.state
       let pay = attributes.kind == "pendingPay" ? state.decoded(PendingPayState.self) : nil
-      let trip = attributes.kind == "travel" ? state.decoded(TravelState.self) : nil
       return DynamicIsland {
         DynamicIslandExpandedRegion(.bottom) {
           if let pay {
             PendingPayExpanded(state: pay)
-          } else if let trip {
-            TravelExpanded(state: trip)
           }
         }
       } compactLeading: {
         if pay != nil {
           Image(systemName: "creditcard")
             .foregroundStyle(Color.white)
-        } else if let trip {
-          FilledGlyph(glyph: trip.icon, size: 21)
-            .foregroundStyle(Color(css: trip.accent))
         }
       } compactTrailing: {
         if let pay {
           Text(pay.short)
             .font(SurfaceFont.body(size: 14, weight: 650))
             .foregroundStyle(Color(css: pay.accent))
-        } else if let trip {
-          Text(trip.leftAmount ?? trip.left)
-            .font(SurfaceFont.body(size: 14, weight: 650))
-            .foregroundStyle(Color(css: trip.accent))
         }
       } minimal: {
         if let pay {
@@ -100,11 +73,9 @@ struct SurfaceActivityWidget: Widget {
             .font(.system(size: 12, weight: .semibold))
             .foregroundStyle(Color(css: pay.accent))
             .minimumScaleFactor(0.6)
-        } else if let trip {
-          TravelMinimal(state: trip)
         }
       }
-      .widgetURL(appLink(pay?.path ?? trip?.path ?? "/app"))
+      .widgetURL(appLink(pay?.path ?? "/app"))
     }
   }
 }
@@ -121,7 +92,7 @@ struct CompanionOrNothing: View {
   }
 }
 
-/// Lock Screen: the waiting payment or the trip on the banner's dark glass.
+/// Lock Screen: the waiting payment on the banner's dark glass.
 struct LockBanner: View {
   let attributes: SurfaceAttributes
   let state: SurfaceAttributes.ContentState
@@ -132,17 +103,13 @@ struct LockBanner: View {
         PendingPayLock(state: pay)
           .padding(EdgeInsets(top: 14, leading: 16, bottom: 16, trailing: 16))
           .widgetURL(appLink(pay.path))
-      } else if attributes.kind == "travel", let trip = state.decoded(TravelState.self) {
-        TravelLock(state: trip)
-          .padding(EdgeInsets(top: 14, leading: 16, bottom: 16, trailing: 16))
-          .widgetURL(appLink(trip.path))
       }
     }
     .foregroundStyle(ThemeTokens.Activity.ink)
   }
 }
 
-/// A Live Activity's 40 pt pill: Paid on a waiting payment, Log on a trip.
+/// A Live Activity's 40 pt pill: Paid on a waiting payment.
 struct ActivityPill<Label: View>: View {
   let background: Color
   let foreground: Color

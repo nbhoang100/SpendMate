@@ -13,7 +13,7 @@ struct ActivityTiming: Record {
 
 /// Starting, updating and ending the Live Activity. The app decides when; this only does it.
 enum LiveActivities {
-  static let kinds: Set<String> = ["pendingPay", "travel"]
+  static let kinds: Set<String> = ["pendingPay"]
 
   static var enabled: Bool { ActivityAuthorizationInfo().areActivitiesEnabled }
 

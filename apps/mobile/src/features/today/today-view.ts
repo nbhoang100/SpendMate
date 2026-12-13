@@ -16,11 +16,26 @@ import {
 import { moneyInInk } from '@6pm/theme';
 
 import { isSymbolName } from '../../ui/icons/symbol';
+import type { SymbolName } from '../../ui/icons/symbols.generated';
 import { daysLeftOf, waitingOf, type MoneySnapshot } from '../../data/money-store';
 import { workOf } from '../../data/work-money';
 import { homeCurrencyOf } from '../../money/use-money-format';
 import { merchantIcon } from './merchant-icon';
-import type { SpendRowView } from './spend-row';
+
+export interface SpendRowView {
+  readonly id: string;
+  readonly name: string;
+  readonly meta: string;
+  readonly amount: string;
+  readonly foreign: { readonly printed: string; readonly inHome: string | null } | null;
+  readonly icon: SymbolName;
+  readonly hue: number;
+  readonly tag: string | null;
+  readonly reviewable: boolean;
+  readonly skipped: boolean;
+  readonly first: boolean;
+  readonly photo: string | null;
+}
 
 export interface WeekDay {
   readonly day: LocalDate;

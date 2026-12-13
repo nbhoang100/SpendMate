@@ -4,7 +4,6 @@ import { FUTURE_YOU_POT_ID, restateClosedDays } from '@6pm/domain';
 
 import { openMemoryDb } from '../features/backup/test/memory-db';
 import { countedSpendOf } from '../features/diary/jar-lines';
-import { dayRecordsOf } from '../features/diary/day-records';
 import { futureYouOfMonth, readDayNumber, readDayReceipt, readDayRecords } from './diary-queries';
 import { moneyActions } from './money-actions';
 import { createMoneyStore, dayOf } from './money-store';
@@ -247,7 +246,15 @@ describe('readDayRecords', () => {
     });
     await store.load('2026-10-11');
     const actions = moneyActions(store);
-    const day = async () => dayRecordsOf(await readDayRecords(store, '2026-10-05'), new Set());
+    const day = async () => {
+      const data = await readDayRecords(store, '2026-10-05');
+      return {
+        records: data.spends,
+        total: data.spends
+          .filter((spend) => spend.status === 'kept')
+          .reduce((sum, spend) => sum + spend.amount, 0),
+      };
+    };
 
     const first = await day();
     expect(first.records.map((s) => s.id)).toEqual(['lunch', 'caught', 'skipped']);

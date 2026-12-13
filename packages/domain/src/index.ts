@@ -106,4 +106,3 @@ export * from './capture/way-heartbeats';
 export * from './import';
 export * from './share';
 export * from './purchases/max-codes';
-export * from './contracts/funnel';
