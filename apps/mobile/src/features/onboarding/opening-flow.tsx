@@ -613,20 +613,49 @@ export function OpeningFlow({ startStep = 0 }: { readonly startStep?: number }) 
 
   const welcome = (
     <View style={{ flex: 1 }}>
+      {/* Wordmark row sits in front of the decorative circles below (the amber
+          one reaches up behind it), on cream pills so it stays fully readable
+          in light and dark alike. */}
       <View
         style={{
           flexDirection: 'row',
           justifyContent: 'space-between',
           alignItems: 'center',
           marginBottom: 12,
+          position: 'relative',
+          zIndex: 5,
         }}
       >
-        <Text style={{ ...body(12, 800), letterSpacing: 2.2, color: pal.ink2 }}>
-          SPEND<Text style={{ color: pal.amber }}>MATE</Text>
-        </Text>
-        <Text style={{ ...body(12, 800), letterSpacing: 1.6, color: pal.ink3 }}>
-          {monthPill(monthKey, language)}
-        </Text>
+        <View
+          style={{
+            backgroundColor: pal.surface,
+            borderWidth: 1,
+            borderColor: pal.line,
+            borderRadius: 999,
+            paddingVertical: 6,
+            paddingHorizontal: 12,
+            elevation: 4,
+            boxShadow: '0 6px 16px rgba(120,80,10,.10)',
+          }}
+        >
+          <Text style={{ ...body(12, 800), letterSpacing: 2.2, color: pal.ink2 }}>
+            SPEND<Text style={{ color: pal.amber }}>MATE</Text>
+          </Text>
+        </View>
+        <View
+          style={{
+            backgroundColor: pal.surface,
+            borderWidth: 1,
+            borderColor: pal.line,
+            borderRadius: 999,
+            paddingVertical: 6,
+            paddingHorizontal: 12,
+          }}
+        >
+          <Text style={{ ...body(12, 800), letterSpacing: 1.6, color: pal.ink3 }}>
+            {monthPill(monthKey, language)}
+          </Text>
+        </View>
       </View>
       <View style={{ height: 256, position: 'relative' }}>
         <View

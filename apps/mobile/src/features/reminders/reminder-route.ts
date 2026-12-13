@@ -11,20 +11,12 @@ export function deliveredAtOf(date: number): Date {
 }
 
 /** Where a tapped notification leads, when it leads anywhere. */
-export type NotificationRoute =
-  | '/pots'
-  | `/capture-guide?source=${'alerts' | 'wallet'}`;
-
-/** The capture guide each watched way's set-up is in. */
-const GUIDE_OF: Readonly<Record<string, 'alerts' | 'wallet'>> = {
-  alert: 'alerts',
-  applePay: 'wallet',
-};
+export type NotificationRoute = '/pots';
 
 /**
- * Where tapping a notification leads. Payday opens the jars; a way gone quiet opens its set-up.
- * Anything else (legacy close/owed/bill reminders, the first catch, a phone not yet set up)
- * just opens the app where it was.
+ * Where tapping a notification leads. Payday opens the jars. Anything else (legacy
+ * close/owed/bill/capture-quiet reminders, the first catch, a phone not yet set up) just
+ * opens the app where it was.
  */
 export function routeForTappedNotification(
   identifier: string,
@@ -39,9 +31,7 @@ export function routeForTappedNotification(
   if (identifier.startsWith('payday:')) return '/pots';
   // Owed reminders went with owed/split (6.0.7 stage 10): an old one just opens the app.
   if (identifier.startsWith('owed-remind:')) return null;
-  if (identifier.startsWith('capture-quiet:')) {
-    const guide = GUIDE_OF[identifier.slice('capture-quiet:'.length)];
-    return guide ? `/capture-guide?source=${guide}` : null;
-  }
+  // Capture-quiet reminders were removed after 6.0.7: an old one just opens the app.
+  if (identifier.startsWith('capture-quiet:')) return null;
   return null;
 }

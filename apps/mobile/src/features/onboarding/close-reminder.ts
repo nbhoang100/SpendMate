@@ -64,7 +64,6 @@ export async function askForReminders(): Promise<boolean> {
 export function channelNames(language: Language): Record<NotificationKind, string> {
   return {
     payday: t(language, 'notify.channel.payday'),
-    capture: t(language, 'notify.channel.capture'),
     reminders: t(language, 'notify.channel.reminders'),
   };
 }

@@ -240,8 +240,6 @@ class AlertListener : NotificationListenerService() {
       }
       if (last != null) {
         SurfaceFiles.writeStatus(context, "last-alert", last.toString())
-        // An alert read, caught or not, says the listener still runs.
-        CaptureNotices.wayRan(context, "alert")
       }
       return true
     }

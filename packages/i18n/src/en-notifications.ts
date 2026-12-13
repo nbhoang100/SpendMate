@@ -7,7 +7,6 @@
  */
 export const enNotifications = {
   'notify.channel.payday': 'Payday',
-  'notify.channel.capture': 'Capture',
   'notify.channel.reminders': 'Reminders you set',
 
   'notify.payday.amounts.soft': 'Payday. {jars} into your jars, {daily} a day to {date}.',
@@ -26,13 +25,6 @@ export const enNotifications = {
   'notify.firstCatch.amounts.plain': 'First catch: {amount} · {name}.',
   'notify.firstCatch.hidden': 'Caught your first one from {name}. That’s all it takes.',
   'notify.firstCatch.noName': 'Caught your first one. That’s all it takes.',
-
-  'notify.quiet.soft': 'Nothing from {way} in {count} days. Is the automation still on?',
-  'notify.quiet.cheeky': 'Nothing from {way} in {count} days. Very calm, or is the automation off?',
-  'notify.quiet.roast':
-    'Nothing from {way} in {count} days. Either you’re a saint or the automation’s off.',
-  'notify.quiet.plain': 'Nothing from {way} in {count} days. Check the automation is still on.',
-  'notify.quiet.yourAlerts': 'your bank alerts',
 
   'notify.owed.one.soft': '{name} still owes you {amount}. Ask when it suits you.',
   'notify.owed.one.cheeky': '{name} still owes you {amount}. Time for a friendly nudge?',

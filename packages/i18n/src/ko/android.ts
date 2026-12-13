@@ -58,12 +58,4 @@ export const koAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'capture.alerts.actionOpen': '알림 접근 설정',
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
-  'notify.quiet.soft':
-    '{count}일째 {way}에서 소식이 없어요. SpendMate에 알림 접근 권한이 아직 있나요?',
-  'notify.quiet.cheeky':
-    '{count}일째 {way}에서 소식이 없어요. 아주 알뜰한 건가요, SpendMate의 알림 접근 권한이 꺼진 건가요?',
-  'notify.quiet.roast':
-    '{count}일째 {way}에서 소식이 없어요. 성인군자거나, SpendMate의 알림 접근 권한이 꺼졌거나.',
-  'notify.quiet.plain':
-    '{count}일째 {way}에서 소식이 없습니다. SpendMate에 알림 접근 권한이 있는지 확인하세요.',
 };

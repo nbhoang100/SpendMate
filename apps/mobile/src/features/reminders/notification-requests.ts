@@ -10,9 +10,9 @@ const dayOf = (at: Date): string =>
   `${at.getFullYear()}-${String(at.getMonth() + 1).padStart(2, '0')}-${String(at.getDate()).padStart(2, '0')}`;
 
 /**
- * Everything to schedule, words chosen: the planned payday/capture reminders (already at most
+ * Everything to schedule, words chosen: the planned payday reminders (already at most
  * one a day from `planReminders`) merged with the bill reminders. A bill reminder wins its day
- * over payday/capture, and at most one notification goes out each day. Soonest first, capped
+ * over payday, and at most one notification goes out each day. Soonest first, capped
  * under iOS's pending limit.
  */
 export function notificationRequestsOf(input: {

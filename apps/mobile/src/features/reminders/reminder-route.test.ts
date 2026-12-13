@@ -66,13 +66,9 @@ describe('where the other notifications lead', () => {
     expect(routeForTappedNotification('owed-remind:2026-10-14', sixToday, open)).toBeNull();
   });
 
-  it("opens a quiet way's set-up", () => {
-    expect(routeForTappedNotification('capture-quiet:alert', sixToday, open)).toBe(
-      '/capture-guide?source=alerts',
-    );
-    expect(routeForTappedNotification('capture-quiet:applePay', sixToday, open)).toBe(
-      '/capture-guide?source=wallet',
-    );
+  it('leads nowhere from a legacy capture-quiet reminder', () => {
+    expect(routeForTappedNotification('capture-quiet:alert', sixToday, open)).toBeNull();
+    expect(routeForTappedNotification('capture-quiet:applePay', sixToday, open)).toBeNull();
   });
 
   it('stays on the app before a plan exists', () => {

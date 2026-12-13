@@ -41,7 +41,6 @@ struct LogSpendIntent: AppIntent {
     }
     // Wallet's first tap may be the first catch ever.
     if logged.caught {
-      await CaptureNotices.wayRan("applePay")
       await CaptureNotices.firstCatch(amountText: logged.amountText, name: shop, now: now)
     }
     let done = String(localized: "logSpend.logged", table: "Intents")

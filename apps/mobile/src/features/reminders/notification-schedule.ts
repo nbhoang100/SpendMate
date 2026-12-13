@@ -15,7 +15,6 @@ export const FIRST_CATCH_ID = 'first-catch';
 /** Each kind's id prefix. */
 const PREFIXES: Readonly<Record<NotificationKind, readonly string[]>> = {
   payday: ['payday:'],
-  capture: ['capture-quiet:'],
   reminders: ['owed-remind:', 'bill-remind:'],
 };
 
@@ -29,11 +28,10 @@ export function kindOfNotification(identifier: string): NotificationKind | null 
 
 /**
  * Android's channel for each kind, so the person can tune or silence one apart from the others.
- * Reminders the person set ring and show as a banner; payday and capture ring without one.
+ * Reminders the person set ring and show as a banner; payday rings without one.
  */
 export const CHANNELS: Readonly<Record<NotificationKind, string>> = {
   payday: 'payday',
-  capture: 'capture',
   reminders: 'reminders',
 };
 
@@ -42,10 +40,12 @@ async function makeChannels(
   names: Readonly<Record<NotificationKind, string>>,
 ): Promise<void> {
   if (Platform.OS !== 'android') return;
+  // The capture kind/channel are gone (capture-quiet removed after 6.0.7): take its
+  // Android channel back too, so it does not linger in the phone's settings.
+  await Notifications.deleteNotificationChannelAsync('capture').catch(() => undefined);
   const { HIGH, DEFAULT } = Notifications.AndroidImportance;
   const importance: Readonly<Record<NotificationKind, number>> = {
     payday: DEFAULT,
-    capture: DEFAULT,
     reminders: HIGH,
   };
   for (const kind of Object.keys(CHANNELS) as NotificationKind[]) {
@@ -81,11 +81,13 @@ async function cancelKinds(
   kinds: ReadonlySet<NotificationKind>,
 ): Promise<void> {
   const pending = await Notifications.getAllScheduledNotificationsAsync();
-  // Legacy close reminders (kind removed in 6.0.7 stage 15) are always taken back, so an old
-  // build's scheduled close reminders never fire after the update.
+  // Legacy close reminders (kind removed in 6.0.7 stage 15) and capture-quiet reminders
+  // (removed after 6.0.7) are always taken back, so an old build's scheduled ones never
+  // fire after the update.
   const ids = new Set<string>(['close-reminder']);
   for (const request of pending) {
     if (request.identifier.startsWith('close-reminder')) ids.add(request.identifier);
+    if (request.identifier.startsWith('capture-quiet:')) ids.add(request.identifier);
     const kind = kindOfNotification(request.identifier);
     if (kind !== null && kinds.has(kind)) ids.add(request.identifier);
   }

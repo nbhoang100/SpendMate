@@ -34,7 +34,8 @@ export function contextStrings(
       ? {
           firstCatch: firstCatch.named,
           firstCatchNoName: firstCatch.noName,
-          captureChannel: t('notify.channel.capture'),
+          // The capture kind/channel are gone; the first catch rides Reminders.
+          captureChannel: t('notify.channel.reminders'),
         }
       : {}),
     today: t('surfaces.context.today'),

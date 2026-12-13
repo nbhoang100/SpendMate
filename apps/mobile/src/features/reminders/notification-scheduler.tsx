@@ -1,32 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
-import { catchesSince } from '../../data/first-catch';
-import { useMoney, useMoneyStore } from '../../data/money-provider';
-import { readNotificationMemory, writeNotificationMemory } from '../../data/notification-settings';
+import { useMoney } from '../../data/money-provider';
 import { useI18n } from '../../i18n/i18n';
 import { useMoneyFormat } from '../../money/use-money-format';
 import { channelNames } from '../onboarding/close-reminder';
 import { billReminderRequests } from './bill-reminders';
-import { memoryAfter, paydayOf, plannedNotifications, quietWaysOf } from './notification-inputs';
+import { paydayOf, plannedNotifications } from './notification-inputs';
 import { useNotificationSettings } from './notification-prefs';
 import { notificationRequestsOf } from './notification-requests';
 import { cancelNotifications, scheduleNotifications } from './notification-schedule';
 import { toneOf } from './notification-words';
 import { refreshReminderPermission, useReminderPermission } from './reminder-permission';
 
-/** Catches older than this cannot make a way "gone quiet" worth asking about. */
-const CATCH_WINDOW_MS = 45 * 24 * 60 * 60 * 1000;
-
 /**
  * Keeps the phone's scheduled notifications matching the plan: rebuilt whole on launch, on
  * coming back to the foreground, and whenever the data, the switches or the language change.
  * Nothing is scheduled until the phone allows notifications (asked in context: onboarding and
- * the Settings switch); without permission everything of ours is taken back, legacy close
- * reminders included. Renders nothing.
+ * the Settings switch); without permission everything of ours is taken back, legacy close and
+ * capture-quiet reminders included. Renders nothing.
  */
 export function NotificationScheduler() {
-  const store = useMoneyStore();
   const snapshot = useMoney();
   const { settings } = useNotificationSettings();
   const permission = useReminderPermission();
@@ -64,26 +58,7 @@ export function NotificationScheduler() {
         return;
       }
       const now = new Date();
-      const [catches, memory] = await Promise.all([
-        catchesSince(store.db, new Date(now.getTime() - CATCH_WINDOW_MS).toISOString()).catch(
-          () => [],
-        ),
-        readNotificationMemory(store.db).catch(() => ({ quietTold: {} })),
-      ]);
-      if (!live) return;
-      const planned = plannedNotifications({
-        now,
-        snapshot,
-        settings,
-        quietWays: quietWaysOf({
-          catches,
-          lastAlert: null,
-          // A way is watched only once it caught something (quietWaysOf), so both
-          // self-running ways can be offered; one never set up stays silent.
-          ways: { alert: true, applePay: true },
-          memory,
-        }),
-      });
+      const planned = plannedNotifications({ now, snapshot, settings });
       const requests = notificationRequestsOf({
         planned,
         bills: billReminderRequests({
@@ -107,18 +82,14 @@ export function NotificationScheduler() {
         settings,
         requests.map((r) => [r.id, r.at.toISOString(), r.body]),
       ]);
-      if (next === signature.current) return;
+      if (!live || next === signature.current) return;
       signature.current = next;
       await scheduleNotifications(requests, channelNames(language)).catch(() => undefined);
-      const remembered = memoryAfter(memory, planned, now);
-      if (JSON.stringify(remembered) !== JSON.stringify(memory)) {
-        await writeNotificationMemory(store, remembered).catch(() => undefined);
-      }
     })();
     return () => {
       live = false;
     };
-  }, [store, snapshot, settings, permission, t, dayMonth, language, money, foregrounds.current]);
+  }, [snapshot, settings, permission, t, dayMonth, language, money, foregrounds.current]);
 
   return null;
 }

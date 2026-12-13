@@ -72,12 +72,4 @@ export const enAndroid = {
   // The widgets guide: Android's Home screen widgets and Quick Settings tiles.
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
-  'notify.quiet.soft':
-    'Nothing from {way} in {count} days. Does SpendMate still have notification access?',
-  'notify.quiet.cheeky':
-    'Nothing from {way} in {count} days. Very calm, or did SpendMate lose notification access?',
-  'notify.quiet.roast':
-    'Nothing from {way} in {count} days. Either you’re a saint or SpendMate lost notification access.',
-  'notify.quiet.plain':
-    'Nothing from {way} in {count} days. Check that SpendMate still has notification access.',
 } as const satisfies Variants;

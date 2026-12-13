@@ -63,12 +63,4 @@ export const idAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'capture.alerts.actionOpen': 'Setelan akses notifikasi',
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
-  'notify.quiet.soft':
-    'Tidak ada kabar dari {way} selama {count} hari. SpendMate masih punya akses notifikasi?',
-  'notify.quiet.cheeky':
-    'Tidak ada kabar dari {way} selama {count} hari. Lagi hemat, atau SpendMate kehilangan akses notifikasi?',
-  'notify.quiet.roast':
-    'Tidak ada kabar dari {way} selama {count} hari. Kamu super hemat, atau SpendMate kehilangan akses notifikasi.',
-  'notify.quiet.plain':
-    'Tidak ada kabar dari {way} selama {count} hari. Periksa apakah SpendMate masih punya akses notifikasi.',
 };

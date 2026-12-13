@@ -16,7 +16,6 @@ export const notifyCommandSchema = z
   .object({
     amounts: z.boolean(),
     payday: z.boolean(),
-    capture: z.boolean(),
     reminders: z.boolean(),
   })
   .partial();

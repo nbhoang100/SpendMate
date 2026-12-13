@@ -64,12 +64,4 @@ export const esAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'capture.alerts.actionOpen': 'Ajustes de acceso a notificaciones',
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
-  'notify.quiet.soft':
-    'Nada de {way} en {count} días. ¿SpendMate sigue teniendo acceso a las notificaciones?',
-  'notify.quiet.cheeky':
-    'Nada de {way} en {count} días. ¿Mucha calma, o SpendMate perdió el acceso a las notificaciones?',
-  'notify.quiet.roast':
-    'Nada de {way} en {count} días. O eres pura disciplina o SpendMate perdió el acceso a las notificaciones.',
-  'notify.quiet.plain':
-    'Nada de {way} en {count} días. Comprueba que SpendMate siga teniendo acceso a las notificaciones.',
 };

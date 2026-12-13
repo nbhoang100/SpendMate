@@ -13,8 +13,9 @@ const EVER = '1970-01-01T00:00:00.000Z';
 /**
  * The first catch's words while it is still to come, for the alert reader and the Wallet shortcut
  * to say once, at the catch, while 6pm is away: "Caught your first one: 1.000đ · MB. That's all it
- * takes." Null once anything was ever caught, with Capture switched off, or with notifications not
- * allowed, and then nothing is said. The native side says it once ever.
+ * takes." Null once anything was ever caught, or with notifications not allowed, and then
+ * nothing is said. The native side says it once ever. (This is a one-off confirmation, not
+ * the removed capture-quiet reminder: SpendMate never nags anyone to log spending.)
  */
 export function useFirstCatchNotice(): { readonly named: string; readonly noName: string } | null {
   const store = useMoneyStore();
@@ -35,7 +36,7 @@ export function useFirstCatchNotice(): { readonly named: string; readonly noName
   }, [store, cycleSpends]);
 
   return useMemo(() => {
-    if (caught !== false || settings === null || !settings.on.capture) return null;
+    if (caught !== false || settings === null) return null;
     if (permission !== 'granted') return null;
     return firstCatchWords({ t, tone: toneOf(plan), amounts: settings.amounts });
   }, [caught, settings, permission, t, plan]);

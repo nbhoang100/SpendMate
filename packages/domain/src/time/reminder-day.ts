@@ -1,15 +1,16 @@
 import { readyJarFor, type JarReadyReason, type MatchableJar } from '../close/jar-match';
 import type { Money } from '../money/currency';
 import { hoursOf, type ClockTime } from './close-time';
-import { addDays, diffDays, hourOf, localDateOf, parts, type LocalDate } from './local-date';
+import { addDays, hourOf, localDateOf, parts, type LocalDate } from './local-date';
 import { seasonDay, type LunarTradition } from './lunar';
 
 /**
  * The kinds of notification SpendMate sends, each with its own switch and Android channel:
- * payday, capture health (the first catch and a way gone quiet), and reminders the person set.
- * The manual close-day reminder was removed in 6.0.7 (stage 15).
+ * payday, and reminders the person set (fixed bills ride the reminders kind). The manual
+ * close-day reminder was removed in 6.0.7 (stage 15); the capture-quiet reminder ("nothing
+ * caught in 3 days") was removed after 6.0.7 — SpendMate does not nag anyone to log spending.
  */
-export const NOTIFICATION_KINDS = ['payday', 'capture', 'reminders'] as const;
+export const NOTIFICATION_KINDS = ['payday', 'reminders'] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 
 /** Nothing is sent from this hour… */
@@ -19,15 +20,8 @@ export const QUIET_UNTIL_HOUR = 8;
 
 /** Payday's notification, on the payday morning. */
 export const PAYDAY_AT: ClockTime = '08:30';
-/** A way gone quiet, on the morning of its third quiet day. */
-export const QUIET_WAY_AT: ClockTime = '09:00';
 /** A reminder the person set about who owes them. */
 export const REMIND_AT: ClockTime = '10:00';
-
-/** Days with nothing from a way before it is asked about. */
-export const QUIET_WAY_AFTER_DAYS = 3;
-/** A way is asked about at most once in this many days. */
-export const QUIET_WAY_EVERY_DAYS = 7;
 
 /** Days of reminders the person set kept scheduled ahead (iOS keeps 64 pending in all). */
 const REMINDER_DAYS_AHEAD = 40;
@@ -138,19 +132,6 @@ export function remindAtFor(choice: RemindChoice, today: LocalDate, payday: Loca
   return atClock(remindDayFor(choice, today, payday), REMIND_AT);
 }
 
-/**
- * When to ask about a way that caught before and then went quiet: 09:00 on its third quiet day,
- * and never within a week of the last time it was asked about (`told`, an instant already past).
- */
-export function quietWayAt(lastCatch: LocalDate, told: Date | null): Date {
-  let day = addDays(lastCatch, QUIET_WAY_AFTER_DAYS);
-  if (told !== null) {
-    const again = addDays(localDateOf(told), QUIET_WAY_EVERY_DAYS);
-    if (again > day) day = again;
-  }
-  return atClock(day, QUIET_WAY_AT);
-}
-
 /** An owed line as reminders read it. */
 export interface OwedReminderLine {
   /** Who owes it: `personKey` of the name, or the line's own key with no name. */
@@ -168,18 +149,6 @@ export interface OwedReminder {
   readonly amount: Money;
 }
 
-/** A way that runs by itself and has caught before. */
-export interface QuietWayInput {
-  /** The source it catches with (`alert`, `applePay`). */
-  readonly way: string;
-  /** The day it last caught something, or was last seen running. */
-  readonly lastCatch: LocalDate;
-  /** The bank the alerts came from, for "Nothing from MB". */
-  readonly bank: string | null;
-  /** When it was last asked about: an instant, or null for never. */
-  readonly told: string | null;
-}
-
 export type PlannedNotification =
   | { readonly kind: 'payday'; readonly id: string; readonly day: LocalDate; readonly at: Date }
   | {
@@ -189,16 +158,6 @@ export type PlannedNotification =
       readonly at: Date;
       /** Most owed first. */
       readonly people: readonly OwedReminder[];
-    }
-  | {
-      readonly kind: 'capture';
-      readonly id: string;
-      readonly day: LocalDate;
-      readonly at: Date;
-      readonly way: string;
-      readonly bank: string | null;
-      /** Days since it last caught: 3, or more when the week between asks pushed it on. */
-      readonly days: number;
     };
 
 export interface ReminderPlanInput {
@@ -209,14 +168,12 @@ export interface ReminderPlanInput {
   readonly payday: LocalDate | null;
   /** Open owed lines; those with a `remindAt` are reminded. */
   readonly owed: readonly OwedReminderLine[];
-  readonly quietWays: readonly QuietWayInput[];
 }
 
 /** Which of a day's notifications wins the one place that day. */
 const RANK: Readonly<Record<NotificationKind, number>> = {
-  reminders: 3,
-  payday: 2,
-  capture: 1,
+  reminders: 2,
+  payday: 1,
 };
 
 type Other = PlannedNotification;
@@ -261,7 +218,7 @@ function owedByDay(lines: readonly OwedReminderLine[], now: Date): Other[] {
 
 /**
  * Everything to schedule from `now`, as a list rebuilt whole each time. At most one notification
- * a day, the most useful winning: a reminder the person set, then payday, then a way gone quiet.
+ * a day, the most useful winning: a reminder the person set, then payday.
  * Nothing goes out between 22:00 and 08:00. A switch turned off sends nothing of its kind.
  */
 export function planReminders(input: ReminderPlanInput): PlannedNotification[] {
@@ -275,23 +232,6 @@ export function planReminders(input: ReminderPlanInput): PlannedNotification[] {
       others.push({ kind: 'payday', id: `payday:${input.payday}`, day: input.payday, at });
   }
   if (on.reminders) others.push(...owedByDay(input.owed, now));
-  if (on.capture) {
-    for (const way of input.quietWays) {
-      const told = way.told === null ? null : new Date(way.told);
-      const past = told !== null && !Number.isNaN(told.getTime()) && told <= now ? told : null;
-      const at = quietWayAt(way.lastCatch, past);
-      if (!ahead(at)) continue;
-      others.push({
-        kind: 'capture',
-        id: `capture-quiet:${way.way}`,
-        day: localDateOf(at),
-        at,
-        way: way.way,
-        bank: way.bank,
-        days: diffDays(localDateOf(at), way.lastCatch),
-      });
-    }
-  }
 
   // At most one each day: the best ranked, the earliest on a tie.
   const kept = new Map<LocalDate, Other>();

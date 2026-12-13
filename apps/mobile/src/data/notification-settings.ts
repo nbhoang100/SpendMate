@@ -12,12 +12,6 @@ import type { SqlDatabase } from './table';
  */
 export const NOTIFICATION_SETTINGS_KEY = 'notifications';
 
-/**
- * What the scheduler remembers between rebuilds, on this phone only: when each way gone quiet was
- * last asked about (an instant), so it is asked at most once a week.
- */
-export const NOTIFICATION_MEMORY_KEY = 'notificationMemory';
-
 export interface NotificationSettings {
   readonly on: Readonly<Record<NotificationKind, boolean>>;
   /** Amounts in the words: off by default, so the lock screen shows none. */
@@ -25,7 +19,7 @@ export interface NotificationSettings {
 }
 
 export const DEFAULT_NOTIFICATION_SETTINGS: NotificationSettings = {
-  on: { payday: true, capture: true, reminders: true },
+  on: { payday: true, reminders: true },
   amounts: false,
 };
 
@@ -35,10 +29,6 @@ const settingsSchema = z.object({
   ),
   amounts: z.boolean().optional(),
 });
-
-export interface NotificationMemory {
-  readonly quietTold: Readonly<Record<string, string>>;
-}
 
 async function readJson(db: SqlDatabase, key: string): Promise<unknown> {
   const rows = await db.getAllAsync<{ value: string }>('SELECT value FROM settings WHERE key = ?', [
@@ -51,7 +41,9 @@ async function readJson(db: SqlDatabase, key: string): Promise<unknown> {
   }
 }
 
-/** The switches as last set, every kind on and amounts hidden where nothing was ever set. */
+/** The switches as last set, every kind on and amounts hidden where nothing was ever set.
+ * Settings stored by older builds may still carry the removed `capture` switch: the schema is
+ * built from the current kinds, so the extra key is simply dropped on read. */
 export async function readNotificationSettings(db: SqlDatabase): Promise<NotificationSettings> {
   const parsed = settingsSchema.safeParse(await readJson(db, NOTIFICATION_SETTINGS_KEY));
   if (!parsed.success) return DEFAULT_NOTIFICATION_SETTINGS;
@@ -72,27 +64,6 @@ export async function writeNotificationSettings(
     store.db.runAsync('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', [
       NOTIFICATION_SETTINGS_KEY,
       JSON.stringify(settings),
-    ]),
-  );
-}
-
-const memorySchema = z.object({ quietTold: z.record(z.string(), z.string()).optional() });
-
-/** What the scheduler remembers, empty where nothing was ever kept. */
-export async function readNotificationMemory(db: SqlDatabase): Promise<NotificationMemory> {
-  const parsed = memorySchema.safeParse(await readJson(db, NOTIFICATION_MEMORY_KEY));
-  return { quietTold: parsed.success ? (parsed.data.quietTold ?? {}) : {} };
-}
-
-/** Keeps what the scheduler remembers, in the store's turn. */
-export async function writeNotificationMemory(
-  store: Pick<MoneyStore, 'db' | 'exclusive'>,
-  memory: NotificationMemory,
-): Promise<void> {
-  await store.exclusive(() =>
-    store.db.runAsync('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', [
-      NOTIFICATION_MEMORY_KEY,
-      JSON.stringify(memory),
     ]),
   );
 }

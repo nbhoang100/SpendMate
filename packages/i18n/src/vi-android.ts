@@ -57,12 +57,4 @@ export const viAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'capture.alerts.actionOpen': 'Cài đặt truy cập thông báo',
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
-  'notify.quiet.soft':
-    '{count} ngày nay không có gì từ {way}. SpendMate còn quyền truy cập thông báo không?',
-  'notify.quiet.cheeky':
-    '{count} ngày nay {way} im re. Bạn tiết kiệm, hay SpendMate mất quyền truy cập thông báo?',
-  'notify.quiet.roast':
-    '{count} ngày nay {way} im re. Hoặc bạn là thánh, hoặc SpendMate mất quyền truy cập thông báo rồi.',
-  'notify.quiet.plain':
-    '{count} ngày nay không có gì từ {way}. Kiểm tra quyền truy cập thông báo của SpendMate.',
 };

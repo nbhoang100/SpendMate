@@ -3,7 +3,6 @@ import type { enNotifications } from '../en-notifications';
 
 export const idNotifications: { readonly [Key in keyof typeof enNotifications]: Entry } = {
   'notify.channel.payday': 'Hari gajian',
-  'notify.channel.capture': 'Tangkap pengeluaran',
   'notify.channel.reminders': 'Pengingat yang kamu atur',
 
   'notify.payday.amounts.soft': 'Hari gajian. {jars} ke celenganmu, {daily} sehari sampai {date}.',
@@ -22,16 +21,6 @@ export const idNotifications: { readonly [Key in keyof typeof enNotifications]: 
   'notify.firstCatch.amounts.plain': 'Tangkapan pertama: {amount} · {name}.',
   'notify.firstCatch.hidden': 'Yang pertama dari {name} tertangkap. Semudah itu.',
   'notify.firstCatch.noName': 'Yang pertama tertangkap. Semudah itu.',
-
-  'notify.quiet.soft':
-    'Tidak ada kabar dari {way} selama {count} hari. Otomatisasinya masih aktif?',
-  'notify.quiet.cheeky':
-    'Tidak ada kabar dari {way} selama {count} hari. Lagi hemat, atau otomatisasinya mati?',
-  'notify.quiet.roast':
-    'Tidak ada kabar dari {way} selama {count} hari. Kamu super hemat, atau otomatisasinya mati.',
-  'notify.quiet.plain':
-    'Tidak ada kabar dari {way} selama {count} hari. Periksa apakah otomatisasi masih aktif.',
-  'notify.quiet.yourAlerts': 'notifikasi bankmu',
 
   'notify.owed.one.soft': '{name} masih berutang {amount} padamu. Tagih saat kamu sempat.',
   'notify.owed.one.cheeky': '{name} masih berutang {amount} padamu. Saatnya colek pelan?',

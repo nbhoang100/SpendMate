@@ -60,16 +60,6 @@ export function owedWords(
     : t('notify.owed.oneHidden', { name: first.name });
 }
 
-/** "Nothing from MB in 3 days. Is the automation still on?" */
-export function quietWords(
-  notice: Extract<PlannedNotification, { kind: 'capture' }>,
-  ctx: WordsContext,
-): string {
-  const way =
-    notice.way === 'applePay' ? 'Wallet' : (notice.bank ?? ctx.t('notify.quiet.yourAlerts'));
-  return ctx.t(`notify.quiet.${ctx.tone}`, { way, count: notice.days });
-}
-
 /**
  * The first catch's words, for the alert reader and the Wallet shortcut to fill in on the phone
  * with what they caught (`{amount}`, `{name}`): amounts only when the lock screen may show them.
@@ -95,7 +85,5 @@ export function wordsFor(notice: PlannedNotification, ctx: WordsContext): string
       return paydayWords(ctx);
     case 'reminders':
       return owedWords(notice.people, ctx);
-    case 'capture':
-      return quietWords(notice, ctx);
   }
 }

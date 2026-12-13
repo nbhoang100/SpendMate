@@ -54,8 +54,4 @@ export const zhHansAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } 
   'capture.alerts.actionOpen': '通知使用权设置',
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
-  'notify.quiet.soft': '{way}已经{count}天没动静了。SpendMate 还有通知使用权吗？',
-  'notify.quiet.cheeky': '{way}已经{count}天没动静了。是太省了，还是 SpendMate 没了通知使用权？',
-  'notify.quiet.roast': '{way}已经{count}天没动静了。要么你是圣人，要么 SpendMate 没了通知使用权。',
-  'notify.quiet.plain': '{way}已经{count}天没有消息。请检查 SpendMate 是否还有通知使用权。',
 };

@@ -3,7 +3,6 @@ import type { enNotifications } from '../en-notifications';
 
 export const frNotifications: { readonly [Key in keyof typeof enNotifications]: Entry } = {
   'notify.channel.payday': 'Jour de paie',
-  'notify.channel.capture': 'Repérage des dépenses',
   'notify.channel.reminders': 'Tes rappels',
 
   'notify.payday.amounts.soft':
@@ -26,16 +25,6 @@ export const frNotifications: { readonly [Key in keyof typeof enNotifications]: 
   'notify.firstCatch.amounts.plain': 'Première dépense : {amount} · {name}.',
   'notify.firstCatch.hidden': 'Première dépense attrapée chez {name}. C’est tout ce qu’il faut.',
   'notify.firstCatch.noName': 'Première dépense attrapée. C’est tout ce qu’il faut.',
-
-  'notify.quiet.soft':
-    'Aucune nouvelle de {way} depuis {count} jours. L’automatisation est toujours activée ?',
-  'notify.quiet.cheeky':
-    'Aucune nouvelle de {way} depuis {count} jours. Très sage, ou l’automatisation est coupée ?',
-  'notify.quiet.roast':
-    'Aucune nouvelle de {way} depuis {count} jours. Soit tu es un ange, soit l’automatisation est coupée.',
-  'notify.quiet.plain':
-    'Aucune nouvelle de {way} depuis {count} jours. Vérifie que l’automatisation est activée.',
-  'notify.quiet.yourAlerts': 'tes alertes bancaires',
 
   'notify.owed.one.soft': '{name} te doit encore {amount}. Demande quand ça t’arrange.',
   'notify.owed.one.cheeky': '{name} te doit encore {amount}. Un petit rappel amical ?',

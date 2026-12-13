@@ -210,7 +210,7 @@ export function SettingsContent({
   const masterNotifOn =
     reminders === 'granted' &&
     notif.settings !== null &&
-    (notif.settings.on.payday || notif.settings.on.capture || notif.settings.on.reminders);
+    (notif.settings.on.payday || notif.settings.on.reminders);
 
   const toggleNotifications = async (next: boolean) => {
     if (next) {
@@ -232,7 +232,7 @@ export function SettingsContent({
           if (after !== 'granted') return;
         }
         if (notif.settings !== null) {
-          notif.update({ on: { payday: true, capture: true, reminders: true } });
+          notif.update({ on: { payday: true, reminders: true } });
         }
         toast(t('v2.settings.notificationsOnToast'));
       } catch {
@@ -250,7 +250,7 @@ export function SettingsContent({
       }
     } else {
       if (notif.settings !== null) {
-        notif.update({ on: { payday: false, capture: false, reminders: false } });
+        notif.update({ on: { payday: false, reminders: false } });
       }
       toast(t('v2.settings.notificationsOffToast'));
     }

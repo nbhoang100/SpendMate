@@ -3,7 +3,6 @@ import type { enNotifications } from '../en-notifications';
 
 export const jaNotifications: { readonly [Key in keyof typeof enNotifications]: Entry } = {
   'notify.channel.payday': '給料日',
-  'notify.channel.capture': '支出のキャッチ',
   'notify.channel.reminders': '自分で設定したリマインダー',
 
   'notify.payday.amounts.soft': '給料日です。貯金びんに{jars}、{date}まで1日{daily}。',
@@ -21,16 +20,6 @@ export const jaNotifications: { readonly [Key in keyof typeof enNotifications]: 
   'notify.firstCatch.amounts.plain': '最初の1件：{amount} · {name}。',
   'notify.firstCatch.hidden': '{name}での最初の1件をキャッチしました。これだけです。',
   'notify.firstCatch.noName': '最初の1件をキャッチしました。これだけです。',
-
-  'notify.quiet.soft':
-    '{count}日間、{way}から何も届いていません。オートメーションはオンのままですか？',
-  'notify.quiet.cheeky':
-    '{count}日間、{way}から何も届いていません。節約中？それともオートメーションがオフ？',
-  'notify.quiet.roast':
-    '{count}日間、{way}から何も届いていません。聖人なのか、オートメーションがオフなのか。',
-  'notify.quiet.plain':
-    '{count}日間、{way}から何も届いていません。オートメーションがオンか確認してください。',
-  'notify.quiet.yourAlerts': '銀行の通知',
 
   'notify.owed.one.soft': '{name}にまだ{amount}貸しています。都合のいいときに声をかけて。',
   'notify.owed.one.cheeky': '{name}にまだ{amount}貸しています。そろそろやんわり声をかける？',

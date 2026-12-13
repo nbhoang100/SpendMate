@@ -12,24 +12,16 @@ import {
   nextNewYearWindow,
   paydayPreview,
   planReminders,
-  receiptBankOf,
   type LocalDate,
   type LunarTradition,
   type PaydayPreview,
   type PlannedNotification,
-  type QuietWayInput,
   type WaitingMoney,
 } from '@6pm/domain';
 
-import type { CatchSeen } from '../../data/first-catch';
 import { periodOf, waitingOf, type MoneySnapshot } from '../../data/money-store';
-import type {
-  NotificationMemory,
-  NotificationSettings,
-} from '../../data/notification-settings';
+import type { NotificationSettings } from '../../data/notification-settings';
 import { joinedAnswersOf, planCurrencyCode } from '../../data/plan-settings';
-
-const WATCHED_WAYS = ['alert', 'applePay'] as const;
 
 /** Money in that still needs classification. */
 export function waitingMoneyOf(
@@ -91,60 +83,6 @@ export function waitingMoneyOf(
 
       return { kind: 'other', name: null };
     });
-}
-
-/** Capture channels that have gone quiet. */
-export function quietWaysOf(input: {
-  readonly catches: readonly CatchSeen[];
-  readonly lastAlert: {
-    readonly day: LocalDate;
-    readonly bank: string | null;
-  } | null;
-  readonly ways: {
-    readonly alert: boolean;
-    readonly applePay: boolean;
-  };
-  readonly memory: NotificationMemory;
-}): QuietWayInput[] {
-  const out: QuietWayInput[] = [];
-
-  for (const way of WATCHED_WAYS) {
-    if (!input.ways[way]) continue;
-
-    const own = input.catches.filter(
-      (c) => c.source === way,
-    );
-
-    const latest = own.reduce<CatchSeen | null>(
-      (a, c) => (a === null || c.at > a.at ? c : a),
-      null,
-    );
-
-    if (latest === null) continue;
-
-    let last = latest.day;
-
-    if (
-      way === 'alert' &&
-      input.lastAlert &&
-      input.lastAlert.day > last
-    ) {
-      last = input.lastAlert.day;
-    }
-
-    out.push({
-      way,
-      lastCatch: last,
-      bank:
-        way === 'alert'
-          ? (input.lastAlert?.bank ??
-            receiptBankOf(latest.detail))
-          : null,
-      told: input.memory.quietTold[way] ?? null,
-    });
-  }
-
-  return out;
 }
 
 /** Payday notification and budget preview. */
@@ -221,14 +159,13 @@ export function paydayOf(
 }
 
 /**
- * SpendMate does not require a daily close: payday, capture health and personal
- * reminders only (the close notification kind was removed in 6.0.7 stage 15).
+ * SpendMate does not nag anyone to log spending: payday and personal reminders only
+ * (the close kind went in 6.0.7 stage 15, capture-quiet after 6.0.7).
  */
 export function plannedNotifications(input: {
   readonly now: Date;
   readonly snapshot: MoneySnapshot;
   readonly settings: NotificationSettings;
-  readonly quietWays: readonly QuietWayInput[];
 }): PlannedNotification[] {
   const { snapshot } = input;
   return planReminders({
@@ -236,31 +173,5 @@ export function plannedNotifications(input: {
     on: input.settings.on,
     payday: paydayNoticeOf(snapshot)?.on ?? null,
     owed: [],
-    quietWays: input.quietWays,
   });
-}
-
-/** Capture reminder memory after rebuilding notifications. */
-export function memoryAfter(
-  memory: NotificationMemory,
-  planned: readonly PlannedNotification[],
-  now: Date,
-): NotificationMemory {
-  const quietTold: Record<string, string> = {};
-
-  for (const [way, at] of Object.entries(
-    memory.quietTold,
-  )) {
-    if (new Date(at).getTime() <= now.getTime()) {
-      quietTold[way] = at;
-    }
-  }
-
-  for (const notice of planned) {
-    if (notice.kind === 'capture') {
-      quietTold[notice.way] = notice.at.toISOString();
-    }
-  }
-
-  return { quietTold };
 }

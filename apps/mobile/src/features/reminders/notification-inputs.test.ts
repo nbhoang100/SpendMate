@@ -9,7 +9,7 @@ import { routeForTappedNotification } from './reminder-route';
 import { createMoneyStore, type MoneyStore } from '../../data/money-store';
 import { DEFAULT_NOTIFICATION_SETTINGS } from '../../data/notification-settings';
 import { DEFAULT_PLAN, writePlan } from '../../data/plan-settings';
-import { memoryAfter, plannedNotifications, quietWaysOf } from './notification-inputs';
+import { plannedNotifications } from './notification-inputs';
 
 jest.mock('expo-crypto', () => ({ randomUUID: () => crypto.randomUUID() }));
 
@@ -68,7 +68,6 @@ const planned = (store: MoneyStore) =>
     now: NOON,
     snapshot: store.getSnapshot(),
     settings: DEFAULT_NOTIFICATION_SETTINGS,
-    quietWays: [],
   });
 
 describe('old owed lines', () => {
@@ -78,52 +77,14 @@ describe('old owed lines', () => {
     expect(planned(store).some((n) => n.kind === 'reminders')).toBe(false);
   });
 
-  it('sends payday reminders without daily close reminders', async () => {
+  it('sends payday reminders without close or capture-quiet reminders', async () => {
     const { store } = await open();
     const kinds = planned(store).map((n) => n.kind);
     expect(kinds).toContain('payday');
     expect(kinds).not.toContain('close');
+    expect(kinds).not.toContain('capture');
   });
 });
-
-describe('a way gone quiet', () => {
-  it('is watched only once it caught something, alerts named by their bank', () => {
-    const ways = quietWaysOf({
-      catches: [
-        { source: 'alert', day: '2026-11-20', at: '2026-11-20T03:00:00.000Z', detail: null },
-        { source: 'shared', day: '2026-11-24', at: '2026-11-24T03:00:00.000Z', detail: null },
-      ],
-      lastAlert: { day: '2026-11-22', bank: 'MB' },
-      ways: { alert: true, applePay: true },
-      memory: { quietTold: { alert: '2026-11-10T02:00:00.000Z' } },
-    });
-    // A skipped alert on the 22nd says the shortcut still runs.
-    expect(ways).toEqual([
-      { way: 'alert', lastCatch: '2026-11-22', bank: 'MB', told: '2026-11-10T02:00:00.000Z' },
-    ]);
-  });
-
-  it('remembers when a way was asked about, and forgets one taken off before it went', () => {
-    const at = new Date(2026, 10, 28, 9, 0);
-    const after = memoryAfter(
-      { quietTold: { alert: '2026-11-10T02:00:00.000Z', applePay: '2026-12-01T02:00:00.000Z' } },
-      [
-        {
-          kind: 'capture',
-          id: 'capture-quiet:alert',
-          day: '2026-11-28',
-          at,
-          way: 'alert',
-          bank: 'MB',
-          days: 3,
-        },
-      ],
-      NOON,
-    );
-    expect(after).toEqual({ quietTold: { alert: at.toISOString() } });
-  });
-});
-
 
 describe('recurring bill reminders', () => {
   const requests = (

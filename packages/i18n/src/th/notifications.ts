@@ -3,7 +3,6 @@ import type { enNotifications } from '../en-notifications';
 
 export const thNotifications: { readonly [Key in keyof typeof enNotifications]: Entry } = {
   'notify.channel.payday': 'วันเงินเดือนออก',
-  'notify.channel.capture': 'จับรายจ่าย',
   'notify.channel.reminders': 'การเตือนที่คุณตั้งไว้',
 
   'notify.payday.amounts.soft': 'เงินเดือนออก {jars} เข้ากระปุก {daily} ต่อวันถึง {date}',
@@ -21,14 +20,6 @@ export const thNotifications: { readonly [Key in keyof typeof enNotifications]: 
   'notify.firstCatch.amounts.plain': 'รายการแรก: {amount} · {name}',
   'notify.firstCatch.hidden': 'จับรายการแรกจาก {name} ได้แล้ว แค่นี้เอง',
   'notify.firstCatch.noName': 'จับรายการแรกได้แล้ว แค่นี้เอง',
-
-  'notify.quiet.soft': '{count} วันแล้วที่ไม่มีอะไรจาก {way} ระบบอัตโนมัติยังเปิดอยู่ไหม?',
-  'notify.quiet.cheeky':
-    '{count} วันแล้วที่ไม่มีอะไรจาก {way} ประหยัดสุด ๆ หรือระบบอัตโนมัติปิดอยู่?',
-  'notify.quiet.roast':
-    '{count} วันแล้วที่ไม่มีอะไรจาก {way} ถ้าคุณไม่ใช่นักบุญ ก็ระบบอัตโนมัติปิดแล้ว',
-  'notify.quiet.plain': '{count} วันแล้วที่ไม่มีอะไรจาก {way} ตรวจสอบว่าระบบอัตโนมัติยังเปิดอยู่',
-  'notify.quiet.yourAlerts': 'แจ้งเตือนธนาคารของคุณ',
 
   'notify.owed.one.soft': '{name} ยังติดเงินคุณ {amount} สะดวกเมื่อไหร่ค่อยทวง',
   'notify.owed.one.cheeky': '{name} ยังติดเงินคุณ {amount} ถึงเวลาสะกิดเบา ๆ ไหม?',

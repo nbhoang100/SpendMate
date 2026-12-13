@@ -3,7 +3,6 @@ import type { enNotifications } from './en-notifications';
 
 export const viNotifications: { readonly [Key in keyof typeof enNotifications]: Entry } = {
   'notify.channel.payday': 'Ngày lương',
-  'notify.channel.capture': 'Bắt chi tiêu',
   'notify.channel.reminders': 'Nhắc bạn đã hẹn',
 
   'notify.payday.amounts.soft': 'Ngày lương. {jars} vào các hũ, {daily} mỗi ngày đến {date}.',
@@ -21,12 +20,6 @@ export const viNotifications: { readonly [Key in keyof typeof enNotifications]: 
   'notify.firstCatch.amounts.plain': 'Khoản đầu tiên: {amount} · {name}.',
   'notify.firstCatch.hidden': 'Bắt được khoản đầu tiên từ {name}. Chỉ vậy thôi.',
   'notify.firstCatch.noName': 'Bắt được khoản đầu tiên. Chỉ vậy thôi.',
-
-  'notify.quiet.soft': '{count} ngày nay không có gì từ {way}. Phím tắt tự động còn bật không?',
-  'notify.quiet.cheeky': '{count} ngày nay {way} im re. Bạn tiết kiệm, hay phím tắt bị tắt?',
-  'notify.quiet.roast': '{count} ngày nay {way} im re. Hoặc bạn là thánh, hoặc phím tắt tắt rồi.',
-  'notify.quiet.plain': '{count} ngày nay không có gì từ {way}. Kiểm tra phím tắt tự động.',
-  'notify.quiet.yourAlerts': 'thông báo ngân hàng',
 
   'notify.owed.one.soft': '{name} còn nợ bạn {amount}. Lúc nào tiện thì nhắc nha.',
   'notify.owed.one.cheeky': '{name} còn nợ bạn {amount}. Nhắc nhẹ một cái?',

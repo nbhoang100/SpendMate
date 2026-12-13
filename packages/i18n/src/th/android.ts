@@ -57,12 +57,4 @@ export const thAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'capture.alerts.actionOpen': 'ตั้งค่าการเข้าถึงการแจ้งเตือน',
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
-  'notify.quiet.soft':
-    '{count} วันแล้วที่ไม่มีอะไรจาก {way} SpendMate ยังมีสิทธิ์เข้าถึงการแจ้งเตือนอยู่ไหม?',
-  'notify.quiet.cheeky':
-    '{count} วันแล้วที่ไม่มีอะไรจาก {way} ประหยัดสุด ๆ หรือ SpendMate เสียสิทธิ์เข้าถึงการแจ้งเตือน?',
-  'notify.quiet.roast':
-    '{count} วันแล้วที่ไม่มีอะไรจาก {way} ถ้าคุณไม่ใช่นักบุญ ก็ SpendMate เสียสิทธิ์เข้าถึงการแจ้งเตือนแล้ว',
-  'notify.quiet.plain':
-    '{count} วันแล้วที่ไม่มีอะไรจาก {way} ตรวจสอบว่า SpendMate ยังมีสิทธิ์เข้าถึงการแจ้งเตือน',
 };

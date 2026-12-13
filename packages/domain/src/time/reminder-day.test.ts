@@ -7,7 +7,6 @@ import {
   inQuietHours,
   pastQuietHours,
   planReminders,
-  quietWayAt,
   remindAtFor,
   remindDayFor,
   type CloseNews,
@@ -41,7 +40,6 @@ const quiet: CloseNews = {
 
 const allOn: Record<NotificationKind, boolean> = {
   payday: true,
-  capture: true,
   reminders: true,
 };
 
@@ -50,7 +48,6 @@ const plan = (over: Partial<ReminderPlanInput> = {}): ReminderPlanInput => ({
   on: allOn,
   payday: null,
   owed: [],
-  quietWays: [],
   ...over,
 });
 
@@ -192,14 +189,6 @@ describe('at most one a day', () => {
     expect(day.map((n) => n.kind)).toEqual(['reminders']);
   });
 
-  it('puts payday ahead of a way gone quiet', () => {
-    const quietWays = [{ way: 'alert', lastCatch: '2026-11-27', bank: 'MB', told: null }];
-    const day = planReminders(plan({ payday: '2026-11-30', quietWays })).filter(
-      (n) => n.day === '2026-11-30',
-    );
-    expect(day.map((n) => n.kind)).toEqual(['payday']);
-  });
-
   it('names everyone due a reminder on one day in one notification, most owed first', () => {
     const at = atClock('2026-11-28', '10:00').toISOString();
     const owed: OwedReminderLine[] = [
@@ -251,49 +240,20 @@ describe('remind me', () => {
   });
 });
 
-describe('a way gone quiet', () => {
-  it('is asked about at 09:00 on the third quiet day', () => {
-    expect(quietWayAt('2026-11-25', null)).toEqual(new Date(2026, 10, 28, 9, 0));
-  });
-
-  it('is asked about at most once a week', () => {
-    expect(quietWayAt('2026-11-25', new Date(2026, 10, 24, 9, 0))).toEqual(
-      new Date(2026, 11, 1, 9, 0),
-    );
-    expect(quietWayAt('2026-11-25', new Date(2026, 10, 10, 9, 0))).toEqual(
-      new Date(2026, 10, 28, 9, 0),
-    );
-  });
-
-  it('counts a notice still waiting to go as not yet told', () => {
-    const quietWays = [
-      { way: 'alert', lastCatch: '2026-11-24', bank: 'MB', told: '2026-11-27T02:00:00.000Z' },
-    ];
-    const [first] = planReminders(plan({ quietWays }));
-    expect(first).toMatchObject({
-      kind: 'capture',
-      id: 'capture-quiet:alert',
-      day: '2026-11-27',
-      days: 3,
-    });
-  });
-});
-
 describe('the switches', () => {
   const everything = plan({
     payday: '2026-11-30',
     owed: [linh(atClock('2026-11-28', '10:00').toISOString())],
-    quietWays: [{ way: 'applePay', lastCatch: '2026-11-24', bank: null, told: null }],
   });
   const kinds = (input: ReminderPlanInput) => new Set(planReminders(input).map((n) => n.kind));
 
   it('sends every kind while every switch is on', () => {
-    expect(kinds(everything)).toEqual(new Set(['payday', 'reminders', 'capture']));
+    expect(kinds(everything)).toEqual(new Set(['payday', 'reminders']));
   });
 
-  it('turning Capture off stops only the capture ones', () => {
-    expect(kinds({ ...everything, on: { ...allOn, capture: false } })).toEqual(
-      new Set(['payday', 'reminders']),
+  it('turning payday off stops only the payday one', () => {
+    expect(kinds({ ...everything, on: { ...allOn, payday: false } })).toEqual(
+      new Set(['reminders']),
     );
   });
 });
