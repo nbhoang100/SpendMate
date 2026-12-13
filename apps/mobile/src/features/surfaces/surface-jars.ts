@@ -97,7 +97,7 @@ export function surfaceJars(input: {
       iconLow: colours.iconLow,
       iconHigh: colours.iconHigh,
       newYear: isNewYearJar(pot),
-      path: `/app/pot/${encodeURIComponent(pot.id)}`,
+      path: '/app/settings',
     };
   });
 }

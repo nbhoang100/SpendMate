@@ -11,11 +11,10 @@ export function deliveredAtOf(date: number): Date {
 }
 
 /** Where a tapped notification leads, when it leads anywhere. */
-export type NotificationRoute = '/pots' | '/settings';
+export type NotificationRoute = '/settings';
 
 /**
- * Where tapping a notification leads. Payday opens the jars, a bill reminder
- * opens Settings. Anything else (legacy close/owed/capture-quiet reminders,
+ * Where tapping a notification leads. A bill reminder opens Settings. Anything else (legacy close/owed/capture-quiet reminders,
  * the first catch, a phone not yet set up) just
  * opens the app where it was.
  */
@@ -29,7 +28,7 @@ export function routeForTappedNotification(
   // A fixed-bill reminder opens Settings, where bills and notification
   // preferences live.
   if (identifier.startsWith('bill-remind:')) return '/settings';
-  if (identifier.startsWith('payday:')) return '/pots';
+  // Payday opened the jars, removed after 6.1.1: an old one just opens the app.
   // Owed reminders went with owed/split (6.0.7 stage 10): an old one just opens the app.
   if (identifier.startsWith('owed-remind:')) return null;
   // Capture-quiet reminders were removed after 6.0.7: an old one just opens the app.

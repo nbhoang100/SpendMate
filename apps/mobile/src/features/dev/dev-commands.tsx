@@ -25,7 +25,6 @@ import { seedDesignMoneyIn } from './design-money-in-seed';
 import { seedDesignOwed } from './design-owed-seed';
 import { seedDesignYear } from './design-year-seed';
 import { seedDesignTet } from './design-tet-seed';
-import { resetSeasonOffer } from '../pots/use-new-year';
 import { languages } from '@6pm/i18n';
 import { seedCaptureHealth } from './design-capture-health-seed';
 import { seedDesignStreak, showYearCardAnyDay } from './design-streak-seed';
@@ -208,7 +207,6 @@ export function DevCommands() {
         if (seed === 'friday') await seedDesignFriday(store, day, currency, spoken);
         if (tet) {
           await seedDesignTet(store, day, tet, currency, spoken);
-          await resetSeasonOffer(store.db);
         }
         if (seed === 'year')
           await seedDesignYear(store, day, {

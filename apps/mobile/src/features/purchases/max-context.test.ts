@@ -69,7 +69,7 @@ describe('the welcome button', () => {
     expect(welcomeAction('looks', true)).toEqual({ label: 'look', href: null });
   });
   it('opens a screen that exists', () => {
-    expect(welcomeAction('pots', false)).toEqual({ label: 'pots', href: '/new-pot' });
+    expect(welcomeAction('pots', false)).toEqual({ label: null, href: null });
     expect(welcomeAction('icons', false).href).toBe('/settings');
     expect(welcomeAction('backup', false).href).toBe('/backup');
   });

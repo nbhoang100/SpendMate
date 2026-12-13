@@ -447,7 +447,7 @@ describe('the postcards', () => {
       countUnit: 'days',
       dayText: 'Sat 6 Feb',
       newYear: true,
-      path: '/app/pot/tet',
+      path: '/app/settings',
     });
     expect(snap.jars?.[1]?.ofText).toBe('3.1M of 7M');
     expect(snap.jars?.[1]?.level).toBeCloseTo(3.1 / 7);

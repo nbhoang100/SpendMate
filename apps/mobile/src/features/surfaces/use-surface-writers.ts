@@ -15,7 +15,6 @@ import { phoneNumberStyle } from '../../money/device-money';
 import { useMoneyFormat } from '../../money/use-money-format';
 import { useLookSettings } from '../looks/look-settings-provider';
 import { useEntitlement } from '../purchases/purchases-provider';
-import { useNewYear } from '../pots/use-new-year';
 import { pinnedClock, useClock } from '../../ui/theme/clock';
 import { useFirstCatchNotice } from '../reminders/first-catch-notice';
 import { useClosedHistory } from './use-closed-history';
@@ -56,7 +55,7 @@ export function useSurfaceWriters() {
     () => widgetLook({ max, look: worn, serious, ...(ownConfig ? { config: ownConfig } : {}) }),
     [max, worn, ownConfig, serious],
   );
-  const { tradition } = useNewYear();
+  const tradition = null;
   const [hideAmounts] = useHideAmounts();
   const history = useClosedHistory();
   const { now } = useClock();

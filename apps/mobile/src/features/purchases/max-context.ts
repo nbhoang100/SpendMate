@@ -72,7 +72,7 @@ export function tileRows<T extends MaxFrom>(order: readonly T[]): T[][] {
 }
 
 export type WelcomeRoute =
-  '/looks' | '/new-pot' | '/settings' | '/backup' | '/money-diary';
+  '/looks' | '/settings' | '/backup' | '/money-diary';
 
 /** The welcome's button: which label key it takes, and the screen it opens (none: back to the day). */
 export interface WelcomeAction {
@@ -83,7 +83,6 @@ export interface WelcomeAction {
 
 const ROUTES: Readonly<Partial<Record<MaxFrom, WelcomeAction>>> = {
   looks: { label: 'looks', href: '/looks' },
-  pots: { label: 'pots', href: '/new-pot' },
   backup: { label: 'backup', href: '/backup' },
   diary: { label: 'diary', href: '/money-diary' },
   icons: { label: 'icons', href: '/settings' },

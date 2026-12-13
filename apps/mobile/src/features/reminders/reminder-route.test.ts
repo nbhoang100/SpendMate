@@ -62,7 +62,7 @@ describe('where the other notifications lead', () => {
   });
 
   it('opens the jars from payday', () => {
-    expect(routeForTappedNotification('payday:2026-10-31', sixToday, open)).toBe('/pots');
+    expect(routeForTappedNotification('payday:2026-10-31', sixToday, open)).toBeNull();
   });
 
   it('leads nowhere from an old owed reminder', () => {
