@@ -259,6 +259,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-router',
 
     [
+      'expo-local-authentication',
+      {
+        faceIDPermission:
+          'SpendMate dùng Face ID để mở khoá app. / SpendMate uses Face ID to unlock the app.',
+      },
+    ],
+
+    [
       'expo-sqlite',
       { useSQLCipher: true },
     ],

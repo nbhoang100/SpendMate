@@ -1,6 +1,7 @@
 import type { Catalogue } from '../catalogue-types';
 import { koMaxCodes } from './max-codes';
 import { koBackup } from './backup';
+import { koLock } from './lock';
 import { koBanks } from './banks';
 import { koCaptureAlerts } from './capture-alerts';
 import { koCaptureWalk } from './capture-walk';
@@ -63,6 +64,7 @@ export const ko: Catalogue = {
   ...koLooks,
   ...koCompanion,
   ...koBackup,
+  ...koLock,
   ...koExport,
   ...koPrivacyAi,
   ...koNative,

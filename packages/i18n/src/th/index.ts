@@ -1,6 +1,7 @@
 import type { Catalogue } from '../catalogue-types';
 import { thMaxCodes } from './max-codes';
 import { thBackup } from './backup';
+import { thLock } from './lock';
 import { thBanks } from './banks';
 import { thCaptureAlerts } from './capture-alerts';
 import { thCaptureWalk } from './capture-walk';
@@ -63,6 +64,7 @@ export const th: Catalogue = {
   ...thLooks,
   ...thCompanion,
   ...thBackup,
+  ...thLock,
   ...thExport,
   ...thPrivacyAi,
   ...thNative,

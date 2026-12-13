@@ -42,12 +42,24 @@ import { haptics } from '../../ui/haptics';
 import { Symbol } from '../../ui/icons/symbol';
 import { useDesignInsets } from '../../ui/layout/design-insets';
 import { PressScale } from '../../ui/primitives/press-scale';
+import { Switch } from '../../ui/primitives/switch';
 import { PaperEdge } from '../../ui/paper-edge';
 import { useToast } from '../../ui/toast/toast-host';
 import { body } from '../../ui/type/fonts';
 import { V2Cat, CancelSaveRow, type V2Pal } from '../today/spendmate-v2-ui';
 import { widgetDataOf, type WidgetData } from '../surfaces/widget-data';
 import { useReceivingAccount } from '../owed/use-owed';
+import {
+  authenticateDevice,
+  changeAppLockPin,
+  deviceAuthAvailable,
+  disableAppLock,
+  enableAppLock,
+  tryPin,
+  useAppLock,
+} from '../lock/app-lock';
+import { PinPad } from '../lock/app-lock-gate';
+import { SheetShell } from './settings-v2-sheets';
 import {
   QR_BANK_IDS,
   V2_LANGUAGE_CHOICES,
@@ -1245,6 +1257,96 @@ export function UtilitiesPanel({
       : widgetStyle === 'month'
         ? t('v2.settings.widgetStyleMonth')
         : t('v2.settings.widgetStyleQuick');
+  const toast = useToast();
+  const appLock = useAppLock();
+  type PinFlow = 'enable' | 'change' | 'disable-verify' | 'change-verify';
+  const [pinFlow, setPinFlow] = useState<PinFlow | null>(null);
+  const [firstPin, setFirstPin] = useState<string | null>(null);
+  const [pinError, setPinError] = useState<string | undefined>(undefined);
+  const authPrompt = (prompt: string) => ({
+    prompt,
+    fallbackLabel: t('lock.fallback'),
+    cancelLabel: t('v2.common.cancel'),
+  });
+  const closePinFlow = () => {
+    setPinFlow(null);
+    setFirstPin(null);
+    setPinError(undefined);
+  };
+  const toggleAppLock = async (next: boolean) => {
+    if (next) {
+      // Authenticate first when the phone can; a PIN-only phone sets the PIN itself.
+      if (
+        (await deviceAuthAvailable()) &&
+        !(await authenticateDevice(authPrompt(t('lock.authEnablePrompt'))))
+      ) {
+        return;
+      }
+      setFirstPin(null);
+      setPinError(undefined);
+      setPinFlow('enable');
+      return;
+    }
+    if (
+      (await deviceAuthAvailable()) &&
+      (await authenticateDevice(authPrompt(t('lock.authDisablePrompt'))))
+    ) {
+      await disableAppLock();
+      toast(t('lock.disabledToast'));
+      return;
+    }
+    setPinError(undefined);
+    setPinFlow('disable-verify');
+  };
+  const startChangePin = async () => {
+    if (
+      (await deviceAuthAvailable()) &&
+      (await authenticateDevice(authPrompt(t('lock.authPrompt'))))
+    ) {
+      setFirstPin(null);
+      setPinError(undefined);
+      setPinFlow('change');
+      return;
+    }
+    setPinError(undefined);
+    setPinFlow('change-verify');
+  };
+  const submitPinFlow = async (pin: string) => {
+    if (pinFlow === 'disable-verify' || pinFlow === 'change-verify') {
+      const result = await tryPin(pin);
+      if (!result.ok) {
+        setPinError(
+          result.waitMs > 0
+            ? t('lock.pinWait', { seconds: Math.ceil(result.waitMs / 1000) })
+            : t('lock.pinWrong'),
+        );
+        return;
+      }
+      if (pinFlow === 'disable-verify') {
+        await disableAppLock();
+        closePinFlow();
+        toast(t('lock.disabledToast'));
+      } else {
+        setFirstPin(null);
+        setPinError(undefined);
+        setPinFlow('change');
+      }
+      return;
+    }
+    if (firstPin === null) {
+      setFirstPin(pin);
+      setPinError(undefined);
+      return;
+    }
+    if (pin !== firstPin) {
+      setFirstPin(null);
+      setPinError(t('lock.pinMismatch'));
+      return;
+    }
+    const ok = pinFlow === 'change' ? await changeAppLockPin(pin) : await enableAppLock(pin);
+    closePinFlow();
+    if (ok) toast(t(pinFlow === 'change' ? 'lock.pinChangedToast' : 'lock.enabledToast'));
+  };
   return (
     <PanelContainer pal={pal}>
       <PanelFade delay={100}>
@@ -1252,7 +1354,9 @@ export function UtilitiesPanel({
           pal={pal}
           title={t('v2.settings.utilitiesTitle')}
           sub={t('v2.settings.utilitiesSubtitle')}
-          chip={t('v2.settings.countItems', { count: showReceiving ? 6 : 5 })}
+          chip={t('v2.settings.countItems', {
+            count: (showReceiving ? 7 : 6) + (appLock.on ? 1 : 0),
+          })}
           onBack={onBack}
         />
       </PanelFade>
@@ -1339,9 +1443,52 @@ export function UtilitiesPanel({
               chipUpdate
               onPress={onOpenBackup}
             />
+            <V2Row
+              pal={pal}
+              dark={dark}
+              tone="purple"
+              icon="lock"
+              label={t('lock.settingsRow')}
+              sub={t('lock.settingsSub')}
+              chevron={false}
+              trailing={
+                <Switch
+                  value={appLock.on}
+                  accessibilityLabel={t('lock.settingsRow')}
+                  onChange={(next) => void toggleAppLock(next)}
+                />
+              }
+            />
+            {appLock.on ? (
+              <V2Row
+                pal={pal}
+                dark={dark}
+                tone="purple"
+                icon="pin"
+                label={t('lock.changePin')}
+                onPress={() => void startChangePin()}
+              />
+            ) : null}
           </View>
         </PanelFade>
       </ScrollView>
+      {pinFlow !== null ? (
+        <SheetShell pal={pal} dark={dark} bottomPadding={sheetBottom} onClose={closePinFlow}>
+          <PinPad
+            pal={pal}
+            title={
+              pinFlow === 'disable-verify' || pinFlow === 'change-verify'
+                ? t('lock.pinTitle')
+                : firstPin === null
+                  ? t('lock.setPinTitle')
+                  : t('lock.confirmPinTitle')
+            }
+            error={pinError}
+            onComplete={(pin) => void submitPinFlow(pin)}
+            onCancel={closePinFlow}
+          />
+        </SheetShell>
+      ) : null}
     </PanelContainer>
   );
 }

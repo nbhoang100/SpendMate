@@ -10,6 +10,7 @@ import { viSurfaces } from './vi-surfaces';
 import { viWidgets } from './vi-widgets';
 import { viReceiptEmail } from './vi-receipt-email';
 import { viBackup } from './vi-backup';
+import { viLock } from './vi-lock';
 import { viExport } from './vi-export';
 import { viMaxCodes } from './vi-max-codes';
 import { viPrivacyAi } from './vi-privacy-ai';
@@ -58,6 +59,7 @@ export const vi: Catalogue = {
   ...viLooks,
   ...viCompanion,
   ...viBackup,
+  ...viLock,
   ...viExport,
   ...viMaxCodes,
   ...viPrivacyAi,

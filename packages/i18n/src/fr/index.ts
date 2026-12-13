@@ -1,6 +1,7 @@
 import type { Catalogue } from '../catalogue-types';
 import { frMaxCodes } from './max-codes';
 import { frBackup } from './backup';
+import { frLock } from './lock';
 import { frBanks } from './banks';
 import { frCaptureAlerts } from './capture-alerts';
 import { frCaptureWalk } from './capture-walk';
@@ -63,6 +64,7 @@ export const fr: Catalogue = {
   ...frLooks,
   ...frCompanion,
   ...frBackup,
+  ...frLock,
   ...frExport,
   ...frPrivacyAi,
   ...frNative,

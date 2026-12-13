@@ -1,6 +1,7 @@
 import type { Catalogue } from '../catalogue-types';
 import { deMaxCodes } from './max-codes';
 import { deBackup } from './backup';
+import { deLock } from './lock';
 import { deBanks } from './banks';
 import { deCaptureAlerts } from './capture-alerts';
 import { deCaptureWalk } from './capture-walk';
@@ -63,6 +64,7 @@ export const de: Catalogue = {
   ...deLooks,
   ...deCompanion,
   ...deBackup,
+  ...deLock,
   ...deExport,
   ...dePrivacyAi,
   ...deNative,

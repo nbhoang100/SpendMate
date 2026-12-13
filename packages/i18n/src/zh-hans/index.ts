@@ -1,6 +1,7 @@
 import type { Catalogue } from '../catalogue-types';
 import { zhHansMaxCodes } from './max-codes';
 import { zhHansBackup } from './backup';
+import { zhHansLock } from './lock';
 import { zhHansBanks } from './banks';
 import { zhHansCaptureAlerts } from './capture-alerts';
 import { zhHansCaptureWalk } from './capture-walk';
@@ -63,6 +64,7 @@ export const zhHans: Catalogue = {
   ...zhHansLooks,
   ...zhHansCompanion,
   ...zhHansBackup,
+  ...zhHansLock,
   ...zhHansExport,
   ...zhHansPrivacyAi,
   ...zhHansNative,

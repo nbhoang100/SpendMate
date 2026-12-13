@@ -1,0 +1,23 @@
+/** App lock (Stage 25): lock screen, PIN pad, Settings row. */
+export const enLock = {
+  'lock.title': 'SpendMate is locked',
+  'lock.faceId': 'Unlock with Face ID',
+  'lock.usePin': 'Use PIN',
+  'lock.useFaceId': 'Use Face ID',
+  'lock.pinTitle': 'Enter your PIN',
+  'lock.pinWrong': 'Wrong PIN. Try again.',
+  'lock.pinWait': 'Too many tries. Wait {seconds}s.',
+  'lock.settingsRow': 'App lock',
+  'lock.settingsSub': 'Face ID or PIN when opening the app',
+  'lock.setPinTitle': 'Set a 4-digit PIN',
+  'lock.confirmPinTitle': 'Enter the PIN again',
+  'lock.pinMismatch': "The PINs don't match. Start again.",
+  'lock.changePin': 'Change PIN',
+  'lock.authPrompt': 'Unlock SpendMate',
+  'lock.authEnablePrompt': 'Confirm to turn on app lock',
+  'lock.authDisablePrompt': 'Confirm to turn off app lock',
+  'lock.fallback': 'Use device passcode',
+  'lock.enabledToast': 'App lock is on',
+  'lock.disabledToast': 'App lock is off',
+  'lock.pinChangedToast': 'PIN changed',
+} as const;

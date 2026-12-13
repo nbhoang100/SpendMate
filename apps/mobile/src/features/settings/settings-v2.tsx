@@ -554,7 +554,7 @@ export function SettingsContent({
             icon="widgets"
             label={t('settings.group.spendmateUtilities')}
             sub={t('v2.settings.utilitiesRowSub')}
-            chip={t('v2.settings.countItems', { count: homeCurrency.code === 'VND' ? 6 : 5 })}
+            chip={t('v2.settings.countItems', { count: homeCurrency.code === 'VND' ? 7 : 6 })}
             onPress={() => pushPanel('utilities')}
           />
         </V2Group>

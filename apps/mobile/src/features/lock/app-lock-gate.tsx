@@ -1,0 +1,328 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AppState, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { useHomeDark } from '../../data/home-theme';
+import { useI18n } from '../../i18n/i18n';
+import { haptics } from '../../ui/haptics';
+import { Symbol } from '../../ui/icons/symbol';
+import { PressScale } from '../../ui/primitives/press-scale';
+import { body } from '../../ui/type/fonts';
+import { v2Pal, V2Cat, type V2Pal } from '../today/spendmate-v2-ui';
+import { authenticateDevice, hasBiometrics, isAuthInFlight, tryPin, useAppLock } from './app-lock';
+import { mustShowLock, PIN_LENGTH } from './app-lock-model';
+
+/**
+ * The 4-digit PIN pad of the approved sketch: dots, a compact 3-column
+ * keypad, Cancel on the left of the bottom row, backspace on the right.
+ * Shared by the lock screen and the Settings set/change-PIN sheet.
+ */
+export function PinPad({
+  pal,
+  title,
+  error,
+  onComplete,
+  onCancel,
+}: {
+  readonly pal: V2Pal;
+  readonly title: string;
+  readonly error?: string | undefined;
+  readonly onComplete: (pin: string) => void;
+  readonly onCancel: () => void;
+}) {
+  const { t } = useI18n();
+  const [pin, setPin] = useState('');
+  const press = (key: string) => {
+    haptics.tick();
+    if (key === 'back') {
+      setPin((current) => current.slice(0, -1));
+      return;
+    }
+    const next = (pin + key).slice(0, PIN_LENGTH);
+    setPin(next);
+    if (next.length === PIN_LENGTH) {
+      setPin('');
+      onComplete(next);
+    }
+  };
+  const rows: readonly (readonly string[])[] = [
+    ['1', '2', '3'],
+    ['4', '5', '6'],
+    ['7', '8', '9'],
+  ];
+  const keyStyle = {
+    flex: 1,
+    height: 56,
+    borderRadius: 16,
+    backgroundColor: pal.surface3,
+    borderWidth: 1,
+    borderColor: pal.line,
+    alignItems: 'center' as const,
+    justifyContent: 'center' as const,
+  };
+  return (
+    <View style={{ gap: 18 }}>
+      <Text
+        accessibilityRole="header"
+        style={{ ...body(20, 800), color: pal.ink, textAlign: 'center' }}
+      >
+        {title}
+      </Text>
+      <View
+        accessibilityLabel={`${pin.length}/${PIN_LENGTH}`}
+        style={{ flexDirection: 'row', gap: 14, justifyContent: 'center' }}
+      >
+        {Array.from({ length: PIN_LENGTH }, (_, index) => (
+          <View
+            key={index}
+            style={{
+              width: 14,
+              height: 14,
+              borderRadius: 7,
+              backgroundColor: index < pin.length ? pal.amber : pal.track,
+            }}
+          />
+        ))}
+      </View>
+      {error ? (
+        <Text
+          accessibilityRole="alert"
+          style={{ ...body(13.5, 700), color: pal.red, textAlign: 'center' }}
+        >
+          {error}
+        </Text>
+      ) : null}
+      <View style={{ gap: 8 }}>
+        {rows.map((row) => (
+          <View key={row.join('-')} style={{ flexDirection: 'row', gap: 8 }}>
+            {row.map((key) => (
+              <PressScale
+                key={key}
+                scaleTo={0.96}
+                accessibilityRole="button"
+                accessibilityLabel={key}
+                onPress={() => press(key)}
+                style={keyStyle}
+              >
+                <Text style={{ ...body(20, 700), color: pal.ink }}>{key}</Text>
+              </PressScale>
+            ))}
+          </View>
+        ))}
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          <PressScale
+            scaleTo={0.96}
+            accessibilityRole="button"
+            accessibilityLabel={t('v2.common.cancel')}
+            onPress={onCancel}
+            style={keyStyle}
+          >
+            <Text style={{ ...body(15.5, 800), color: pal.ink2 }}>{t('v2.common.cancel')}</Text>
+          </PressScale>
+          <PressScale
+            scaleTo={0.96}
+            accessibilityRole="button"
+            accessibilityLabel="0"
+            onPress={() => press('0')}
+            style={keyStyle}
+          >
+            <Text style={{ ...body(20, 700), color: pal.ink }}>0</Text>
+          </PressScale>
+          <PressScale
+            scaleTo={0.96}
+            accessibilityRole="button"
+            accessibilityLabel={t('v2.common.deleteDigit')}
+            onPress={() => press('back')}
+            style={keyStyle}
+          >
+            <Symbol name="backspace" size={24} color={pal.ink2} />
+          </PressScale>
+        </View>
+      </View>
+    </View>
+  );
+}
+
+/**
+ * The lock gate (Stage 25, approved sketch): warm paper, the orange cat,
+ * "SpendMate đang khoá", an amber Face ID button and a PIN fallback. It
+ * covers the app on cold open and immediately on return from background
+ * whenever the lock is on; while off it renders nothing. The plain cover
+ * also hides content in the app switcher.
+ */
+export function AppLockGate() {
+  const { t } = useI18n();
+  const dark = useHomeDark();
+  const pal = v2Pal(dark);
+  const safe = useSafeAreaInsets();
+  const { loaded, record, on } = useAppLock();
+  const [unlocked, setUnlocked] = useState(false);
+  const [covered, setCovered] = useState(false);
+  const [mode, setMode] = useState<'face' | 'pin'>('face');
+  const [error, setError] = useState<string | undefined>(undefined);
+  const promptedFor = useRef(0);
+  const lockEpisode = useRef(0);
+  const wasOn = useRef(false);
+
+  // Turning the lock on in Settings must not lock the app under Boss's hands.
+  useEffect(() => {
+    if (on && !wasOn.current && loaded) setUnlocked(true);
+    wasOn.current = on;
+  }, [on, loaded]);
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (!on || isAuthInFlight()) return;
+      if (state === 'background') {
+        lockEpisode.current += 1;
+        setUnlocked(false);
+        setMode('face');
+        setError(undefined);
+        setCovered(true);
+      } else if (state === 'inactive') {
+        setCovered(true);
+      } else if (state === 'active') {
+        setCovered(false);
+      }
+    });
+    return () => subscription.remove();
+  }, [on]);
+
+  const unlockWithDevice = useCallback(async () => {
+    const ok = await authenticateDevice({
+      prompt: t('lock.authPrompt'),
+      fallbackLabel: t('lock.fallback'),
+      cancelLabel: t('v2.common.cancel'),
+    });
+    if (ok) {
+      setUnlocked(true);
+      setCovered(false);
+      setError(undefined);
+    }
+    return ok;
+  }, [t]);
+
+  const showing = loaded && mustShowLock(record, unlocked);
+
+  // Face ID asks by itself once per lock episode; the button retries.
+  useEffect(() => {
+    if (!showing || mode !== 'face') return;
+    if (promptedFor.current === lockEpisode.current + 1) return;
+    promptedFor.current = lockEpisode.current + 1;
+    let live = true;
+    void hasBiometrics().then((biometrics) => {
+      if (live && biometrics) void unlockWithDevice();
+    });
+    return () => {
+      live = false;
+    };
+  }, [showing, mode, unlockWithDevice]);
+
+  if (!loaded) {
+    // Privacy cover until the record is read; the splash normally hides this.
+    return <View style={{ position: 'absolute', inset: 0, zIndex: 90, backgroundColor: pal.bg }} />;
+  }
+  if (!on) return null;
+  if (!showing && !covered) return null;
+  if (!showing) {
+    return <View style={{ position: 'absolute', inset: 0, zIndex: 90, backgroundColor: pal.bg }} />;
+  }
+
+  const submitPin = async (pin: string) => {
+    const result = await tryPin(pin);
+    if (result.ok) {
+      setUnlocked(true);
+      setCovered(false);
+      setError(undefined);
+      setMode('face');
+    } else if (result.waitMs > 0) {
+      setError(t('lock.pinWait', { seconds: Math.ceil(result.waitMs / 1000) }));
+    } else {
+      setError(t('lock.pinWrong'));
+    }
+  };
+
+  return (
+    <View
+      style={{
+        position: 'absolute',
+        inset: 0,
+        zIndex: 90,
+        backgroundColor: pal.bg,
+        paddingTop: safe.top + 24,
+        paddingBottom: safe.bottom + 24,
+        paddingHorizontal: 28,
+        justifyContent: 'center',
+        gap: 22,
+      }}
+    >
+      <View style={{ alignItems: 'center', gap: 14 }}>
+        <V2Cat width={120} openEyes smile />
+        <Text
+          accessibilityRole="header"
+          style={{ ...body(24, 800), color: pal.ink, textAlign: 'center' }}
+        >
+          {t('lock.title')}
+        </Text>
+      </View>
+      {mode === 'face' ? (
+        <View style={{ gap: 12 }}>
+          <PressScale
+            scaleTo={0.97}
+            accessibilityRole="button"
+            accessibilityLabel={t('lock.faceId')}
+            onPress={() => void unlockWithDevice()}
+            style={{
+              height: 54,
+              borderRadius: 18,
+              alignItems: 'center',
+              justifyContent: 'center',
+              experimental_backgroundImage: pal.gradient,
+              boxShadow: '0 10px 22px rgba(185,110,4,.32)',
+            }}
+          >
+            <Text style={{ ...body(16, 800), color: '#FFFFFF' }}>{t('lock.faceId')}</Text>
+          </PressScale>
+          <PressScale
+            scaleTo={0.97}
+            accessibilityRole="button"
+            accessibilityLabel={t('lock.usePin')}
+            onPress={() => {
+              setError(undefined);
+              setMode('pin');
+            }}
+            style={{ height: 48, alignItems: 'center', justifyContent: 'center' }}
+          >
+            <Text style={{ ...body(15.5, 800), color: pal.amberDeep }}>{t('lock.usePin')}</Text>
+          </PressScale>
+        </View>
+      ) : (
+        <View style={{ gap: 14 }}>
+          <PinPad
+            pal={pal}
+            title={t('lock.pinTitle')}
+            error={error}
+            onComplete={(pin) => void submitPin(pin)}
+            onCancel={() => {
+              setError(undefined);
+              setMode('face');
+            }}
+          />
+          <PressScale
+            scaleTo={0.97}
+            accessibilityRole="button"
+            accessibilityLabel={t('lock.useFaceId')}
+            onPress={() => {
+              setError(undefined);
+              setMode('face');
+              void unlockWithDevice();
+            }}
+            style={{ height: 44, alignItems: 'center', justifyContent: 'center' }}
+          >
+            <Text style={{ ...body(15, 800), color: pal.amberDeep }}>{t('lock.useFaceId')}</Text>
+          </PressScale>
+        </View>
+      )}
+    </View>
+  );
+}

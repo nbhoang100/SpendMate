@@ -1,6 +1,7 @@
 import type { Catalogue } from '../catalogue-types';
 import { idMaxCodes } from './max-codes';
 import { idBackup } from './backup';
+import { idLock } from './lock';
 import { idBanks } from './banks';
 import { idCaptureAlerts } from './capture-alerts';
 import { idCaptureWalk } from './capture-walk';
@@ -63,6 +64,7 @@ export const id: Catalogue = {
   ...idLooks,
   ...idCompanion,
   ...idBackup,
+  ...idLock,
   ...idExport,
   ...idPrivacyAi,
   ...idNative,

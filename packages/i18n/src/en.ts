@@ -10,6 +10,7 @@ import { enSurfaces } from './en-surfaces';
 import { enWidgets } from './en-widgets';
 import { enReceiptEmail } from './en-receipt-email';
 import { enBackup } from './en-backup';
+import { enLock } from './en-lock';
 import { enExport } from './en-export';
 import { enMaxCodes } from './en-max-codes';
 import { enPrivacyAi } from './en-privacy-ai';
@@ -57,6 +58,7 @@ export const en = {
   ...enLooks,
   ...enCompanion,
   ...enBackup,
+  ...enLock,
   ...enExport,
   ...enMaxCodes,
   ...enPrivacyAi,

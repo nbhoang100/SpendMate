@@ -1,6 +1,7 @@
 import type { Catalogue } from '../catalogue-types';
 import { jaMaxCodes } from './max-codes';
 import { jaBackup } from './backup';
+import { jaLock } from './lock';
 import { jaBanks } from './banks';
 import { jaCaptureAlerts } from './capture-alerts';
 import { jaCaptureWalk } from './capture-walk';
@@ -63,6 +64,7 @@ export const ja: Catalogue = {
   ...jaLooks,
   ...jaCompanion,
   ...jaBackup,
+  ...jaLock,
   ...jaExport,
   ...jaPrivacyAi,
   ...jaNative,

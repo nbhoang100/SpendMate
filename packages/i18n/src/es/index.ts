@@ -1,6 +1,7 @@
 import type { Catalogue } from '../catalogue-types';
 import { esMaxCodes } from './max-codes';
 import { esBackup } from './backup';
+import { esLock } from './lock';
 import { esBanks } from './banks';
 import { esCaptureAlerts } from './capture-alerts';
 import { esCaptureWalk } from './capture-walk';
@@ -63,6 +64,7 @@ export const es: Catalogue = {
   ...esLooks,
   ...esCompanion,
   ...esBackup,
+  ...esLock,
   ...esExport,
   ...esPrivacyAi,
   ...esNative,
