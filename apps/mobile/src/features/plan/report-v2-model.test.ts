@@ -453,7 +453,8 @@ describe('monthExpenseCsv', () => {
         spend({
           id: 'a',
           day: '2026-12-01',
-          at: '2026-12-01T01:02:00.000Z',
+          // Local wall-clock time, as the CSV prints the phone's local hour in any timezone.
+          at: '2026-12-01T01:02:00',
           amount: 1000,
           categoryId: 'unknown',
           merchant: 'Cà phê',

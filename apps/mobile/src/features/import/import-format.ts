@@ -1,10 +1,16 @@
 import { useCallback, useMemo } from 'react';
 
+import { parts, type LocalDate } from '@6pm/domain';
 import { localeOf } from '@6pm/i18n';
 
 import { useI18n } from '../../i18n/i18n';
 import { useMoneyFormat } from '../../money/use-money-format';
-import { dateOf } from '../onboarding/since-payday';
+
+/** A local day as the phone's date formatter reads it. */
+function dateOf(day: LocalDate): Date {
+  const { year, month, day: d } = parts(day);
+  return new Date(year, month - 1, d);
+}
 
 /** A count of lines written as the money is: "4.812" in đồng, "4,812" on an English dollar phone. */
 export function useCount(): (n: number) => string {

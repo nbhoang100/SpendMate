@@ -86,11 +86,6 @@ function Screens() {
         <Stack.Screen name="new-year-jar" options={edgeSheet} />
         <Stack.Screen name="pots" options={edgeSheet} />
         <Stack.Screen name="pot/[id]" options={drawnSheet} />
-        <Stack.Screen name="bill/[id]" options={edgeSheet} />
-        <Stack.Screen name="month" options={edgeSheet} />
-        <Stack.Screen name="since-payday" options={edgeSheet} />
-        <Stack.Screen name="last-until" options={edgeSheet} />
-        <Stack.Screen name="reach" options={takeover} />
         <Stack.Screen name="looks" options={drawnSheet} />
         <Stack.Screen name="look/[id]" options={drawnSheet} />
         <Stack.Screen
