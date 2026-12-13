@@ -45,46 +45,13 @@ import { useClock } from '../../ui/theme/clock';
 import { body } from '../../ui/type/fonts';
 import { BackupConfirmSheet } from '../backup/backup-confirm-sheet';
 import { useBackupFileActions } from '../backup/use-backup-file-actions';
-import { v2Pal } from '../today/spendmate-v2-ui';
+import { v2Pal, type V2Pal } from '../today/spendmate-v2-ui';
 import { askForReminders } from './close-reminder';
 import { stepEntering } from './onboarding-motion';
 
 type Step = 0 | 1 | 2 | 3;
 
-const LIGHT = {
-  bg: '#FAF5EC',
-  surface: '#FFFDF6',
-  surface2: '#F1E7D2',
-  surface3: '#FBF5E7',
-  ink: '#2B1D08',
-  ink2: '#7A6748',
-  ink3: '#AE9A72',
-  line: '#EADFC6',
-  amber: '#dd8a0b',
-  amber2: '#f6bd60',
-  amberDeep: '#b96e04',
-  amberSoft: '#FCEFD2',
-  red: '#e5484d',
-  chip: '#F3EBD8',
-  gradient: 'linear-gradient(140deg,#eda427,#dd8a0b 55%,#b96e04)',
-};
-const DARK = {
-  ...LIGHT,
-  bg: '#171106',
-  surface: '#241A0D',
-  surface2: '#32240F',
-  surface3: '#1F1608',
-  ink: '#F7EBD2',
-  ink2: '#C4A97A',
-  ink3: '#8A744C',
-  line: '#3A2C15',
-  amber: '#f0a832',
-  amberDeep: '#f6bd60',
-  amberSoft: '#3A2A10',
-  chip: '#32240F',
-  gradient: 'linear-gradient(140deg,#c07f10,#9a6203 55%,#7c4d02)',
-};
-type Pal = typeof LIGHT;
+type Pal = V2Pal;
 
 const PASTEL = {
   food: ['#FDE8D7', '#C75B12', '#3D2712', '#F2A65A'],
@@ -445,7 +412,7 @@ export function OpeningFlow({ startStep = 0 }: { readonly startStep?: number }) 
   const { top, bottom } = useDesignInsets();
   const column = usePhoneColumn();
   const [dark, setDark] = useState(false);
-  const pal = dark ? DARK : LIGHT;
+  const pal = v2Pal(dark);
   const [step, setStep] = useState<Step>(
     () => Math.max(0, Math.min(3, Math.trunc(startStep))) as Step,
   );

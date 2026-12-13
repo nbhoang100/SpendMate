@@ -70,7 +70,7 @@ describe('the welcome button', () => {
   });
   it('opens a screen that exists', () => {
     expect(welcomeAction('pots', false)).toEqual({ label: 'pots', href: '/new-pot' });
-    expect(welcomeAction('icons', false).href).toBe('/categories');
+    expect(welcomeAction('icons', false).href).toBe('/settings');
     expect(welcomeAction('backup', false).href).toBe('/backup');
   });
   it('has nothing to open for a screen that is not built', () => {
