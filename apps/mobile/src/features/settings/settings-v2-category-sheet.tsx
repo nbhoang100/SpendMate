@@ -81,7 +81,7 @@ export function CategorySheet({
 
   const previewPair = pastelForIcon(picked.symbol, dark);
   const previewName = normalizeCategoryName(name) || t('v2.settings.categoryNamePlaceholder');
-  const deletable = !isNew && editing !== null && editing.row.id !== 'other' && editing.exists;
+  const deletable = !isNew && editing !== null;
 
   const save = async () => {
     if (busy) return;

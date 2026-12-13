@@ -242,6 +242,7 @@ function CategoryListRow({
   leaving,
   onEdit,
   onDelete,
+  canDelete,
   onDragStart,
   onDragMove,
   onDragEnd,
@@ -254,13 +255,14 @@ function CategoryListRow({
   readonly leaving: boolean;
   readonly onEdit: () => void;
   readonly onDelete: () => void;
+  readonly canDelete: boolean;
   readonly onDragStart: () => void;
   readonly onDragMove: (dy: number) => void;
   readonly onDragEnd: () => void;
 }) {
   const { t } = useI18n();
   const name = cell.labelKey ? t(cell.labelKey) : cell.name;
-  const deletable = cell.row.id !== 'other' && cell.exists;
+  const deletable = canDelete;
   // Long-press then drag: the pan only activates after the press is held, so a
   // plain tap still edits and the list still scrolls. (The old PanResponder was
   // attached only after long-press state flipped, so moves never arrived.)
@@ -586,6 +588,7 @@ export function CategoriesPanel({
                   offsetY={offsetY}
                   leaving={pendingDelete?.row.id === cell.row.id}
                   onEdit={() => onEdit(cell)}
+                  canDelete={ordered.length > 1}
                   onDelete={() => startDelete(cell)}
                   onDragStart={() => {
                     setDragId(cell.row.id);

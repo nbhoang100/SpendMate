@@ -158,10 +158,22 @@ export function categoryActions(store: MoneyStore) {
      * and the row is archived so old receipts still resolve. The screens see it at once; the
      * database follows in one transaction. The last category can never be deleted.
      */
-    deleteCategory: async (id: string, language: Language): Promise<DeletedCategory | null> => {
+    deleteCategory: async (
+      id: string,
+      language: Language,
+      phantom?: CategoryRow,
+    ): Promise<DeletedCategory | null> => {
       const all = await tables.categories.all();
       const active = all.filter((c) => c.archivedAt === null).sort((a, b) => a.sort - b.sort);
       const gone = active.find((c) => c.id === id);
+      // A sketch category that was never saved has no row to archive; deleting it
+      // writes an archived tombstone so it stays deleted instead of reappearing
+      // as a phantom with the default icon. Nothing can point at it yet.
+      if (!gone && phantom && phantom.id === id && !all.some((c) => c.id === id)) {
+        const tombstone = { ...phantom, archivedAt: new Date().toISOString() };
+        await tables.categories.put(tombstone);
+        return { category: phantom, to: phantom, moved: [], standing: 0, rules: [], made: null };
+      }
       const home = homeFor([...active, ...all.filter((c) => c.archivedAt !== null)], id, language);
       if (!gone || !home) return null;
       const spends = await db.getAllAsync<{ id: string; status: string }>(

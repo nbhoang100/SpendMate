@@ -350,7 +350,7 @@ function ReadyButton({
         setPhase('done');
         setTimeout(onPress, reduce ? 200 : 750);
       },
-      reduce ? 300 : 3000,
+      reduce ? 300 : 2000,
     );
   };
   return (

@@ -158,8 +158,8 @@ export function HomeV2() {
   const heroWrapStyle = useAnimatedStyle(() => ({
     height: interpolate(scrollY.value, [0, 162], [HERO_OPEN_HEIGHT, HERO_MIN_HEIGHT], 'clamp'),
   }));
-  // Lucian #309 parallax: the cat card drifts slower than the scroll and fades,
-  // the calendar rises over it, and a warm hue wash deepens with the scroll.
+  // Lucian #309 parallax: the yellow cat card drifts slower, fades and overlaps
+  // the calendar (card layer above, calendar slides under), warm hue wash deepens.
   const heroCardStyle = useAnimatedStyle(() => ({
     opacity: interpolate(scrollY.value, [0, 118], [1, 0], 'clamp'),
     transform: [
@@ -431,7 +431,7 @@ export function HomeV2() {
       >
         <Animated.View
           pointerEvents={collapsed ? 'none' : 'auto'}
-          style={[{ overflow: 'hidden', position: 'relative', zIndex: 2 }, heroWrapStyle]}
+          style={[{ overflow: 'visible', position: 'relative', zIndex: 3 }, heroWrapStyle]}
         >
           <Animated.View style={heroCardStyle}>
             <PressScale
@@ -505,6 +505,8 @@ export function HomeV2() {
         <Animated.View
           style={[
             {
+              position: 'relative',
+              zIndex: 1,
               backgroundColor: pal.surface,
               borderWidth: 1,
               borderColor: pal.line,

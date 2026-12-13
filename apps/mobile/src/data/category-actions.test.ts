@@ -246,6 +246,24 @@ describe('category actions', () => {
     expect(store.getSnapshot().categories.some((c) => c.id === 'other')).toBe(false);
   });
 
+  it('deletes a never-saved sketch category by tombstone so it stays deleted', async () => {
+    const store = await openStore();
+    const actions = categoryActions(store);
+    const phantom = {
+      id: 'shopping',
+      name: 'Mua sắm',
+      icon: 'shopping_bag',
+      hue: 300,
+      countsDaily: true,
+      sort: 9,
+      archivedAt: null,
+    };
+    const deleted = await actions.deleteCategory('shopping', 'vi', phantom);
+    expect(deleted?.category.id).toBe('shopping');
+    expect((await store.tables.categories.get('shopping'))?.archivedAt).not.toBeNull();
+    expect(store.getSnapshot().categories.some((c) => c.id === 'shopping')).toBe(false);
+  });
+
   it('keeps a new order, in the snapshot at once and in the database', async () => {
     const store = await openStore();
     const actions = categoryActions(store);

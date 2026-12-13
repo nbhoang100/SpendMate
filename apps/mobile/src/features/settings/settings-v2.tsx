@@ -5,7 +5,6 @@ import { ActivityIndicator, Alert, Linking, Modal, Platform, Text, View } from '
 import Animated, { type AnimatedRef } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { newYearJarOf } from '@6pm/domain';
 import { pickLanguage, t as translate, type Language } from '@6pm/i18n';
 
 import { deviceAlertReadsWaiting } from '../../data/device-alert-read-waiting';
@@ -30,7 +29,6 @@ import { useExportSpends } from '../../features/export/use-export-spends';
 import { useLookSettingsStore } from '../../features/looks/look-settings-provider';
 import { useHomePageShown } from '../../features/home/home-page';
 import { askForReminders, cancelCloseReminder } from '../../features/onboarding/close-reminder';
-import { planJarsOf } from '../../features/plan/plan-view';
 import { deviceMaxChannel } from '../../features/purchases/max-codes/device-max-channel';
 import {
   reloadNotificationSettings,
@@ -251,17 +249,6 @@ export function SettingsContent({
     }
   };
 
-  /** The savings pots' fill, for the rows that show it: all own jars, and the Tết jar alone. */
-  const jars = useMemo(() => planJarsOf(snap), [snap]);
-  const tetPot = newYearJarOf(snap.pots);
-  const tetJar = jars.jars.find((j) => tetPot !== null && j.pot.id === tetPot.id) ?? null;
-  const savingsJars = jars.jars.filter((j) => tetPot === null || j.pot.id !== tetPot.id);
-  const savingsSaved = savingsJars.reduce((sum, j) => sum + j.saved, 0);
-  const savingsGoal = savingsJars.reduce((sum, j) => sum + j.pot.goal, 0);
-  const savingsRatio = savingsGoal > 0 ? Math.min(1, savingsSaved / savingsGoal) : 0;
-  const tetRatio =
-    tetJar !== null && tetJar.pot.goal > 0 ? Math.min(1, tetJar.saved / tetJar.pot.goal) : 0;
-
   const soon = (label: string) => toast(t('v2.settings.comingSoonToast', { label }));
 
   const saveName = (name: string) => {
@@ -296,7 +283,7 @@ export function SettingsContent({
   };
 
   const deleteCategory = async (cell: SettingsCategoryCell): Promise<boolean> => {
-    const deleted = await catActions.deleteCategory(cell.row.id, language);
+    const deleted = await catActions.deleteCategory(cell.row.id, language, cell.exists ? undefined : cell.row);
     if (!deleted) {
       toast(t('v2.settings.categoryDeleteFailed'));
       return false;
@@ -442,43 +429,6 @@ export function SettingsContent({
         <V2Group
           pal={pal}
           number="01"
-          title={t('settings.group.savings')}
-          countLabel={t('v2.settings.countPots', { count: 2 })}
-        >
-          <V2Row
-            {...rowProps}
-            tone="mint"
-            icon="savings"
-            label={t('settings.group.jars')}
-            {...(savingsGoal > 0
-              ? {
-                  sub: `${money.full(savingsSaved)} / ${money.full(savingsGoal)}`,
-                  chip: `${Math.round(savingsRatio * 100)}%`,
-                  progress: { ratio: savingsRatio, color: '#1A9E54' },
-                }
-              : {})}
-            first
-            onPress={() => router.push('/pots')}
-          />
-          <V2Row
-            {...rowProps}
-            tone="pink"
-            icon="celebration"
-            label={t('settings.group.newYear')}
-            {...(tetJar !== null && tetJar.pot.goal > 0
-              ? {
-                  sub: `${money.full(tetJar.saved)} / ${money.full(tetJar.pot.goal)}`,
-                  chip: `${Math.round(tetRatio * 100)}%`,
-                  progress: { ratio: tetRatio, color: '#D93A3A' },
-                }
-              : {})}
-            onPress={() => router.push('/new-year-jar')}
-          />
-        </V2Group>
-
-        <V2Group
-          pal={pal}
-          number="02"
           title={t('v2.settings.group.general')}
           countLabel={t('v2.settings.countItems', { count: 4 })}
         >
@@ -488,7 +438,6 @@ export function SettingsContent({
             icon="category"
             label={t('settings.categories')}
             sub={t('v2.settings.categoriesSub')}
-            chip={String(liveCategories.length)}
             first
             onPress={openCategories}
           />
@@ -522,7 +471,7 @@ export function SettingsContent({
 
         <V2Group
           pal={pal}
-          number="03"
+          number="02"
           title={t('settings.group.utilities')}
           countLabel={t('v2.settings.countItems', { count: 3 })}
         >
@@ -545,15 +494,6 @@ export function SettingsContent({
           />
           <V2Row
             {...rowProps}
-            tone="blue"
-            icon="widgets"
-            label={t('settings.group.spendmateUtilities')}
-            sub={t('v2.settings.utilitiesRowSub')}
-            chip={t('v2.settings.countItems', { count: 4 })}
-            onPress={() => pushPanel('utilities')}
-          />
-          <V2Row
-            {...rowProps}
             tone="purple"
             icon={dark ? 'bedtime' : 'flare'}
             label={t('v2.settings.look')}
@@ -567,11 +507,20 @@ export function SettingsContent({
               />
             }
           />
+          <V2Row
+            {...rowProps}
+            tone="blue"
+            icon="widgets"
+            label={t('settings.group.spendmateUtilities')}
+            sub={t('v2.settings.utilitiesRowSub')}
+            chip={t('v2.settings.countItems', { count: 4 })}
+            onPress={() => pushPanel('utilities')}
+          />
         </V2Group>
 
         <V2Group
           pal={pal}
-          number="04"
+          number="03"
           title={t('settings.group.security')}
           countLabel={t('v2.settings.countItems', { count: 1 })}
         >
@@ -588,7 +537,7 @@ export function SettingsContent({
         {Platform.OS === 'ios' && update !== null ? (
           <V2Group
             pal={pal}
-            number="05"
+            number="04"
             title={t('update.section')}
             countLabel={t('v2.settings.countItems', { count: 1 })}
           >

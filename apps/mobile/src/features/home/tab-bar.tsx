@@ -25,19 +25,21 @@ export const TabBar = memo(function TabBar({
       style={[
         styles.shadow,
         {
-          backgroundColor: dark ? 'rgba(36,26,13,0.92)' : 'rgba(255,253,246,0.92)',
+          backgroundColor: dark ? 'rgba(36,26,13,0.45)' : 'rgba(255,253,246,0.45)',
           shadowColor: dark ? '#000000' : '#5A4614',
         },
       ]}
     >
-      <View style={[styles.glass, { borderColor: dark ? '#3A2C15' : '#EADFC6' }]}>
-        <BlurView intensity={70} tint={dark ? 'dark' : 'light'} style={StyleSheet.absoluteFill} />
+      <View style={[styles.glass, { borderColor: dark ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.85)' }]}>
+        <BlurView intensity={95} tint={dark ? 'dark' : 'light'} style={StyleSheet.absoluteFill} />
         <View
           style={[
             styles.tint,
-            { backgroundColor: dark ? 'rgba(36,26,13,0.72)' : 'rgba(255,253,246,0.72)' },
+            { backgroundColor: dark ? 'rgba(58,42,16,0.38)' : 'rgba(255,248,231,0.38)' },
           ]}
         />
+        <View pointerEvents="none" style={styles.specular} />
+        <View pointerEvents="none" style={styles.specularEdge} />
         <View style={styles.tabs}>
           {HOME_TABS.map((tab) => {
             const selected = tab === active;
@@ -62,7 +64,7 @@ export const TabBar = memo(function TabBar({
                 }}
                 style={({ pressed }) => [
                   styles.tab,
-                  selected && { backgroundColor: dark ? '#3A2A10' : '#FCEFD2' },
+                  selected && { backgroundColor: dark ? 'rgba(246,189,96,0.28)' : 'rgba(246,189,96,0.42)', borderWidth: 1, borderColor: dark ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.9)' },
                   pressed && { opacity: 0.7 },
                 ]}
               >
@@ -131,6 +133,22 @@ const styles = StyleSheet.create({
   tint: {
     ...StyleSheet.absoluteFill,
     backgroundColor: 'rgba(255,255,255,0.58)',
+  },
+  specular: {
+    position: 'absolute',
+    top: 1,
+    left: 14,
+    right: 14,
+    height: 22,
+    borderRadius: 999,
+    backgroundColor: 'rgba(255,255,255,0.38)',
+    opacity: 0.55,
+  },
+  specularEdge: {
+    ...StyleSheet.absoluteFill,
+    borderRadius: 32,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.55)',
   },
   tabs: {
     flex: 1,
