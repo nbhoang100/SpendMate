@@ -34,12 +34,11 @@ statistics, every screen and report is about money spent. Your data stays on you
 
 ### Onboarding
 
-- Asks for real notification permission on the device (daily spending reminders and
-  bill-due alerts).
+- Asks for real notification permission on the device (payday and fixed-bill due
+  alerts; the app never nags you to log spending).
 - Welcome screen with the orange cat and a greeting that follows the real time of day
   (morning / afternoon / evening).
 - Set your name (skippable) — the home screen reads "Spending of {name}".
-- Fixed bills: coming soon, in a later version.
 - A ready screen before entering the app.
 
 ### Today
@@ -70,16 +69,16 @@ statistics, every screen and report is about money spent. Your data stays on you
 
 ### Settings
 
-- Expense categories: add / edit / delete, pick from 24 icons.
+- Expense categories: long list, add / edit / delete, long-press drag to reorder, 24 icons.
 - Spending analysis: edit 2 thresholds and 3 messages for daily spending levels.
-- QR payment: pick 3 bank apps to open after saving a QR payment.
+- QR payment: pick 3 of 61 bank apps (real logos) to open after saving a QR payment.
 - SpendMate Utilities: QR payment, Calendar settings, Appearance, Currency, Widget settings.
-- Light / Dark appearance (applies immediately) + 10 theme previews.
+- Light / Dark appearance (applies immediately, sun/moon toggle) + theme options (preview).
 - Language: 10 languages + Follow phone.
 - Currency: VND (other currencies coming soon).
 - Privacy & security: backup, carry history, export data.
 - Check for updates, delete all data.
-- SpendMate Pro, Fixed bills, Budget: coming soon, in a later version.
+- App lock with Face ID or PIN (off by default, enable in Settings).
 
 ### QR payment
 

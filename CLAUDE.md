@@ -9,7 +9,9 @@ It is not an official 6pm release.
 
 - **Spending only.** No income entry, no income statistics. Removed upstream
   features stay removed: work/takings, owed/split, together/shared pots,
-  travel/FX, inbox, old looks/themes/fonts, Ask/Insights generators, voice input.
+  travel/FX, old looks/themes/fonts, Ask/Insights generators, voice input.
+  The inbox screen is gone, but share/intents captures are imported into the
+  ledger on app open/foreground (reconnected 2026-12-13).
 - **No upstream server.** No calls to at6pm services, no upstream keys/DSNs.
   Backup/restore is local-file only (encrypted export/import).
 - **Keep old data readable.** Schema, migrations and backup fields for removed
@@ -41,7 +43,11 @@ It is not an official 6pm release.
   himself; agents never tag.
 - `.github/workflows/build-ipa.yml` builds the unsigned IPA on tag push and
   publishes the Release plus `spendmate-source.json` (forced-update check reads
-  it; `minVersion` has a 3-day grace). Agents cannot edit workflow files.
+  it; if the JSON carries `minVersion`, enforcement has a 3-day grace — the
+  workflow does not write `minVersion` yet, so every release is effectively
+  mandatory after the grace). Agents cannot edit workflow files. Legacy
+  workflows (`native-build*.yml`, `agent-fix.yml`, `check-types.yml`) and the
+  missing CI on branch `spendmate` are owner-owned cleanups.
 - `release-notes.md` holds only the latest release's notes; it becomes the
   Release notes and the source JSON description verbatim.
 - File deletions that span many files are queued as one explicit `git rm` line

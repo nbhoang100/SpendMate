@@ -35,11 +35,10 @@ lưu trên máy của bạn.
 
 ### Mở đầu
 
-- Xin quyền thông báo thật trên máy (để nhắc ghi chi tiêu mỗi ngày và báo trước khi hóa đơn
-  sắp đến hạn).
+- Xin quyền thông báo thật trên máy (nhắc ngày lương và báo trước khi hóa đơn cố định
+  sắp đến hạn; app không nhắc ghi chi tiêu).
 - Màn chào mừng với mèo cam và lời chào theo giờ thật (sáng / chiều / tối).
 - Đặt tên của bạn (có thể bỏ qua) — trang chính hiện "Chi tiêu của {tên}".
-- Hóa đơn cố định: đang cập nhật, sẽ có ở phiên bản sau.
 - Màn sẵn sàng trước khi vào app.
 
 ### Hôm nay
@@ -69,16 +68,16 @@ lưu trên máy của bạn.
 
 ### Cài đặt
 
-- Danh mục chi tiêu: thêm / sửa / xóa danh mục, chọn trong 24 icon.
+- Danh mục chi tiêu: list dài, thêm / sửa / xóa, ấn giữ kéo sắp xếp, chọn trong 24 icon.
 - Phân tích chi tiêu: chỉnh 2 ngưỡng và 3 câu thông báo theo mức chi trong ngày.
-- QR thanh toán: chọn 3 app ngân hàng để mở sau khi lưu QR.
+- QR thanh toán: chọn 3 trong 61 app ngân hàng (logo thật) để mở sau khi lưu QR.
 - Tiện ích SpendMate: QR thanh toán, Cài đặt lịch, Giao diện, Đơn vị tiền, Cài đặt widget.
-- Giao diện Sáng / Tối (áp dụng ngay) + 10 giao diện xem trước.
+- Giao diện Sáng / Tối (áp dụng ngay, nút gạt mặt trời/mặt trăng) + Tuỳ chọn theme (bản xem trước).
 - Ngôn ngữ: 10 ngôn ngữ + Theo điện thoại.
 - Đơn vị tiền: VND (các đơn vị khác đang cập nhật).
 - Quyền riêng tư và bảo mật: sao lưu, mang lịch sử theo, xuất dữ liệu.
 - Kiểm tra cập nhật, xóa toàn bộ dữ liệu.
-- SpendMate Pro, Hóa đơn cố định, Ngân sách: đang cập nhật, sẽ có ở phiên bản sau.
+- Khoá app bằng Face ID hoặc mã PIN (mặc định tắt, bật trong Cài đặt).
 
 ### Quét QR thanh toán
 
