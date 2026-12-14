@@ -49,7 +49,6 @@ import { DayDetail } from './day-detail-v2';
 import { HomeFabMenu, type FabMenuItem } from './home-fab-menu';
 import {
   displayCategoryName,
-  isExpense,
   isKeptExpense,
   monthExpenseTotal,
   shortDayTotal,
