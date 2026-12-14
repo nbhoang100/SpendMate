@@ -58,6 +58,9 @@ import {
 import {
   categoryIconName,
   ChristmasHeroDecor,
+  ChristmasLightString,
+  SantaHat,
+  useNoel,
   HeartBurst,
   V2Cat,
   V2Slogan,
@@ -130,6 +133,7 @@ export function HomeV2() {
   const active = useScreenActive();
   const dark = useHomeDark();
   const pal = useV2Pal();
+  const noel = useNoel();
   const { bottom, insets } = useDesignInsets();
   const { width: windowWidth } = useWindowDimensions();
   // The month is shared state (item 3's Reports reads the same one); the anchor date the
@@ -445,9 +449,13 @@ export function HomeV2() {
           {
             position: 'absolute',
             inset: 0,
-            experimental_backgroundImage: dark
-              ? 'linear-gradient(180deg,#7C4A03,#3A1E28)'
-              : 'linear-gradient(180deg,#F6BD60,#FBE0E6)',
+            experimental_backgroundImage: noel
+              ? dark
+                ? 'linear-gradient(180deg,#0E3A34,#0A2530)'
+                : 'linear-gradient(180deg,#CDEEDD,#EAF7F0)'
+              : dark
+                ? 'linear-gradient(180deg,#7C4A03,#3A1E28)'
+                : 'linear-gradient(180deg,#F6BD60,#FBE0E6)',
           },
           hueStyle,
         ]}
@@ -518,6 +526,7 @@ export function HomeV2() {
                 }}
               />
               <ChristmasHeroDecor />
+              <ChristmasLightString />
               <View style={{ flex: 1, minWidth: 0, alignItems: 'flex-start' }}>
                 <V2Slogan
                   dark={dark}
@@ -1166,7 +1175,7 @@ export function HomeV2() {
           borderRadius: 29,
           alignItems: 'center',
           justifyContent: 'center',
-          overflow: 'hidden',
+          overflow: 'visible',
           experimental_backgroundImage: pal.gradient,
           boxShadow: '0 14px 28px rgba(185,110,4,.38)',
         }}
@@ -1178,6 +1187,7 @@ export function HomeV2() {
         <Animated.View style={fabIconStyle}>
           <Symbol name="add" size={30} color="#FFFFFF" />
         </Animated.View>
+        <SantaHat />
       </PressScale>
 
       {selectedDay ? (

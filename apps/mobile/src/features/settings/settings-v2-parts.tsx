@@ -15,7 +15,14 @@ import { Symbol } from '../../ui/icons/symbol';
 import type { SymbolName } from '../../ui/icons/symbols.generated';
 import { PressScale } from '../../ui/primitives/press-scale';
 import { body, mono } from '../../ui/type/fonts';
-import { V2Cat, type V2Pal } from '../today/spendmate-v2-ui';
+import {
+  ChristmasHeroDecor,
+  ChristmasLightString,
+  ChristmasWreath,
+  V2Cat,
+  useNoel,
+  type V2Pal,
+} from '../today/spendmate-v2-ui';
 import {
   badgePair,
   type BadgePair,
@@ -260,6 +267,7 @@ function BannerName() {
  */
 export function ProBanner({ onPress }: { readonly onPress: () => void }) {
   const { t } = useI18n();
+  const noel = useNoel();
   const [size, setSize] = useState({ width: 360, height: 128 });
   return (
     <PressScale
@@ -286,7 +294,11 @@ export function ProBanner({ onPress }: { readonly onPress: () => void }) {
           <LinearGradient
             start={vec(0, 0)}
             end={vec(size.width, size.height)}
-            colors={['#2a0a5e', '#5b21b6', '#9333ea', '#db2777', '#2563eb', '#0891b2']}
+            colors={
+              noel
+                ? ['#0B4A3A', '#145C3A', '#1E7A4F', '#0E5A3C']
+                : ['#2a0a5e', '#5b21b6', '#9333ea', '#db2777', '#2563eb', '#0891b2']
+            }
           />
         </Rect>
         <Circle
@@ -369,6 +381,11 @@ export function ProBanner({ onPress }: { readonly onPress: () => void }) {
             </Text>
           </View>
         </View>
+      </View>
+      <ChristmasHeroDecor />
+      <ChristmasLightString />
+      <View style={{ position: 'absolute', left: 12, top: 8 }}>
+        <ChristmasWreath size={42} />
       </View>
       <View style={{ position: 'absolute', right: 10, top: 4 }}>
         <V2Cat width={96} openEyes crowned />

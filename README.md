@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="apps/mobile/assets/icon/icon.png" width="120" alt="SpendMate app icon" />
+</div>
+
 # 🎄 SpendMate — Christmas Edition
 
 **Đồng hành chi tiêu cùng bạn.**

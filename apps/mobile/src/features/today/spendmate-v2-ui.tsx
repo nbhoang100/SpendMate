@@ -136,29 +136,10 @@ export function useNoel(): boolean {
   return useLookSettings().look === 'noel';
 }
 
-const SNOWFLAKES = [
-  [4, 6, 3],
-  [12, 22, 2],
-  [20, 10, 4],
-  [28, 30, 2],
-  [36, 14, 3],
-  [44, 26, 2],
-  [52, 8, 3],
-  [60, 20, 2],
-  [68, 12, 4],
-  [76, 28, 2],
-  [84, 16, 3],
-  [92, 24, 2],
-  [8, 44, 2],
-  [24, 52, 3],
-  [40, 46, 2],
-  [56, 54, 3],
-  [72, 48, 2],
-  [88, 56, 3],
-  [16, 70, 3],
-  [48, 74, 2],
-  [80, 72, 3],
-] as const;
+const SNOWFLAKES = Array.from(
+  { length: 72 },
+  (_, i) => [(i * 37 + 3) % 100, (i * 23) % 90, 2 + (i % 4)] as const,
+);
 
 /** Falling snow over every tab in a seasonal theme; pointer-transparent, reduce-motion safe. */
 function Snowflake({
@@ -215,172 +196,538 @@ function Snowflake({
   );
 }
 
-/** Christmas hero dressing: snow caps, lit tree, gifts, garland — boss's reference scene. */
+/** Small lit pine with star, ornaments and snow — shared Christmas scene piece. */
+export function ChristmasTree({ scale = 1 }: { readonly scale?: number }) {
+  return (
+    <View pointerEvents="none" style={{ alignItems: 'center', transform: [{ scale }] }}>
+      <Symbol name="star" size={22} fill={1} color="#F6C453" />
+      {[44, 62, 80].map((width, index) => (
+        <View
+          key={width}
+          style={{
+            width: 0,
+            height: 0,
+            marginTop: index === 0 ? -4 : -18,
+            borderLeftWidth: width / 2,
+            borderRightWidth: width / 2,
+            borderBottomWidth: 42,
+            borderLeftColor: 'transparent',
+            borderRightColor: 'transparent',
+            borderBottomColor: index === 1 ? '#1E7A4F' : '#145C3A',
+          }}
+        />
+      ))}
+      <View style={{ width: 10, height: 12, marginTop: -4, backgroundColor: '#6B4226' }} />
+      {[
+        [18, 34, '#E4572E'],
+        [34, 52, '#F6C453'],
+        [12, 66, '#F6C453'],
+        [38, 78, '#D92B2B'],
+        [24, 92, '#E4572E'],
+      ].map(([left, top, color], i) => (
+        <View
+          key={i}
+          style={{
+            position: 'absolute',
+            left: left as number,
+            top: top as number,
+            width: 7,
+            height: 7,
+            borderRadius: 4,
+            backgroundColor: color as string,
+            boxShadow: '0 0 6px rgba(246,196,83,.9)',
+          }}
+        />
+      ))}
+    </View>
+  );
+}
+
+export function ChristmasGift({
+  size = 30,
+  color = '#D92B2B',
+}: {
+  readonly size?: number;
+  readonly color?: string;
+}) {
+  return (
+    <View
+      pointerEvents="none"
+      style={{
+        width: size,
+        height: size * 0.82,
+        borderRadius: 4,
+        backgroundColor: color,
+        overflow: 'hidden',
+      }}
+    >
+      <View
+        style={{
+          position: 'absolute',
+          left: size / 2 - 3,
+          top: 0,
+          bottom: 0,
+          width: 6,
+          backgroundColor: '#F6C453',
+        }}
+      />
+      <View
+        style={{
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          top: 5,
+          height: 5,
+          backgroundColor: 'rgba(246,196,83,.85)',
+        }}
+      />
+      <View
+        style={{
+          position: 'absolute',
+          left: size / 2 - 8,
+          top: -2,
+          width: 8,
+          height: 8,
+          borderRadius: 4,
+          borderWidth: 2.5,
+          borderColor: '#F6C453',
+        }}
+      />
+      <View
+        style={{
+          position: 'absolute',
+          left: size / 2 + 1,
+          top: -2,
+          width: 8,
+          height: 8,
+          borderRadius: 4,
+          borderWidth: 2.5,
+          borderColor: '#F6C453',
+        }}
+      />
+    </View>
+  );
+}
+
+/** Garland with lights for top corners / card tops. */
+export function ChristmasGarland({ width = 150 }: { readonly width?: number }) {
+  const noel = useNoel();
+  if (!noel) return null;
+  return (
+    <View
+      pointerEvents="none"
+      style={{
+        width,
+        height: 26,
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'flex-start',
+      }}
+    >
+      {Array.from({ length: 9 }, (_, i) => (
+        <View key={i} style={{ alignItems: 'center', marginTop: Math.sin((i / 8) * Math.PI) * 8 }}>
+          <View
+            style={{
+              width: 14,
+              height: 8,
+              borderRadius: 6,
+              backgroundColor: i % 2 ? '#145C3A' : '#1E7A4F',
+              transform: [{ rotate: `${i % 2 ? 24 : -24}deg` }],
+            }}
+          />
+          <View
+            style={{
+              width: 6,
+              height: 6,
+              borderRadius: 3,
+              marginTop: -2,
+              backgroundColor: ['#F6C453', '#D92B2B', '#FFF3C4'][i % 3],
+              boxShadow: '0 0 7px rgba(246,196,83,.95)',
+            }}
+          />
+        </View>
+      ))}
+    </View>
+  );
+}
+
+export function ChristmasWreath({ size = 54 }: { readonly size?: number }) {
+  const noel = useNoel();
+  if (!noel) return null;
+  return (
+    <View
+      pointerEvents="none"
+      style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}
+    >
+      <View
+        style={{
+          width: size,
+          height: size,
+          borderRadius: size / 2,
+          borderWidth: size * 0.2,
+          borderColor: '#1E7A4F',
+        }}
+      />
+      {Array.from({ length: 8 }, (_, i) => {
+        const a = (i / 8) * Math.PI * 2;
+        return (
+          <View
+            key={i}
+            style={{
+              position: 'absolute',
+              left: size / 2 + Math.cos(a) * size * 0.4 - 3,
+              top: size / 2 + Math.sin(a) * size * 0.4 - 3,
+              width: 6,
+              height: 6,
+              borderRadius: 3,
+              backgroundColor: i % 2 ? '#D92B2B' : '#F6C453',
+            }}
+          />
+        );
+      })}
+      <Text style={{ position: 'absolute', top: -4, fontSize: size * 0.34, color: '#D92B2B' }}>
+        🎀
+      </Text>
+    </View>
+  );
+}
+
+/** Santa hat overlay for the green + button, like the sample. */
+export function SantaHat({ size = 34 }: { readonly size?: number }) {
+  const noel = useNoel();
+  if (!noel) return null;
+  return (
+    <View
+      pointerEvents="none"
+      style={{
+        position: 'absolute',
+        right: -8,
+        top: -14,
+        width: size,
+        height: size * 0.72,
+        transform: [{ rotate: '18deg' }],
+        zIndex: 3,
+      }}
+    >
+      <View
+        style={{
+          position: 'absolute',
+          left: 2,
+          bottom: 6,
+          width: size * 0.78,
+          height: size * 0.62,
+          borderTopLeftRadius: size,
+          borderTopRightRadius: 6,
+          backgroundColor: '#D92B2B',
+          transform: [{ rotate: '-12deg' }],
+        }}
+      />
+      <View
+        style={{
+          position: 'absolute',
+          left: 0,
+          bottom: 0,
+          width: size * 0.88,
+          height: size * 0.24,
+          borderRadius: 99,
+          backgroundColor: '#FFFDF4',
+        }}
+      />
+      <View
+        style={{
+          position: 'absolute',
+          right: 0,
+          top: 2,
+          width: size * 0.3,
+          height: size * 0.3,
+          borderRadius: 99,
+          backgroundColor: '#FFFDF4',
+        }}
+      />
+    </View>
+  );
+}
+
+/** Snowman + tree for empty states, like the Diary sample. */
+export function ChristmasEmptyDecor() {
+  const noel = useNoel();
+  if (!noel) return null;
+  return (
+    <View pointerEvents="none" style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 18 }}>
+      <ChristmasTree scale={0.95} />
+      <View style={{ alignItems: 'center' }}>
+        <View
+          style={{
+            width: 34,
+            height: 14,
+            borderRadius: 7,
+            backgroundColor: '#D92B2B',
+            transform: [{ rotate: '-10deg' }],
+            zIndex: 2,
+          }}
+        />
+        <View
+          style={{
+            width: 38,
+            height: 38,
+            borderRadius: 19,
+            marginTop: -5,
+            backgroundColor: '#FFFDF4',
+            alignItems: 'center',
+            justifyContent: 'center',
+            borderWidth: 1,
+            borderColor: '#D8EFE2',
+          }}
+        >
+          <Text style={{ color: '#E4572E', fontSize: 13 }}>›</Text>
+        </View>
+        <View
+          style={{
+            width: 52,
+            height: 46,
+            borderRadius: 26,
+            marginTop: -9,
+            backgroundColor: '#FFFDF4',
+            borderWidth: 1,
+            borderColor: '#D8EFE2',
+            alignItems: 'center',
+            paddingTop: 8,
+            gap: 5,
+          }}
+        >
+          <View style={{ width: 5, height: 5, borderRadius: 3, backgroundColor: '#17352A' }} />
+          <View style={{ width: 5, height: 5, borderRadius: 3, backgroundColor: '#17352A' }} />
+        </View>
+        <View
+          style={{
+            position: 'absolute',
+            top: 40,
+            width: 44,
+            height: 10,
+            borderRadius: 5,
+            backgroundColor: '#D92B2B',
+          }}
+        />
+      </View>
+    </View>
+  );
+}
+
+/** Blinking bulb string around the green card, like boss's light-string photo. */
+function BlinkingBulb({ color, delay }: { readonly color: string; readonly delay: number }) {
+  const reduce = useReducedMotion();
+  const glow = useSharedValue(0.35);
+  useEffect(() => {
+    if (reduce) {
+      glow.value = 0.9;
+      return;
+    }
+    glow.value = withDelay(
+      delay,
+      withRepeat(
+        withSequence(
+          withTiming(1, { duration: 420, easing: Easing.inOut(Easing.ease) }),
+          withTiming(0.25, { duration: 420, easing: Easing.inOut(Easing.ease) }),
+        ),
+        -1,
+        true,
+      ),
+    );
+    return () => cancelAnimation(glow);
+  }, [delay, glow, reduce]);
+  const style = useAnimatedStyle(() => ({
+    opacity: glow.value,
+    transform: [{ scale: 0.8 + glow.value * 0.45 }],
+  }));
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={[
+        {
+          width: 9,
+          height: 12,
+          borderRadius: 5,
+          backgroundColor: color,
+          boxShadow: `0 0 10px ${color}`,
+        },
+        style,
+      ]}
+    />
+  );
+}
+
+export function ChristmasLightString() {
+  const noel = useNoel();
+  if (!noel) return null;
+  const colors = ['#F6C453', '#FF5A5A', '#7ED6A5', '#7DB4FF', '#FFB3D9'] as const;
+  const top = Array.from({ length: 14 }, (_, i) => i);
+  const side = Array.from({ length: 6 }, (_, i) => i);
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', inset: -6, zIndex: 4 }}>
+      <View
+        style={{
+          position: 'absolute',
+          left: 8,
+          right: 8,
+          top: 0,
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+        }}
+      >
+        {top.map((i) => (
+          <BlinkingBulb key={i} color={colors[i % colors.length] ?? '#F6C453'} delay={i * 130} />
+        ))}
+      </View>
+      <View
+        style={{
+          position: 'absolute',
+          left: 8,
+          right: 8,
+          bottom: 0,
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+        }}
+      >
+        {top.map((i) => (
+          <BlinkingBulb key={i} color={colors[(i + 2) % colors.length] ?? '#F6C453'} delay={i * 150 + 200} />
+        ))}
+      </View>
+      <View
+        style={{
+          position: 'absolute',
+          left: 0,
+          top: 18,
+          bottom: 18,
+          justifyContent: 'space-between',
+        }}
+      >
+        {side.map((i) => (
+          <BlinkingBulb key={i} color={colors[(i + 1) % colors.length] ?? '#F6C453'} delay={i * 170} />
+        ))}
+      </View>
+      <View
+        style={{
+          position: 'absolute',
+          right: 0,
+          top: 18,
+          bottom: 18,
+          justifyContent: 'space-between',
+        }}
+      >
+        {side.map((i) => (
+          <BlinkingBulb key={i} color={colors[(i + 3) % colors.length] ?? '#F6C453'} delay={i * 170 + 100} />
+        ))}
+      </View>
+    </View>
+  );
+}
+
+/** Christmas hero dressing exactly like boss sample: tree, cottage, gifts, snow ground, garland. */
 export function ChristmasHeroDecor() {
   const noel = useNoel();
   if (!noel) return null;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', inset: 0 }}>
-      {/* snow caps */}
-      <View
-        style={{
-          position: 'absolute',
-          left: -10,
-          top: -14,
-          width: 130,
-          height: 34,
-          borderRadius: 20,
-          backgroundColor: 'rgba(255,255,255,.95)',
-        }}
-      />
-      <View
-        style={{
-          position: 'absolute',
-          right: -16,
-          top: -16,
-          width: 150,
-          height: 36,
-          borderRadius: 20,
-          backgroundColor: 'rgba(255,255,255,.95)',
-        }}
-      />
-      <View
-        style={{
-          position: 'absolute',
-          left: -20,
-          bottom: -18,
-          width: 220,
-          height: 42,
-          borderRadius: 24,
-          backgroundColor: 'rgba(255,255,255,.92)',
-        }}
-      />
-      <View
-        style={{
-          position: 'absolute',
-          right: -24,
-          bottom: -20,
-          width: 200,
-          height: 44,
-          borderRadius: 24,
-          backgroundColor: 'rgba(255,255,255,.92)',
-        }}
-      />
-      {/* pine silhouettes */}
-      {[6, 30].map((left, i) => (
+      {/* garland corners */}
+      <View style={{ position: 'absolute', left: -6, top: -4 }}>
+        <ChristmasGarland width={110} />
+      </View>
+      <View style={{ position: 'absolute', right: -6, top: -4 }}>
+        <ChristmasGarland width={110} />
+      </View>
+      {/* distant pines left */}
+      {[2, 24].map((left, i) => (
         <View
           key={left}
           style={{
             position: 'absolute',
             left,
-            bottom: 18 + i * 6,
+            bottom: 20 + i * 8,
             width: 0,
             height: 0,
-            borderLeftWidth: 13,
-            borderRightWidth: 13,
-            borderBottomWidth: 38,
+            borderLeftWidth: 15,
+            borderRightWidth: 15,
+            borderBottomWidth: 46,
             borderLeftColor: 'transparent',
             borderRightColor: 'transparent',
-            borderBottomColor: 'rgba(255,255,255,.28)',
+            borderBottomColor: 'rgba(255,255,255,.32)',
           }}
         />
       ))}
-      {/* lit tree behind the cat */}
-      <View style={{ position: 'absolute', right: 58, bottom: 16, alignItems: 'center' }}>
-        <Symbol name="star" size={20} fill={1} color="#F2C96B" />
-        {[40, 56, 72].map((width, index) => (
-          <View
-            key={width}
-            style={{
-              width: 0,
-              height: 0,
-              marginTop: index === 0 ? -3 : -16,
-              borderLeftWidth: width / 2,
-              borderRightWidth: width / 2,
-              borderBottomWidth: 38,
-              borderLeftColor: 'transparent',
-              borderRightColor: 'transparent',
-              borderBottomColor: index === 1 ? '#1E7A4F' : '#145C3A',
-            }}
-          />
-        ))}
-      </View>
-      {(
-        [
-          [196, 58],
-          [214, 84],
-          [188, 104],
-          [222, 118],
-        ] as const
-      ).map(([right, top], i) => (
+      {/* cottage right edge */}
+      <View style={{ position: 'absolute', right: -4, bottom: 30 }}>
         <View
-          key={i}
           style={{
-            position: 'absolute',
-            right: right - 120,
-            top,
-            width: 6,
-            height: 6,
-            borderRadius: 3,
-            backgroundColor: i % 2 ? '#F2C96B' : '#E4572E',
+            width: 0,
+            height: 0,
+            borderLeftWidth: 34,
+            borderRightWidth: 34,
+            borderBottomWidth: 24,
+            borderLeftColor: 'transparent',
+            borderRightColor: 'transparent',
+            borderBottomColor: '#FFFDF4',
           }}
         />
-      ))}
-      {/* gifts */}
+        <View
+          style={{
+            width: 52,
+            height: 40,
+            marginLeft: 8,
+            backgroundColor: '#8A5A3B',
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-evenly',
+          }}
+        >
+          <View style={{ width: 12, height: 15, borderRadius: 2, backgroundColor: '#FFD98A' }} />
+          <View style={{ width: 12, height: 15, borderRadius: 2, backgroundColor: '#FFD98A' }} />
+        </View>
+      </View>
+      {/* big lit tree behind cat */}
+      <View style={{ position: 'absolute', right: 52, bottom: 14 }}>
+        <ChristmasTree scale={1.12} />
+      </View>
+      {/* snow ground */}
       <View
         style={{
           position: 'absolute',
-          right: 118,
-          bottom: 12,
-          width: 30,
-          height: 24,
-          borderRadius: 4,
-          backgroundColor: '#D92B2B',
+          left: -24,
+          bottom: -26,
+          width: 240,
+          height: 52,
+          borderRadius: 30,
+          backgroundColor: 'rgba(255,255,255,.96)',
         }}
       />
       <View
         style={{
           position: 'absolute',
-          right: 130,
-          bottom: 12,
-          width: 5,
-          height: 24,
-          backgroundColor: '#F2C96B',
+          right: -30,
+          bottom: -28,
+          width: 230,
+          height: 54,
+          borderRadius: 30,
+          backgroundColor: 'rgba(255,255,255,.96)',
         }}
       />
-      <View
-        style={{
-          position: 'absolute',
-          right: 22,
-          bottom: 10,
-          width: 26,
-          height: 20,
-          borderRadius: 4,
-          backgroundColor: '#C1272D',
-        }}
-      />
-      <View
-        style={{
-          position: 'absolute',
-          right: 32,
-          bottom: 10,
-          width: 5,
-          height: 20,
-          backgroundColor: '#F2C96B',
-        }}
-      />
+      {/* gifts on snow */}
+      <View style={{ position: 'absolute', right: 126, bottom: 10 }}>
+        <ChristmasGift size={32} />
+      </View>
+      <View style={{ position: 'absolute', right: 18, bottom: 8 }}>
+        <ChristmasGift size={28} color="#C1272D" />
+      </View>
       {/* snowflakes */}
-      {(
-        [
-          [120, 22],
-          [170, 40],
-          [90, 58],
-          [210, 26],
-        ] as const
-      ).map(([left, top], i) => (
+      {[
+        [118, 20],
+        [168, 38],
+        [88, 56],
+        [214, 24],
+        [140, 74],
+      ].map(([left, top], i) => (
         <Text
           key={i}
-          style={{ position: 'absolute', left, top, color: 'rgba(255,255,255,.9)', fontSize: 13 }}
+          style={{ position: 'absolute', left, top, color: 'rgba(255,255,255,.95)', fontSize: 14 }}
         >
           ✻
         </Text>
@@ -842,7 +1189,7 @@ export function V2Slogan({
   const stops = onAmber
     ? {
         colors: noel
-          ? ['#FFFFFF', '#FFE9A8', '#D8F3E3', '#FFB3B3', '#FFF7E0', '#FFFFFF']
+          ? ['#FFFFFF', '#FFFFFF', '#FFFDF4', '#FFFFFF', '#FFFDF4', '#FFFFFF']
           : dark
             ? ['#FFF3D6', '#FFDF9E', '#FFC98F', '#FFB3C6', '#FFE9B8', '#FFF3D6']
             : ['#5C3A06', '#7A4A08', '#8A4B12', '#7C2D3E', '#6B4208', '#5C3A06'],
