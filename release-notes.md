@@ -1,3 +1,12 @@
+# SpendMate 24.12
+
+Bản sửa sau khi test 24.1.2.
+
+## Đã sửa
+- Danh mục chi tiêu xoá được thật, số lượng giảm ngay, đồng bộ Thêm chi, Chọn ảnh, Chụp ảnh và QR.
+- Lịch chi tiêu đẩy lên gần thẻ mèo, ô ngày bo tròn, vòng chọn trượt, chuyển tháng trượt ngang.
+- Theme Noel đổi tên Giáng sinh, làm lại giống mẫu, tuyết rơi toàn tab, thanh tab đồng bộ, mèo đội mũ đỏ.
+
 # SpendMate 24.1.2
 
 Bản theme Noel và rà soát toàn bộ sau 6.1.1.
