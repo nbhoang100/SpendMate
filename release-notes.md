@@ -1,4 +1,4 @@
-# SpendMate 24.12
+# SpendMate 24.12.0
 
 Bản sửa sau khi test 24.1.2.
 

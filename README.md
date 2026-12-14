@@ -8,7 +8,7 @@
 
 Ứng dụng quản lý chi tiêu cá nhân cho iPhone
 
-![Version](https://img.shields.io/badge/Version-24.12-005548)
+![Version](https://img.shields.io/badge/Version-24.12.0-005548)
 ![Platform](https://img.shields.io/badge/Platform-iOS-black)
 ![iOS](https://img.shields.io/badge/iOS-17%2B-blue)
 ![License](https://img.shields.io/badge/License-Apache%202.0-orange)
@@ -162,7 +162,7 @@ và phát hành IPA. Nhánh phát hành hiện tại: `spendmate`.
 
 ## Phiên bản
 
-- **24.12** (2026-12-14) — bản hiện tại: danh mục xoá thật đồng bộ, lịch Lucian sát thẻ mèo, theme Giáng sinh giống mẫu tuyết rơi thanh tab đồng bộ.
+- **24.12.0** (2026-12-14) — bản hiện tại: danh mục xoá thật đồng bộ, lịch Lucian sát thẻ mèo, theme Giáng sinh giống mẫu tuyết rơi thanh tab đồng bộ.
 - **24.1.2** (2026-12-14) — theme Noel toàn app, tab kính lỏng, rà soát toàn bộ sửa lỗi khoá/widget/danh mục.
 - **6.1.1** (2026-12-13) — sửa danh mục/khoá/toast, widget mới biểu đồ vòng, Cài đặt gọn hơn.
 - **6.1.0** (2026-12-13).
