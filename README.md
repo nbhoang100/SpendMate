@@ -8,6 +8,13 @@ SpendMate là ứng dụng quản lý chi tiêu cá nhân được thiết kế 
 
 Phiên bản **24.12.0** mang đến diện mạo Giáng sinh ấm áp, kết hợp giữa phong cách thiết kế hiện đại và không khí lễ hội cuối năm.
 
+<div align="center">
+  <img src="design/readme/christmas-home.png" width="280" alt="SpendMate Giáng sinh — Hôm nay" />
+  <img src="design/readme/christmas-settings.png" width="280" alt="SpendMate Giáng sinh — Cài đặt" />
+</div>
+
+![SpendMate Christmas Edition — tổng quan các màn hình](design/readme/christmas-overview.png)
+
 —
 
 ## 🎅 What's New in v24.12.0
