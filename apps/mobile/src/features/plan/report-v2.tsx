@@ -11,7 +11,7 @@ import { readSpendsBetween, useStoreQuery } from '../../data/diary-queries';
 import { setHomeDark, useHomeDark } from '../../data/home-theme';
 import { moveHomeMonth, setHomeMonth, useHomeMonth } from '../../data/home-month';
 import { useMoney } from '../../data/money-provider';
-import type { MoneyStore } from '../../data/money-store';
+import { categoriesWithArchived, type MoneyStore } from '../../data/money-store';
 import { useI18n } from '../../i18n/i18n';
 import { monthPill } from '../../i18n/month-labels';
 import { haptics } from '../../ui/haptics';
@@ -113,7 +113,7 @@ export function ReportV2({
       const index = ORDER.indexOf(key);
       return index === -1 ? ORDER.length : index;
     };
-    const resolved = resolveV2CategoriesWithExtras(snap.categories)
+    const resolved = resolveV2CategoriesWithExtras(categoriesWithArchived(snap))
       .slice()
       .sort((a, b) => orderOf(a.spec.key) - orderOf(b.spec.key));
     const otherId = resolved.find(({ spec }) => spec.key === 'other')?.row.id;
@@ -136,7 +136,7 @@ export function ReportV2({
         limit: limits[row.id],
       };
     });
-  }, [limits, report.categories, report.total, snap.categories]);
+  }, [limits, report.categories, report.total, snap]);
   const visibleRows = rows.filter((row) => matchesSearch(row.name, search));
   const topRow = rows.reduce<ReportCategoryRow | null>(
     (best, row) => (row.total > 0 && (!best || row.total > best.total) ? row : best),

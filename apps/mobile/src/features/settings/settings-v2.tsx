@@ -18,6 +18,7 @@ import { setCategoryOrder, useCategoryOrder } from '../../data/category-order';
 import { deviceCaptureLog } from '../../data/device-capture-log';
 import { useCategoryActions, type CategoryInput } from '../../data/category-actions';
 import { useMoney, useMoneyStore } from '../../data/money-provider';
+import { categoriesWithArchived } from '../../data/money-store';
 import { devicePhotoFiles } from '../../data/device-photo-files';
 import { readOpeningState } from '../../data/opening-state';
 import { normalizeProfileName, saveProfileName } from '../../data/profile-name';
@@ -194,8 +195,8 @@ export function SettingsContent({
   );
   const categoryOrder = useCategoryOrder();
   const cells = useMemo(
-    () => settingsCategoryCells(snap.categories, categoryOrder),
-    [snap.categories, categoryOrder],
+    () => settingsCategoryCells(categoriesWithArchived(snap), categoryOrder),
+    [snap, categoryOrder],
   );
   const analysisSettings = useAnalysisSettings();
   const analysisChip = `${shortThreshold(analysisSettings?.t1 ?? ANALYSIS_DEFAULT_T1)} · ${shortThreshold(analysisSettings?.t2 ?? ANALYSIS_DEFAULT_T2)}`;

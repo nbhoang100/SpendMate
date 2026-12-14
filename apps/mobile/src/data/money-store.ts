@@ -55,6 +55,8 @@ export interface MoneySnapshot {
   readonly plan: PlanSettings | null;
   readonly cycle: PayCycle;
   readonly categories: readonly CategoryRow[];
+  /** Deleted categories, kept as proof a sketch category was deleted so it never reappears. */
+  readonly archivedCategories?: readonly CategoryRow[];
   /** This pay cycle's spends up to today, newest first, deleted ones left out. */
   readonly cycleSpends: readonly SpendRow[];
   /**
@@ -116,6 +118,13 @@ export const NO_JAR_FIELDS = {
 } as const satisfies Partial<MoneySnapshot>;
 
 export { countedOf, jarTotalsOf, notDailyOf };
+
+/** Live + deleted categories: category pickers need the deleted ones as tombstones. */
+export function categoriesWithArchived(
+  snap: Pick<MoneySnapshot, 'categories' | 'archivedCategories'>,
+): readonly CategoryRow[] {
+  return [...snap.categories, ...(snap.archivedCategories ?? [])];
+}
 
 export interface MoneyStore {
   subscribe(listener: () => void): () => void;
@@ -392,6 +401,7 @@ export function createMoneyStore(db: SqlDatabase, today: LocalDate): MoneyStore 
     plan: null,
     cycle: payCycleOn(today, { kind: 'lastDay' }),
     categories: [],
+    archivedCategories: [],
     cycleSpends: [],
     waitingBefore: [],
     bills: [],
@@ -450,7 +460,7 @@ export function createMoneyStore(db: SqlDatabase, today: LocalDate): MoneyStore 
       today: last,
       plan: month.plan,
       cycle,
-      categories: month.categories,
+      categories: month.categories.filter((c) => c.archivedAt === null),
       cycleSpends: spends,
       waitingBefore: [],
       bills: month.bills.filter((b) => billCountsIn(b, cycle)),
@@ -489,7 +499,7 @@ export function createMoneyStore(db: SqlDatabase, today: LocalDate): MoneyStore 
       owed,
       recentClosedDays,
     ] = await Promise.all([
-      tables.categories.select('WHERE archived_at IS NULL ORDER BY sort', []),
+      tables.categories.select('ORDER BY sort', []),
       // History brought in from another app is never counted: the joined cycle's part of it
       // stands in for "spent since payday" instead (M2a).
       tables.spends.select(
@@ -554,7 +564,8 @@ export function createMoneyStore(db: SqlDatabase, today: LocalDate): MoneyStore 
       today: day,
       plan,
       cycle,
-      categories,
+      categories: categories.filter((c) => c.archivedAt === null),
+      archivedCategories: categories.filter((c) => c.archivedAt !== null),
       cycleSpends,
       waitingBefore,
       bills: bills.filter((b) => billCountsIn(b, cycle)),

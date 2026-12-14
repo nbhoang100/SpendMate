@@ -106,6 +106,10 @@ function withoutCategory(
   return {
     ...snap,
     categories: [...snap.categories.filter((c) => c.id !== id), ...(made ? [to] : [])],
+    archivedCategories: [
+      ...(snap.archivedCategories ?? []).filter((c) => c.id !== id),
+      { ...(snap.categories.find((c) => c.id === id) ?? to), archivedAt: new Date().toISOString() },
+    ],
     cycleSpends: refile(snap.cycleSpends),
     waitingBefore: refile(snap.waitingBefore),
     earlierJarSpends: refile(snap.earlierJarSpends),
@@ -129,7 +133,11 @@ export function categoryActions(store: MoneyStore) {
     const categories = snap.categories.some((c) => c.id === row.id)
       ? snap.categories.map((c) => (c.id === row.id ? row : c))
       : [...snap.categories, row];
-    store.publish({ ...snap, categories });
+    store.publish({
+      ...snap,
+      categories,
+      archivedCategories: (snap.archivedCategories ?? []).filter((c) => c.id !== row.id),
+    });
   };
 
   return inTurn(store.exclusive, {
@@ -172,6 +180,14 @@ export function categoryActions(store: MoneyStore) {
       if (!gone && phantom && phantom.id === id && !all.some((c) => c.id === id)) {
         const tombstone = { ...phantom, archivedAt: new Date().toISOString() };
         await tables.categories.put(tombstone);
+        const snap = store.getSnapshot();
+        store.publish({
+          ...snap,
+          archivedCategories: [
+            ...(snap.archivedCategories ?? []).filter((c) => c.id !== id),
+            tombstone,
+          ],
+        });
         return { category: phantom, to: phantom, moved: [], standing: 0, rules: [], made: null };
       }
       const home = homeFor([...active, ...all.filter((c) => c.archivedAt !== null)], id, language);

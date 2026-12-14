@@ -551,8 +551,8 @@ export function CategoriesPanel({
         <PanelHeader
           pal={pal}
           title={t('v2.settings.categoriesTitle')}
-          sub={t('v2.settings.categoriesCount', { count: cells.length })}
-          chip={String(cells.length)}
+          sub={t('v2.settings.categoriesCount', { count: cells.length - (pendingDelete ? 1 : 0) })}
+          chip={String(cells.length - (pendingDelete ? 1 : 0))}
           onBack={onBack}
         />
       </PanelFade>

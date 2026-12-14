@@ -5,6 +5,7 @@ import type { BankInfo, CategoryRow, VietQR } from '@6pm/domain';
 
 import { useHomeDark } from '../../data/home-theme';
 import { useMoney } from '../../data/money-provider';
+import { categoriesWithArchived } from '../../data/money-store';
 import { useCategoryOrder } from '../../data/category-order';
 import { useQrBankIds } from '../../data/qr-banks';
 import { useI18n } from '../../i18n/i18n';
@@ -55,11 +56,11 @@ export function ScanPreview({
   readonly onCancel: () => void;
 }) {
   const { t, language } = useI18n();
-  const { categories } = useMoney();
+  const snap = useMoney();
   const dark = useHomeDark();
   const pal = useV2Pal();
   const dong = moneyFormatFor(VND, language);
-  const resolved = resolveV2CategoriesWithExtras(categories, useCategoryOrder());
+  const resolved = resolveV2CategoriesWithExtras(categoriesWithArchived(snap), useCategoryOrder());
   const initial = resolved.find((category) => category.row.id === categoryId) ?? resolved[0];
   const [categoryKey, setCategoryKey] = useState(initial?.spec.key ?? 'food');
   const chosen = resolved.find((category) => category.spec.key === categoryKey) ?? initial;

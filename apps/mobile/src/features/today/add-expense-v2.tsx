@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useI18n } from '../../i18n/i18n';
 import { useHomeDark } from '../../data/home-theme';
 import { useMoney, useMoneyActions } from '../../data/money-provider';
+import { categoriesWithArchived } from '../../data/money-store';
 import { useCategoryOrder } from '../../data/category-order';
 import { useToast } from '../../ui/toast/toast-host';
 import { haptics } from '../../ui/haptics';
@@ -130,7 +131,7 @@ export function AddExpenseV2({
   // The grid shows the person's arranged order; Reports keeps its own sketch order,
   // so this order only moves the sheets that share this list.
   const order = useCategoryOrder();
-  const categories = resolveV2CategoriesWithExtras(snap.categories, order);
+  const categories = resolveV2CategoriesWithExtras(categoriesWithArchived(snap), order);
   const selectCategory = useCallback((key: string) => {
     haptics.tick();
     setCategoryKey(key);

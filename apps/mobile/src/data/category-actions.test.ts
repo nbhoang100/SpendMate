@@ -18,7 +18,9 @@ import { sql as addSightingRecord } from '../db/migrations/0017-sighting-record'
 import { sql as addRequests } from '../db/migrations/0018-requests';
 import { categoryActions, tallyByCategory } from './category-actions';
 import { moneyActions } from './money-actions';
-import { createMoneyStore, dayOf } from './money-store';
+import { categoriesWithArchived, createMoneyStore, dayOf } from './money-store';
+import { settingsCategoryCells } from '../features/settings/settings-v2-model';
+import { resolveV2CategoriesWithExtras } from '../features/today/home-v2-model';
 import { DEFAULT_PLAN, writePlan } from './plan-settings';
 import type { SqlDatabase, SqlValue } from './table';
 
@@ -262,6 +264,37 @@ describe('category actions', () => {
     expect(deleted?.category.id).toBe('shopping');
     expect((await store.tables.categories.get('shopping'))?.archivedAt).not.toBeNull();
     expect(store.getSnapshot().categories.some((c) => c.id === 'shopping')).toBe(false);
+  });
+
+
+  it('boss regression: 12 visible categories delete for real and stay deleted everywhere', async () => {
+    const store = await openStore();
+    const actions = categoryActions(store);
+    // 8 sketch categories (6 never saved) + Drinks + 3 extras = the 12 boss saw.
+    for (const [i, name] of ['Cà phê', 'Thú cưng', 'Quà tặng'].entries()) {
+      await actions.saveCategory({ name, icon: 'star', hue: 10 + i, countsDaily: true });
+    }
+    const visible = () => settingsCategoryCells(categoriesWithArchived(store.getSnapshot()));
+    const picker = () =>
+      resolveV2CategoriesWithExtras(categoriesWithArchived(store.getSnapshot())).map((c) => c.row.id);
+    expect(visible()).toHaveLength(12);
+    expect(picker()).toHaveLength(12);
+    // Delete a never-saved sketch category (Hóa đơn) exactly as Settings does.
+    const bills = visible().find((c) => c.row.id === 'bills');
+    if (!bills) throw new Error('no bills cell');
+    await actions.deleteCategory(bills.row.id, 'vi', bills.exists ? undefined : bills.row);
+    expect(visible()).toHaveLength(11);
+    expect(picker()).not.toContain('bills');
+    // Delete a user-added category: its delete button path.
+    const mine = visible().find((c) => c.name === 'Cà phê');
+    if (!mine) throw new Error('no user cell');
+    await actions.deleteCategory(mine.row.id, 'vi');
+    expect(visible()).toHaveLength(10);
+    expect(picker()).not.toContain(mine.row.id);
+    // Reload from the database: nothing resurrects.
+    await store.load('2026-10-10');
+    expect(visible()).toHaveLength(10);
+    expect(picker()).toHaveLength(10);
   });
 
   it('keeps a new order, in the snapshot at once and in the database', async () => {
