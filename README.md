@@ -6,11 +6,11 @@
 
 **Đồng hành chi tiêu cùng bạn.**
 
-`Version 24.12.0` · `iOS` · `Christmas Edition`
+`Version 24.12.1` · `iOS` · `Christmas Edition`
 
 SpendMate là ứng dụng quản lý chi tiêu cá nhân được thiết kế với giao diện trực quan, thân thiện và hiện đại, giúp người dùng xây dựng thói quen quản lý tài chính một cách đơn giản mỗi ngày.
 
-Phiên bản **24.12.0** mang đến diện mạo Giáng sinh ấm áp, kết hợp giữa phong cách thiết kế hiện đại và không khí lễ hội cuối năm.
+Phiên bản **24.12.1** mang đến diện mạo Giáng sinh ấm áp, kết hợp giữa phong cách thiết kế hiện đại và không khí lễ hội cuối năm.
 
 <div align="center">
   <img src="design/readme/christmas-home.png" width="280" alt="SpendMate Giáng sinh — Hôm nay" />
@@ -21,7 +21,7 @@ Phiên bản **24.12.0** mang đến diện mạo Giáng sinh ấm áp, kết h�
 
 —
 
-## 🎅 What's New in v24.12.0
+## 🎅 What's New in v24.12.1
 
 ### Christmas Edition
 
@@ -120,7 +120,7 @@ SpendMate hướng đến việc bảo vệ quyền riêng tư và trao quyền 
 | Information | Details |
 |---|---|
 | Application | SpendMate |
-| Version | 24.12.0 |
+| Version | 24.12.1 |
 | Edition | Christmas Edition |
 | Platform | iOS |
 | Release date | December 2026 |
@@ -131,7 +131,7 @@ SpendMate hướng đến việc bảo vệ quyền riêng tư và trao quyền 
 
 ## 📝 Changelog
 
-### v24.12.0 — Christmas Edition
+### v24.12.1 — Christmas Edition
 
 - **NEW:** Christmas seasonal theme.
 - **NEW:** Christmas tree and festive decorations.
@@ -169,4 +169,4 @@ Chúc bạn một mùa Giáng sinh an lành, ấm áp và một năm mới với
 
 © 2026 Hoàng Nb · SpendMate Project
 
-**v24.12.0 — Christmas Edition**
+**v24.12.1 — Christmas Edition**

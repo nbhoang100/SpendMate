@@ -97,6 +97,8 @@ export const thV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.themeOptions': 'ตัวเลือกธีม',
   'v2.settings.theme.default': 'ค่าเริ่มต้น',
   'v2.settings.theme.noel': 'คริสต์มาส',
+  'v2.settings.theme.tet': 'เต็ด 2027',
+  'v2.settings.theme.updating': 'เร็วๆ นี้',
   'v2.settings.themeSeasonalComing': 'ธีมตามฤดูกาลเร็วๆ นี้',
   'v2.settings.themeApplied': 'ใช้ธีม {name} แล้ว',
   'v2.settings.themeCountComing': {

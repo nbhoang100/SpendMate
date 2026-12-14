@@ -75,7 +75,7 @@ import {
 } from './settings-v2-model';
 import type { ThemeId } from '@6pm/theme';
 
-import { ThemeTile } from './settings-v2-theme-card';
+import { TetThemeTile, ThemeTile } from './settings-v2-theme-card';
 import { CategoryCell, V2Chip, V2IconBadge, V2Row } from './settings-v2-parts';
 
 /** The sketch's panel motion, shared by every sub-screen: the panel rises from below in
@@ -484,7 +484,15 @@ export function CategoriesPanel({
   const [undoLeft, setUndoLeft] = useState(UNDO_MS);
   const pendingRef = useRef<SettingsCategoryCell | null>(null);
   const ordered = localOrder
-    ? [...cells].sort((a, b) => (localOrder.indexOf(a.row.id) < 0 ? Number.MAX_SAFE_INTEGER : localOrder.indexOf(a.row.id)) - (localOrder.indexOf(b.row.id) < 0 ? Number.MAX_SAFE_INTEGER : localOrder.indexOf(b.row.id)))
+    ? [...cells].sort(
+        (a, b) =>
+          (localOrder.indexOf(a.row.id) < 0
+            ? Number.MAX_SAFE_INTEGER
+            : localOrder.indexOf(a.row.id)) -
+          (localOrder.indexOf(b.row.id) < 0
+            ? Number.MAX_SAFE_INTEGER
+            : localOrder.indexOf(b.row.id)),
+      )
     : cells;
   const dragIndex = dragId ? ordered.findIndex((c) => c.row.id === dragId) : -1;
   const shift = Math.round(dragDy / CATEGORY_STEP);
@@ -1723,8 +1731,8 @@ export function ThemesPanel({
       <PanelHeader
         pal={pal}
         title={t('v2.settings.themeOptions')}
-        sub={t('v2.settings.themeStyles', { count: 2 })}
-        chip="2"
+        sub={t('v2.settings.themeStyles', { count: 3 })}
+        chip="3"
         onBack={onBack}
       />
       <ScrollView
@@ -1741,6 +1749,12 @@ export function ThemesPanel({
               <ThemeTile pal={pal} look={id} selected={look === id} onPress={() => onPick(id)} />
             </View>
           ))}
+        </View>
+        <View style={{ flexDirection: 'row', gap: 12, marginTop: 12 }}>
+          <View style={{ flex: 1 }}>
+            <TetThemeTile pal={pal} />
+          </View>
+          <View style={{ flex: 1 }} />
         </View>
         <Text
           style={{
@@ -1840,8 +1854,8 @@ export function UtilitiesPanel({
               tone="pink"
               icon="palette"
               label={t('v2.settings.themeOptions')}
-              sub={t('v2.settings.themeStyles', { count: 2 })}
-              chip="2"
+              sub={t('v2.settings.themeStyles', { count: 3 })}
+              chip="3"
               onPress={onOpenThemes}
             />
             <V2Row

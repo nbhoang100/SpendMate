@@ -385,3 +385,109 @@ export function ThemeTile({
     </PressScale>
   );
 }
+
+/** Tết 2027 tile: red/gold lantern scene, disabled — Đang cập nhật (boss, 2026-12-14). */
+export function TetThemeTile({ pal }: { readonly pal: V2Pal }) {
+  const { t } = useI18n();
+  return (
+    <View
+      accessibilityRole="button"
+      accessibilityState={{ disabled: true }}
+      accessibilityLabel={`${t('v2.settings.theme.tet')} — ${t('v2.settings.theme.updating')}`}
+      style={{
+        borderWidth: 1,
+        borderColor: pal.line,
+        backgroundColor: pal.surface,
+        borderRadius: 22,
+        padding: 8,
+        boxShadow: pal.shadow,
+        opacity: 0.82,
+      }}
+    >
+      <View
+        style={{ aspectRatio: 1, borderRadius: 16, overflow: 'hidden', backgroundColor: '#8F1D22' }}
+      >
+        <View
+          style={{
+            position: 'absolute',
+            inset: 0,
+            experimental_backgroundImage: 'linear-gradient(160deg,#B4232A,#7A1420)',
+          }}
+        />
+        {[18, 46, 74].map((left, i) => (
+          <View
+            key={left}
+            style={{ position: 'absolute', left: `${left}%`, top: 0, alignItems: 'center' }}
+          >
+            <View style={{ width: 2, height: 16 + i * 8, backgroundColor: '#F2C96B' }} />
+            <View
+              style={{
+                width: 30,
+                height: 24,
+                borderRadius: 12,
+                backgroundColor: '#D92B2B',
+                borderWidth: 2,
+                borderColor: '#F2C96B',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Text style={{ ...body(11, 800), color: '#FFE9A8' }}>福</Text>
+            </View>
+            <View style={{ width: 2, height: 12, backgroundColor: '#F2C96B' }} />
+          </View>
+        ))}
+        <Text
+          style={{ position: 'absolute', left: 12, bottom: 34, ...body(17, 800), color: '#FFE9A8' }}
+        >
+          {t('v2.settings.theme.tet')}
+        </Text>
+        <View
+          style={{
+            position: 'absolute',
+            left: 12,
+            bottom: 10,
+            borderRadius: 999,
+            paddingHorizontal: 10,
+            paddingVertical: 4,
+            backgroundColor: 'rgba(0,0,0,.35)',
+          }}
+        >
+          <Text style={{ ...body(11, 800), color: '#FFF3C4' }}>
+            {t('v2.settings.theme.updating')}
+          </Text>
+        </View>
+        {[
+          [12, 70],
+          [84, 64],
+          [64, 86],
+        ].map(([left, top], i) => (
+          <View
+            key={i}
+            style={{
+              position: 'absolute',
+              left: `${left}%`,
+              top: `${top}%`,
+              width: 7,
+              height: 7,
+              borderRadius: 4,
+              backgroundColor: '#F6C453',
+            }}
+          />
+        ))}
+      </View>
+      <Text
+        numberOfLines={1}
+        style={{
+          ...body(14.5, 800),
+          color: pal.ink,
+          paddingHorizontal: 4,
+          paddingTop: 9,
+          paddingBottom: 3,
+        }}
+      >
+        {t('v2.settings.theme.tet')}
+      </Text>
+    </View>
+  );
+}

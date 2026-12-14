@@ -103,6 +103,8 @@ export const enV2 = {
   'v2.settings.themeOptions': 'Theme options',
   'v2.settings.theme.default': 'Default',
   'v2.settings.theme.noel': 'Christmas',
+  'v2.settings.theme.tet': 'Tet 2027',
+  'v2.settings.theme.updating': 'Coming soon',
   'v2.settings.themeSeasonalComing': 'Seasonal themes coming soon',
   'v2.settings.themeApplied': 'Theme {name} applied',
   'v2.settings.themeCountComing': {

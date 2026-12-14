@@ -98,6 +98,8 @@ export const jaV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.themeOptions': 'テーマオプション',
   'v2.settings.theme.default': 'デフォルト',
   'v2.settings.theme.noel': 'クリスマス',
+  'v2.settings.theme.tet': 'テト 2027',
+  'v2.settings.theme.updating': '近日公開',
   'v2.settings.themeSeasonalComing': '季節テーマは近日公開',
   'v2.settings.themeApplied': 'テーマ「{name}」を適用しました',
   'v2.settings.themeCountComing': {

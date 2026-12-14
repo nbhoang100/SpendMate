@@ -102,6 +102,8 @@ export const esV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.themeOptions': 'Opciones de tema',
   'v2.settings.theme.default': 'Predeterminado',
   'v2.settings.theme.noel': 'Navidad',
+  'v2.settings.theme.tet': 'Tết 2027 (Año Nuevo lunar)',
+  'v2.settings.theme.updating': 'Muy pronto',
   'v2.settings.themeSeasonalComing': 'Temas de temporada muy pronto',
   'v2.settings.themeApplied': 'Tema {name} aplicado',
   'v2.settings.themeCountComing': {

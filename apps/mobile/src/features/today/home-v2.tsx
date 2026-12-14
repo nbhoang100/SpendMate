@@ -59,6 +59,8 @@ import {
   categoryIconName,
   ChristmasHeroDecor,
   ChristmasLightString,
+  ChristmasSnowScene,
+  ChristmasWreath,
   SantaHat,
   useNoel,
   HeartBurst,
@@ -217,7 +219,7 @@ export function HomeV2() {
   const from = dayKeyOf(first);
   const to = dayKeyOf(last);
   const rangeKey = `${from}:${to}`;
-  const gridHeight = weeks * 56 + (weeks - 1) * 6;
+  const gridHeight = weeks * 50 + (weeks - 1) * 6;
   // Lucian #431: month grid slides in from the travel direction; the selection
   // circle springs between round day cells.
   const monthSlide = useSharedValue(0);
@@ -531,23 +533,30 @@ export function HomeV2() {
                 <V2Slogan
                   dark={dark}
                   onAmber
-                  size={30}
-                  wrapWidth={Math.max(140, windowWidth - 180)}
+                  size={26}
+                  wrapWidth={Math.max(130, windowWidth - 210)}
                 />
               </View>
-              <V2Cat width={104} burstKey={burstKey} openEyes smile />
+              <V2Cat width={92} burstKey={burstKey} openEyes smile />
               <HeartBurst burstKey={burstKey} />
             </PressScale>
           </Animated.View>
         </Animated.View>
 
-        <SectionHeading
-          pal={pal}
-          title={t('v2.today.calendarTitle')}
-          chip={
-            monthPhotoCount > 0 ? t('v2.today.photosChip', { count: monthPhotoCount }) : undefined
-          }
-        />
+        <View style={{ position: 'relative', paddingRight: noel ? 62 : 0 }}>
+          <SectionHeading
+            pal={pal}
+            title={t('v2.today.calendarTitle')}
+            chip={
+              monthPhotoCount > 0 ? t('v2.today.photosChip', { count: monthPhotoCount }) : undefined
+            }
+          />
+          {noel ? (
+            <View style={{ position: 'absolute', right: 2, top: -16, zIndex: 4 }}>
+              <ChristmasWreath size={56} />
+            </View>
+          ) : null}
+        </View>
         <Animated.View
           style={[
             {
@@ -588,8 +597,8 @@ export function HomeV2() {
                   left: 0,
                   top: 0,
                   width: cellW,
-                  height: 56,
-                  borderRadius: 28,
+                  height: 50,
+                  borderRadius: 14,
                   borderWidth: 2.5,
                   borderColor: pal.amber,
                   backgroundColor: 'rgba(255,255,255,0.14)',
@@ -599,7 +608,7 @@ export function HomeV2() {
               ]}
             />
             {Array.from({ length: weeks }, (_, week) => (
-              <View key={week} style={{ height: 56, flexDirection: 'row', gap: 6 }}>
+              <View key={week} style={{ height: 50, flexDirection: 'row', gap: 6 }}>
                 {Array.from({ length: 7 }, (_, index) => {
                   const date = new Date(first);
                   date.setDate(first.getDate() + week * 7 + index);
@@ -646,9 +655,14 @@ export function HomeV2() {
                       style={{
                         flex: 1,
                         minWidth: 0,
-                        borderRadius: 28,
+                        borderRadius: 14,
                         overflow: 'hidden',
-                        backgroundColor: level > 0 ? levelBg : pal.surface3,
+                        backgroundColor:
+                          noel && inMonth && date.getDate() === 25 && date.getMonth() === 11
+                            ? '#D92B2B'
+                            : level > 0
+                              ? levelBg
+                              : pal.surface3,
                         borderWidth: isToday ? 1.5 : 1,
                         borderColor: isToday ? pal.amber : pal.line,
                         opacity: inMonth ? 1 : 0.38,
@@ -665,7 +679,13 @@ export function HomeV2() {
                       <Text
                         style={{
                           ...body(12.5, 800),
-                          color: singlePhoto ? '#FFFFFF' : isToday ? pal.amberDeep : pal.ink,
+                          color:
+                            singlePhoto ||
+                            (noel && inMonth && date.getDate() === 25 && date.getMonth() === 11)
+                              ? '#FFFFFF'
+                              : isToday
+                                ? pal.amberDeep
+                                : pal.ink,
                           textShadowColor: singlePhoto ? 'rgba(0,0,0,.65)' : 'transparent',
                           textShadowOffset: { width: 0, height: 1 },
                           textShadowRadius: singlePhoto ? 5 : 0,
@@ -681,6 +701,23 @@ export function HomeV2() {
                             borderRadius: 3,
                             backgroundColor: pal.amber,
                             marginTop: 1,
+                          }}
+                        />
+                      ) : null}
+                      {noel && inMonth && date.getDate() === 25 && date.getMonth() === 11 ? (
+                        <Text style={{ color: '#FFFFFF', fontSize: 15, marginTop: 2 }}>❄</Text>
+                      ) : noel && isToday ? (
+                        <View
+                          style={{
+                            width: 0,
+                            height: 0,
+                            marginTop: 3,
+                            borderLeftWidth: 7,
+                            borderRightWidth: 7,
+                            borderBottomWidth: 14,
+                            borderLeftColor: 'transparent',
+                            borderRightColor: 'transparent',
+                            borderBottomColor: '#177245',
                           }}
                         />
                       ) : null}
@@ -793,6 +830,7 @@ export function HomeV2() {
           </View>
         </Animated.View>
 
+        <ChristmasSnowScene />
         <SectionHeading
           pal={pal}
           title={t('v2.today.analysisTitle')}
@@ -1146,15 +1184,14 @@ export function HomeV2() {
         </View>
       ) : null}
 
-      {menuOpen ? (
-        <HomeFabMenu
-          items={menuItems}
-          fabBottom={bottom(108)}
-          dark={dark}
-          pal={pal}
-          onClose={() => setMenuOpen(false)}
-        />
-      ) : null}
+      <HomeFabMenu
+        open={menuOpen}
+        items={menuItems}
+        fabBottom={bottom(108)}
+        dark={dark}
+        pal={pal}
+        onClose={() => setMenuOpen(false)}
+      />
 
       <PressScale
         scaleTo={0.94}

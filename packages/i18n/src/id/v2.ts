@@ -99,6 +99,8 @@ export const idV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.themeOptions': 'Pilihan tema',
   'v2.settings.theme.default': 'Bawaan',
   'v2.settings.theme.noel': 'Natal',
+  'v2.settings.theme.tet': 'Tết 2027 (Tahun Baru Imlek)',
+  'v2.settings.theme.updating': 'Segera hadir',
   'v2.settings.themeSeasonalComing': 'Tema musiman segera hadir',
   'v2.settings.themeApplied': 'Tema {name} diterapkan',
   'v2.settings.themeCountComing': {

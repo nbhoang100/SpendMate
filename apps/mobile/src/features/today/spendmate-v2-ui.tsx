@@ -137,8 +137,8 @@ export function useNoel(): boolean {
 }
 
 const SNOWFLAKES = Array.from(
-  { length: 72 },
-  (_, i) => [(i * 37 + 3) % 100, (i * 23) % 90, 2 + (i % 4)] as const,
+  { length: 110 },
+  (_, i) => [(i * 37 + 3) % 100, (i * 23) % 90, 1.5 + (i % 5) * 0.9] as const,
 );
 
 /** Falling snow over every tab in a seasonal theme; pointer-transparent, reduce-motion safe. */
@@ -148,12 +148,14 @@ function Snowflake({
   delay,
   duration,
   dark,
+  drift = 14,
 }: {
   readonly left: number;
   readonly size: number;
   readonly delay: number;
   readonly duration: number;
   readonly dark: boolean;
+  readonly drift?: number;
 }) {
   const reduce = useReducedMotion();
   const fall = useSharedValue(0);
@@ -173,7 +175,7 @@ function Snowflake({
         : 1 - Math.max(0, fall.value - 0.9) / 0.1,
     transform: [
       { translateY: reduce ? 0 : -40 + fall.value * 900 },
-      { translateX: reduce ? 0 : Math.sin(fall.value * 12.56) * 14 },
+      { translateX: reduce ? 0 : Math.sin(fall.value * 12.56 + left) * drift },
     ],
   }));
   return (
@@ -385,9 +387,47 @@ export function ChristmasWreath({ size = 54 }: { readonly size?: number }) {
           />
         );
       })}
-      <Text style={{ position: 'absolute', top: -4, fontSize: size * 0.34, color: '#D92B2B' }}>
-        🎀
-      </Text>
+      <View style={{ position: 'absolute', top: -3, flexDirection: 'row', alignItems: 'center' }}>
+        <View
+          style={{
+            width: size * 0.24,
+            height: size * 0.16,
+            borderRadius: 99,
+            backgroundColor: '#D92B2B',
+            transform: [{ rotate: '-24deg' }],
+          }}
+        />
+        <View
+          style={{
+            width: size * 0.13,
+            height: size * 0.13,
+            borderRadius: 99,
+            backgroundColor: '#B91C1C',
+            marginHorizontal: -3,
+            zIndex: 1,
+          }}
+        />
+        <View
+          style={{
+            width: size * 0.24,
+            height: size * 0.16,
+            borderRadius: 99,
+            backgroundColor: '#D92B2B',
+            transform: [{ rotate: '24deg' }],
+          }}
+        />
+      </View>
+      <View
+        style={{
+          position: 'absolute',
+          top: size * 0.1,
+          width: size * 0.09,
+          height: size * 0.22,
+          borderRadius: 4,
+          backgroundColor: '#C1272D',
+          transform: [{ rotate: '14deg' }],
+        }}
+      />
     </View>
   );
 }
@@ -544,8 +584,8 @@ function BlinkingBulb({ color, delay }: { readonly color: string; readonly delay
       pointerEvents="none"
       style={[
         {
-          width: 9,
-          height: 12,
+          width: 7,
+          height: 10,
           borderRadius: 5,
           backgroundColor: color,
           boxShadow: `0 0 10px ${color}`,
@@ -559,7 +599,7 @@ function BlinkingBulb({ color, delay }: { readonly color: string; readonly delay
 export function ChristmasLightString() {
   const noel = useNoel();
   if (!noel) return null;
-  const colors = ['#F6C453', '#FF5A5A', '#7ED6A5', '#7DB4FF', '#FFB3D9'] as const;
+  const colors = ['#F6C453', '#E4572E', '#FFF3C4', '#D92B2B'] as const;
   const top = Array.from({ length: 14 }, (_, i) => i);
   const side = Array.from({ length: 6 }, (_, i) => i);
   return (
@@ -589,7 +629,11 @@ export function ChristmasLightString() {
         }}
       >
         {top.map((i) => (
-          <BlinkingBulb key={i} color={colors[(i + 2) % colors.length] ?? '#F6C453'} delay={i * 150 + 200} />
+          <BlinkingBulb
+            key={i}
+            color={colors[(i + 2) % colors.length] ?? '#F6C453'}
+            delay={i * 150 + 200}
+          />
         ))}
       </View>
       <View
@@ -602,7 +646,11 @@ export function ChristmasLightString() {
         }}
       >
         {side.map((i) => (
-          <BlinkingBulb key={i} color={colors[(i + 1) % colors.length] ?? '#F6C453'} delay={i * 170} />
+          <BlinkingBulb
+            key={i}
+            color={colors[(i + 1) % colors.length] ?? '#F6C453'}
+            delay={i * 170}
+          />
         ))}
       </View>
       <View
@@ -615,7 +663,11 @@ export function ChristmasLightString() {
         }}
       >
         {side.map((i) => (
-          <BlinkingBulb key={i} color={colors[(i + 3) % colors.length] ?? '#F6C453'} delay={i * 170 + 100} />
+          <BlinkingBulb
+            key={i}
+            color={colors[(i + 3) % colors.length] ?? '#F6C453'}
+            delay={i * 170 + 100}
+          />
         ))}
       </View>
     </View>
@@ -710,6 +762,37 @@ export function ChristmasHeroDecor() {
           backgroundColor: 'rgba(255,255,255,.96)',
         }}
       />
+      {/* mid-ground pine silhouettes for depth */}
+      {[150, 196].map((left, i) => (
+        <View
+          key={left}
+          style={{
+            position: 'absolute',
+            left,
+            bottom: 26 + i * 6,
+            width: 0,
+            height: 0,
+            borderLeftWidth: 13,
+            borderRightWidth: 13,
+            borderBottomWidth: 40,
+            borderLeftColor: 'transparent',
+            borderRightColor: 'transparent',
+            borderBottomColor: 'rgba(20,92,58,.55)',
+          }}
+        />
+      ))}
+      {/* foreground snow drift shadow */}
+      <View
+        style={{
+          position: 'absolute',
+          left: 30,
+          bottom: 2,
+          width: 150,
+          height: 20,
+          borderRadius: 99,
+          backgroundColor: 'rgba(180,220,205,.55)',
+        }}
+      />
       {/* gifts on snow */}
       <View style={{ position: 'absolute', right: 126, bottom: 10 }}>
         <ChristmasGift size={32} />
@@ -736,6 +819,185 @@ export function ChristmasHeroDecor() {
   );
 }
 
+/** Layered snow hills under the calendar: lantern, gifts, pines — depth like the sample. */
+export function ChristmasSnowScene() {
+  const noel = useNoel();
+  if (!noel) return null;
+  return (
+    <View
+      pointerEvents="none"
+      style={{ height: 78, marginTop: -22, marginHorizontal: -18, overflow: 'hidden' }}
+    >
+      <View
+        style={{
+          position: 'absolute',
+          left: -40,
+          bottom: 8,
+          width: 280,
+          height: 58,
+          borderRadius: 99,
+          backgroundColor: '#CDE9DA',
+        }}
+      />
+      <View
+        style={{
+          position: 'absolute',
+          right: -50,
+          bottom: 14,
+          width: 300,
+          height: 62,
+          borderRadius: 99,
+          backgroundColor: '#DFF3EA',
+        }}
+      />
+      <View
+        style={{
+          position: 'absolute',
+          left: -30,
+          bottom: -26,
+          width: 320,
+          height: 64,
+          borderRadius: 99,
+          backgroundColor: '#FFFDF4',
+          boxShadow: '0 -6px 18px rgba(11,61,46,.12)',
+        }}
+      />
+      <View
+        style={{
+          position: 'absolute',
+          right: -40,
+          bottom: -30,
+          width: 300,
+          height: 66,
+          borderRadius: 99,
+          backgroundColor: '#FFFFFF',
+        }}
+      />
+      {/* lantern left */}
+      <View style={{ position: 'absolute', left: 30, bottom: 22, alignItems: 'center' }}>
+        <View style={{ width: 22, height: 6, borderRadius: 3, backgroundColor: '#FFFDF4' }} />
+        <View
+          style={{
+            width: 20,
+            height: 26,
+            borderRadius: 5,
+            backgroundColor: '#3A2C15',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <View
+            style={{
+              width: 12,
+              height: 17,
+              borderRadius: 3,
+              backgroundColor: '#FFD98A',
+              boxShadow: '0 0 14px rgba(255,217,138,.95)',
+            }}
+          />
+        </View>
+        <View style={{ width: 16, height: 4, borderRadius: 2, backgroundColor: '#3A2C15' }} />
+      </View>
+      <View style={{ position: 'absolute', left: 62, bottom: 16 }}>
+        <ChristmasGift size={34} />
+      </View>
+      <View style={{ position: 'absolute', left: 98, bottom: 14 }}>
+        <ChristmasGift size={26} color="#177245" />
+      </View>
+      {[300, 332].map((left, i) => (
+        <View
+          key={left}
+          style={{
+            position: 'absolute',
+            left,
+            bottom: 18 + i * 4,
+            width: 0,
+            height: 0,
+            borderLeftWidth: 12,
+            borderRightWidth: 12,
+            borderBottomWidth: 36,
+            borderLeftColor: 'transparent',
+            borderRightColor: 'transparent',
+            borderBottomColor: i ? '#145C3A' : '#1E7A4F',
+          }}
+        />
+      ))}
+    </View>
+  );
+}
+
+/** Snow piling into mountains at the screen foot while flakes fall. */
+function SnowMountains() {
+  const reduce = useReducedMotion();
+  const grow = useSharedValue(0.35);
+  useEffect(() => {
+    if (reduce) {
+      grow.value = 1;
+      return;
+    }
+    grow.value = withRepeat(
+      withTiming(1, { duration: 26000, easing: Easing.inOut(Easing.ease) }),
+      -1,
+      true,
+    );
+    return () => cancelAnimation(grow);
+  }, [grow, reduce]);
+  const style = useAnimatedStyle(() => ({
+    transform: [{ scaleY: 0.45 + grow.value * 0.55 }],
+    opacity: 0.75 + grow.value * 0.25,
+  }));
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={[
+        {
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: 54,
+          transformOrigin: 'bottom',
+        },
+        style,
+      ]}
+    >
+      <View
+        style={{
+          position: 'absolute',
+          left: -60,
+          bottom: -30,
+          width: 300,
+          height: 74,
+          borderRadius: 99,
+          backgroundColor: 'rgba(205,233,218,.9)',
+        }}
+      />
+      <View
+        style={{
+          position: 'absolute',
+          right: -70,
+          bottom: -34,
+          width: 320,
+          height: 80,
+          borderRadius: 99,
+          backgroundColor: 'rgba(223,243,234,.95)',
+        }}
+      />
+      <View
+        style={{
+          position: 'absolute',
+          left: 60,
+          bottom: -44,
+          width: 280,
+          height: 76,
+          borderRadius: 99,
+          backgroundColor: 'rgba(255,253,244,.97)',
+        }}
+      />
+    </Animated.View>
+  );
+}
+
 export function NoelSnow({ dark }: { readonly dark: boolean }) {
   const noel = useNoel();
   if (!noel) return null;
@@ -744,13 +1006,15 @@ export function NoelSnow({ dark }: { readonly dark: boolean }) {
       pointerEvents="none"
       style={{ position: 'absolute', inset: 0, zIndex: 2, overflow: 'hidden' }}
     >
+      <SnowMountains />
       {SNOWFLAKES.map(([left, top, size], index) => (
         <Snowflake
           key={index}
           left={left}
           size={size + 1}
           delay={top * 90}
-          duration={7000 + (index % 5) * 1400}
+          duration={6500 + (index % 7) * 1300}
+          drift={8 + (index % 5) * 5}
           dark={dark}
         />
       ))}

@@ -98,6 +98,8 @@ export const koV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.themeOptions': '테마 옵션',
   'v2.settings.theme.default': '기본',
   'v2.settings.theme.noel': '크리스마스',
+  'v2.settings.theme.tet': '뗏 2027',
+  'v2.settings.theme.updating': '출시 예정',
   'v2.settings.themeSeasonalComing': '계절 테마가 곧 나옵니다',
   'v2.settings.themeApplied': '{name} 테마가 적용됐어요',
   'v2.settings.themeCountComing': {
