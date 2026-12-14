@@ -81,24 +81,24 @@ export type V2Pal = typeof V2_LIGHT;
 
 /** Noel by day: icy blue-green, pine ink, green accent, red/gold highlights. Seasonal pattern: docs/adr/0002-seasonal-themes.md. */
 export const V2_NOEL_LIGHT: V2Pal = {
-  bg: '#E4F1EC',
-  surface: '#F7FCF8',
-  surface2: '#D8EBE0',
-  surface3: '#EAF5F0',
-  ink: '#0E2E2B',
-  ink2: '#3D6058',
-  ink3: '#7A9A92',
-  line: '#C4DDD2',
-  track: '#D2E7DC',
+  bg: '#DFF3EA',
+  surface: '#F4FBF6',
+  surface2: '#CDE9DA',
+  surface3: '#E7F6EE',
+  ink: '#0B3D2E',
+  ink2: '#356554',
+  ink3: '#7FA894',
+  line: '#BFE0CF',
+  track: '#CDE9DA',
   amber: '#177245',
   amber2: '#E9B44C',
-  amberDeep: '#0E5A35',
-  amberSoft: '#DDF0E4',
-  red: '#C1272D',
-  chip: '#DCEFE6',
-  gradient: 'linear-gradient(140deg,#1E7A4F,#145C46 52%,#175E7A)',
-  cardGradient: 'linear-gradient(145deg,#EAF6EE,#D8EBE0 58%,#DCEBF2)',
-  shadow: '0 14px 32px rgba(14,60,50,.16)',
+  amberDeep: '#0B5A34',
+  amberSoft: '#FBE3E0',
+  red: '#D92B2B',
+  chip: '#D8F0E2',
+  gradient: 'linear-gradient(140deg,#1B7A4B,#0E5A3C 52%,#0B4A3A)',
+  cardGradient: 'linear-gradient(145deg,#EFFBF2,#D8F0E2 58%,#E2F2EC)',
+  shadow: '0 14px 32px rgba(11,61,46,.16)',
 };
 /** Noel by night: deep blue-green, mint ink, green accent, red hat warmth. */
 export const V2_NOEL_DARK: V2Pal = {
@@ -212,6 +212,180 @@ function Snowflake({
         style,
       ]}
     />
+  );
+}
+
+/** Christmas hero dressing: snow caps, lit tree, gifts, garland — boss's reference scene. */
+export function ChristmasHeroDecor() {
+  const noel = useNoel();
+  if (!noel) return null;
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', inset: 0 }}>
+      {/* snow caps */}
+      <View
+        style={{
+          position: 'absolute',
+          left: -10,
+          top: -14,
+          width: 130,
+          height: 34,
+          borderRadius: 20,
+          backgroundColor: 'rgba(255,255,255,.95)',
+        }}
+      />
+      <View
+        style={{
+          position: 'absolute',
+          right: -16,
+          top: -16,
+          width: 150,
+          height: 36,
+          borderRadius: 20,
+          backgroundColor: 'rgba(255,255,255,.95)',
+        }}
+      />
+      <View
+        style={{
+          position: 'absolute',
+          left: -20,
+          bottom: -18,
+          width: 220,
+          height: 42,
+          borderRadius: 24,
+          backgroundColor: 'rgba(255,255,255,.92)',
+        }}
+      />
+      <View
+        style={{
+          position: 'absolute',
+          right: -24,
+          bottom: -20,
+          width: 200,
+          height: 44,
+          borderRadius: 24,
+          backgroundColor: 'rgba(255,255,255,.92)',
+        }}
+      />
+      {/* pine silhouettes */}
+      {[6, 30].map((left, i) => (
+        <View
+          key={left}
+          style={{
+            position: 'absolute',
+            left,
+            bottom: 18 + i * 6,
+            width: 0,
+            height: 0,
+            borderLeftWidth: 13,
+            borderRightWidth: 13,
+            borderBottomWidth: 38,
+            borderLeftColor: 'transparent',
+            borderRightColor: 'transparent',
+            borderBottomColor: 'rgba(255,255,255,.28)',
+          }}
+        />
+      ))}
+      {/* lit tree behind the cat */}
+      <View style={{ position: 'absolute', right: 58, bottom: 16, alignItems: 'center' }}>
+        <Symbol name="star" size={20} fill={1} color="#F2C96B" />
+        {[40, 56, 72].map((width, index) => (
+          <View
+            key={width}
+            style={{
+              width: 0,
+              height: 0,
+              marginTop: index === 0 ? -3 : -16,
+              borderLeftWidth: width / 2,
+              borderRightWidth: width / 2,
+              borderBottomWidth: 38,
+              borderLeftColor: 'transparent',
+              borderRightColor: 'transparent',
+              borderBottomColor: index === 1 ? '#1E7A4F' : '#145C3A',
+            }}
+          />
+        ))}
+      </View>
+      {(
+        [
+          [196, 58],
+          [214, 84],
+          [188, 104],
+          [222, 118],
+        ] as const
+      ).map(([right, top], i) => (
+        <View
+          key={i}
+          style={{
+            position: 'absolute',
+            right: right - 120,
+            top,
+            width: 6,
+            height: 6,
+            borderRadius: 3,
+            backgroundColor: i % 2 ? '#F2C96B' : '#E4572E',
+          }}
+        />
+      ))}
+      {/* gifts */}
+      <View
+        style={{
+          position: 'absolute',
+          right: 118,
+          bottom: 12,
+          width: 30,
+          height: 24,
+          borderRadius: 4,
+          backgroundColor: '#D92B2B',
+        }}
+      />
+      <View
+        style={{
+          position: 'absolute',
+          right: 130,
+          bottom: 12,
+          width: 5,
+          height: 24,
+          backgroundColor: '#F2C96B',
+        }}
+      />
+      <View
+        style={{
+          position: 'absolute',
+          right: 22,
+          bottom: 10,
+          width: 26,
+          height: 20,
+          borderRadius: 4,
+          backgroundColor: '#C1272D',
+        }}
+      />
+      <View
+        style={{
+          position: 'absolute',
+          right: 32,
+          bottom: 10,
+          width: 5,
+          height: 20,
+          backgroundColor: '#F2C96B',
+        }}
+      />
+      {/* snowflakes */}
+      {(
+        [
+          [120, 22],
+          [170, 40],
+          [90, 58],
+          [210, 26],
+        ] as const
+      ).map(([left, top], i) => (
+        <Text
+          key={i}
+          style={{ position: 'absolute', left, top, color: 'rgba(255,255,255,.9)', fontSize: 13 }}
+        >
+          ✻
+        </Text>
+      ))}
+    </View>
   );
 }
 

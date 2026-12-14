@@ -99,7 +99,7 @@ export const viV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.privateSub': 'Hoạt động offline · Dữ liệu lưu trên máy bạn',
   'v2.settings.themeOptions': 'Tuỳ chọn theme',
   'v2.settings.theme.default': 'Mặc định',
-  'v2.settings.theme.noel': 'Noel',
+  'v2.settings.theme.noel': 'Giáng sinh',
   'v2.settings.themeSeasonalComing': 'Theme theo mùa sắp có',
   'v2.settings.themeApplied': 'Đã áp dụng theme {name}',
   'v2.settings.themeCountComing': {

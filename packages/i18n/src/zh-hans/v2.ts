@@ -96,7 +96,7 @@ export const zhHansV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.privateSub': '离线工作 · 数据保存在你的手机上',
   'v2.settings.themeOptions': '主题选项',
   'v2.settings.theme.default': '默认',
-  'v2.settings.theme.noel': 'Noel',
+  'v2.settings.theme.noel': '圣诞节',
   'v2.settings.themeSeasonalComing': '季节主题即将推出',
   'v2.settings.themeApplied': '已应用{name}主题',
   'v2.settings.themeCountComing': {

@@ -98,7 +98,7 @@ export const idV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.privateSub': 'Bekerja offline · Datamu tersimpan di ponselmu',
   'v2.settings.themeOptions': 'Pilihan tema',
   'v2.settings.theme.default': 'Bawaan',
-  'v2.settings.theme.noel': 'Noel',
+  'v2.settings.theme.noel': 'Natal',
   'v2.settings.themeSeasonalComing': 'Tema musiman segera hadir',
   'v2.settings.themeApplied': 'Tema {name} diterapkan',
   'v2.settings.themeCountComing': {

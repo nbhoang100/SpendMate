@@ -101,7 +101,7 @@ export const frV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.privateSub': 'Fonctionne hors ligne · Tes données restent sur ton téléphone',
   'v2.settings.themeOptions': 'Options de thème',
   'v2.settings.theme.default': 'Par défaut',
-  'v2.settings.theme.noel': 'Noel',
+  'v2.settings.theme.noel': 'Noël',
   'v2.settings.themeSeasonalComing': 'Thèmes saisonniers bientôt',
   'v2.settings.themeApplied': 'Thème {name} appliqué',
   'v2.settings.themeCountComing': {

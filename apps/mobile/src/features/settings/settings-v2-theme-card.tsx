@@ -8,10 +8,10 @@ import { PressScale } from '../../ui/primitives/press-scale';
 import { body } from '../../ui/type/fonts';
 import { V2Cat, type V2Pal } from '../today/spendmate-v2-ui';
 
-/** The Noel tile scene: navy night, crescent moon, lit tree, snowman, cottage, gifts. */
+/** The Giáng sinh tile scene: purple night, crescent moon, snowy cottages, pines — the Đêm Giáng sinh frame. */
 function NoelScene() {
   return (
-    <View style={{ flex: 1, backgroundColor: '#122C4A', overflow: 'hidden' }}>
+    <View style={{ flex: 1, backgroundColor: '#3B2A6B', overflow: 'hidden' }}>
       {/* stars + snow */}
       {[
         [10, 12],
@@ -56,7 +56,7 @@ function NoelScene() {
           width: 20,
           height: 20,
           borderRadius: 10,
-          backgroundColor: '#122C4A',
+          backgroundColor: '#3B2A6B',
         }}
       />
       {/* Christmas tree */}
@@ -181,6 +181,51 @@ function NoelScene() {
           }}
         />
       </View>
+      {/* second snowy cottage + pines */}
+      <View style={{ position: 'absolute', left: 8, bottom: 30 }}>
+        <View
+          style={{
+            width: 0,
+            height: 0,
+            borderLeftWidth: 24,
+            borderRightWidth: 24,
+            borderBottomWidth: 18,
+            borderLeftColor: 'transparent',
+            borderRightColor: 'transparent',
+            borderBottomColor: '#FFFDF4',
+          }}
+        />
+        <View
+          style={{
+            width: 36,
+            height: 28,
+            marginLeft: 6,
+            backgroundColor: '#D9C7E8',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <View style={{ width: 10, height: 12, borderRadius: 2, backgroundColor: '#F2C96B' }} />
+        </View>
+      </View>
+      {[86, 108].map((left) => (
+        <View
+          key={left}
+          style={{
+            position: 'absolute',
+            left,
+            bottom: 34,
+            width: 0,
+            height: 0,
+            borderLeftWidth: 10,
+            borderRightWidth: 10,
+            borderBottomWidth: 30,
+            borderLeftColor: 'transparent',
+            borderRightColor: 'transparent',
+            borderBottomColor: '#2E5B4F',
+          }}
+        />
+      ))}
       {/* snow ground + gifts */}
       <View
         style={{
@@ -225,7 +270,7 @@ function NoelScene() {
           color: '#FFF7E0',
         }}
       >
-        Noel
+        Giáng sinh
       </Text>
     </View>
   );
@@ -274,7 +319,7 @@ function DefaultScene() {
 
 /**
  * One selectable theme tile, square like its neighbour: Mặc định (warm paper) or
- * Noel (the illustrated Christmas night). Tapping wears it across the whole app.
+ * Giáng sinh (the illustrated Christmas night). Tapping wears it across the whole app.
  */
 export function ThemeTile({
   pal,

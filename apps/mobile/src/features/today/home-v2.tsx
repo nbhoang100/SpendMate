@@ -9,6 +9,7 @@ import Animated, {
   useAnimatedScrollHandler,
   useAnimatedStyle,
   useSharedValue,
+  withSpring,
   withTiming,
   type SharedValue,
 } from 'react-native-reanimated';
@@ -57,6 +58,7 @@ import {
 } from './home-v2-model';
 import {
   categoryIconName,
+  ChristmasHeroDecor,
   HeartBurst,
   V2Cat,
   V2Slogan,
@@ -96,7 +98,7 @@ function SectionHeading({
         flexDirection: 'row',
         alignItems: 'center',
         marginHorizontal: 2,
-        marginTop: 10,
+        marginTop: 2,
         marginBottom: -2,
       }}
     >
@@ -168,7 +170,7 @@ export function HomeV2() {
     ],
   }));
   const calendarStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: interpolate(scrollY.value, [0, 162], [26, 0], 'clamp') }],
+    transform: [{ translateY: interpolate(scrollY.value, [0, 162], [6, 0], 'clamp') }],
   }));
   const hueStyle = useAnimatedStyle(() => ({
     opacity: interpolate(scrollY.value, [0, 320], [0, dark ? 0.16 : 0.22], 'clamp'),
@@ -213,6 +215,41 @@ export function HomeV2() {
   const to = dayKeyOf(last);
   const rangeKey = `${from}:${to}`;
   const gridHeight = weeks * 56 + (weeks - 1) * 6;
+  // Lucian #431: month grid slides in from the travel direction; the selection
+  // circle springs between round day cells.
+  const monthSlide = useSharedValue(0);
+  const prevMonth = useRef(monthKey);
+  useEffect(() => {
+    if (prevMonth.current === monthKey) return;
+    const dir = monthKey > prevMonth.current ? 1 : -1;
+    prevMonth.current = monthKey;
+    monthSlide.value = dir * 44;
+    monthSlide.value = withTiming(0, { duration: 420, easing: Easing.bezier(0.25, 1, 0.4, 1) });
+  }, [monthKey, monthSlide]);
+  const gridSlideStyle = useAnimatedStyle(() => ({
+    opacity: 1 - Math.abs(monthSlide.value) / 90,
+    transform: [{ translateX: monthSlide.value }],
+  }));
+  const cellW = (windowWidth - 36 - 28 - 36) / 7;
+  const selIndex = selectedDay
+    ? Math.round((dateOfDay(selectedDay).getTime() - first.getTime()) / 86_400_000)
+    : -1;
+  const selX = useSharedValue(0);
+  const selY = useSharedValue(0);
+  const selScale = useSharedValue(0);
+  useEffect(() => {
+    if (selIndex < 0 || selIndex >= weeks * 7) {
+      selScale.value = withTiming(0, { duration: 160 });
+      return;
+    }
+    selX.value = withSpring((selIndex % 7) * (cellW + 6), { damping: 16, stiffness: 220 });
+    selY.value = withSpring(Math.floor(selIndex / 7) * 62, { damping: 16, stiffness: 220 });
+    selScale.value = withSpring(1, { damping: 13, stiffness: 260 });
+  }, [cellW, selIndex, selScale, selX, selY, weeks]);
+  const selStyle = useAnimatedStyle(() => ({
+    opacity: selScale.value,
+    transform: [{ translateX: selX.value }, { translateY: selY.value }, { scale: selScale.value }],
+  }));
 
   const query = useCallback(
     async (store: MoneyStore) => ({
@@ -481,6 +518,7 @@ export function HomeV2() {
                   backgroundColor: dark ? 'rgba(242,120,159,.10)' : 'rgba(251,224,230,.72)',
                 }}
               />
+              <ChristmasHeroDecor />
               <View style={{ flex: 1, minWidth: 0, alignItems: 'flex-start' }}>
                 <V2Slogan
                   dark={dark}
@@ -533,7 +571,25 @@ export function HomeV2() {
               </Text>
             ))}
           </View>
-          <View style={{ height: gridHeight, gap: 6 }}>
+          <Animated.View style={[{ height: gridHeight, gap: 6 }, gridSlideStyle]}>
+            <Animated.View
+              pointerEvents="none"
+              style={[
+                {
+                  position: 'absolute',
+                  left: 0,
+                  top: 0,
+                  width: cellW,
+                  height: 56,
+                  borderRadius: 28,
+                  borderWidth: 2.5,
+                  borderColor: pal.amber,
+                  backgroundColor: 'rgba(255,255,255,0.14)',
+                  zIndex: 2,
+                },
+                selStyle,
+              ]}
+            />
             {Array.from({ length: weeks }, (_, week) => (
               <View key={week} style={{ height: 56, flexDirection: 'row', gap: 6 }}>
                 {Array.from({ length: 7 }, (_, index) => {
@@ -582,7 +638,7 @@ export function HomeV2() {
                       style={{
                         flex: 1,
                         minWidth: 0,
-                        borderRadius: 13,
+                        borderRadius: 28,
                         overflow: 'hidden',
                         backgroundColor: level > 0 ? levelBg : pal.surface3,
                         borderWidth: isToday ? 1.5 : 1,
@@ -699,7 +755,7 @@ export function HomeV2() {
                 })}
               </View>
             ))}
-          </View>
+          </Animated.View>
           <View
             style={{
               minHeight: 34,

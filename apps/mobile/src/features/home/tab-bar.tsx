@@ -7,6 +7,7 @@ import { useI18n } from '../../i18n/i18n';
 import { Symbol } from '../../ui/icons/symbol';
 import { haptics } from '../../ui/haptics';
 import { HOME_TABS, TAB_META, type HomeTab } from './home-tabs';
+import { useNoel } from '../today/spendmate-v2-ui';
 
 export const TabBar = memo(function TabBar({
   active,
@@ -19,34 +20,107 @@ export const TabBar = memo(function TabBar({
 }) {
   const { t } = useI18n();
   const dark = useHomeDark();
+  const noel = useNoel();
 
   return (
     <View
       style={[
         styles.shadow,
         {
-          backgroundColor: dark ? 'rgba(36,26,13,0.45)' : 'rgba(255,253,246,0.45)',
+          backgroundColor: noel
+            ? dark
+              ? 'rgba(10,37,48,0.5)'
+              : 'rgba(244,251,246,0.55)'
+            : dark
+              ? 'rgba(36,26,13,0.45)'
+              : 'rgba(255,253,246,0.45)',
           shadowColor: dark ? '#000000' : '#5A4614',
         },
       ]}
     >
-      <View style={[styles.glass, { borderColor: dark ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.85)' }]}>
+      <View
+        style={[
+          styles.glass,
+          { borderColor: dark ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.85)' },
+        ]}
+      >
         <BlurView intensity={95} tint={dark ? 'dark' : 'light'} style={StyleSheet.absoluteFill} />
         <View
           style={[
             styles.tint,
-            { backgroundColor: dark ? 'rgba(58,42,16,0.38)' : 'rgba(255,248,231,0.38)' },
+            {
+              backgroundColor: noel
+                ? dark
+                  ? 'rgba(16,51,58,0.45)'
+                  : 'rgba(223,243,234,0.5)'
+                : dark
+                  ? 'rgba(58,42,16,0.38)'
+                  : 'rgba(255,248,231,0.38)',
+            },
           ]}
         />
+        {noel ? (
+          <>
+            <View
+              pointerEvents="none"
+              style={{
+                position: 'absolute',
+                left: 18,
+                top: -7,
+                width: 92,
+                height: 16,
+                borderRadius: 9,
+                backgroundColor: 'rgba(255,255,255,.95)',
+              }}
+            />
+            <View
+              pointerEvents="none"
+              style={{
+                position: 'absolute',
+                right: 26,
+                top: -6,
+                width: 76,
+                height: 14,
+                borderRadius: 8,
+                backgroundColor: 'rgba(255,255,255,.92)',
+              }}
+            />
+            {[70, 150, 235].map((left, i) => (
+              <View
+                key={left}
+                pointerEvents="none"
+                style={{
+                  position: 'absolute',
+                  left,
+                  top: 3,
+                  width: 5,
+                  height: 5,
+                  borderRadius: 3,
+                  backgroundColor: i % 2 ? '#D92B2B' : '#E9B44C',
+                }}
+              />
+            ))}
+          </>
+        ) : null}
         <View pointerEvents="none" style={styles.specular} />
         <View pointerEvents="none" style={styles.specularEdge} />
         <View style={styles.tabs}>
           {HOME_TABS.map((tab) => {
             const selected = tab === active;
-            const color = selected ? (dark ? '#f6bd60' : '#b96e04') : dark ? '#C4A97A' : '#7A6748';
-            const label = tab === 'plan'
-              ? t('tabs.report')
-              : t(TAB_META[tab].label);
+            const color = noel
+              ? selected
+                ? '#D92B2B'
+                : dark
+                  ? '#A9CFC2'
+                  : '#5A4632'
+              : selected
+                ? dark
+                  ? '#f6bd60'
+                  : '#b96e04'
+                : dark
+                  ? '#C4A97A'
+                  : '#7A6748';
+            const label = tab === 'plan' ? t('tabs.report') : t(TAB_META[tab].label);
 
             return (
               <Pressable
@@ -64,7 +138,15 @@ export const TabBar = memo(function TabBar({
                 }}
                 style={({ pressed }) => [
                   styles.tab,
-                  selected && { backgroundColor: dark ? 'rgba(246,189,96,0.28)' : 'rgba(246,189,96,0.42)', borderWidth: 1, borderColor: dark ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.9)' },
+                  selected && {
+                    backgroundColor: noel
+                      ? 'rgba(251,227,224,0.92)'
+                      : dark
+                        ? 'rgba(246,189,96,0.28)'
+                        : 'rgba(246,189,96,0.42)',
+                    borderWidth: 1,
+                    borderColor: dark ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.9)',
+                  },
                   pressed && { opacity: 0.7 },
                 ]}
               >
@@ -75,11 +157,7 @@ export const TabBar = memo(function TabBar({
                   weight={selected ? 500 : 400}
                   color={color}
                 />
-                <Text
-                  numberOfLines={1}
-                  adjustsFontSizeToFit
-                  style={[styles.label, { color }]}
-                >
+                <Text numberOfLines={1} adjustsFontSizeToFit style={[styles.label, { color }]}>
                   {label}
                 </Text>
               </Pressable>
@@ -91,16 +169,9 @@ export const TabBar = memo(function TabBar({
   );
 });
 
-export function TabBarRow({
-  children,
-}: {
-  readonly children: ReactNode;
-}) {
+export function TabBarRow({ children }: { readonly children: ReactNode }) {
   return (
-    <View
-      pointerEvents="box-none"
-      style={styles.row}
-    >
+    <View pointerEvents="box-none" style={styles.row}>
       {children}
     </View>
   );
@@ -119,7 +190,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.8)',
     shadowColor: '#000000',
     shadowOffset: { width: 0, height: 5 },
-    shadowOpacity: 0.10,
+    shadowOpacity: 0.1,
     shadowRadius: 16,
     elevation: 5,
   },

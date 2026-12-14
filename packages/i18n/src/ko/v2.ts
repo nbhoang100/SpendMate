@@ -97,7 +97,7 @@ export const koV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.privateSub': '오프라인 작동 · 데이터는 휴대전화에 저장됨',
   'v2.settings.themeOptions': '테마 옵션',
   'v2.settings.theme.default': '기본',
-  'v2.settings.theme.noel': 'Noel',
+  'v2.settings.theme.noel': '크리스마스',
   'v2.settings.themeSeasonalComing': '계절 테마가 곧 나옵니다',
   'v2.settings.themeApplied': '{name} 테마가 적용됐어요',
   'v2.settings.themeCountComing': {

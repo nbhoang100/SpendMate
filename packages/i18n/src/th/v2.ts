@@ -96,7 +96,7 @@ export const thV2: { readonly [Key in keyof typeof enV2]: Entry } = {
   'v2.settings.privateSub': 'ทำงานแบบออฟไลน์ · ข้อมูลอยู่ในโทรศัพท์ของคุณ',
   'v2.settings.themeOptions': 'ตัวเลือกธีม',
   'v2.settings.theme.default': 'ค่าเริ่มต้น',
-  'v2.settings.theme.noel': 'Noel',
+  'v2.settings.theme.noel': 'คริสต์มาส',
   'v2.settings.themeSeasonalComing': 'ธีมตามฤดูกาลเร็วๆ นี้',
   'v2.settings.themeApplied': 'ใช้ธีม {name} แล้ว',
   'v2.settings.themeCountComing': {
