@@ -6,11 +6,11 @@
 
 **Spending with you, every day.**
 
-`Version 24.12.2` · `iOS` · `Christmas Edition`
+`Version 24.12.3` · `iOS` · `Christmas Edition`
 
 SpendMate is a personal expense-management app designed with an intuitive, friendly, and modern interface, helping you build healthy money habits in a simple way every day.
 
-Version **24.12.2** brings a warm Christmas look, blending modern design with the festive spirit of the holiday season.
+Version **24.12.3** brings a warm Christmas look, blending modern design with the festive spirit of the holiday season.
 
 <div align="center">
   <img src="design/readme/christmas-home.png" width="280" alt="SpendMate Christmas — Today" />
@@ -21,7 +21,7 @@ Version **24.12.2** brings a warm Christmas look, blending modern design with th
 
 —
 
-## 🎅 What's New in v24.12.2
+## 🎅 What's New in v24.12.3
 
 ### Christmas Edition
 
@@ -120,7 +120,7 @@ SpendMate is built to protect your privacy and give you control over your data.
 | Information | Details |
 |---|---|
 | Application | SpendMate |
-| Version | 24.12.2 |
+| Version | 24.12.3 |
 | Edition | Christmas Edition |
 | Platform | iOS |
 | Release date | December 2026 |
@@ -131,7 +131,7 @@ SpendMate is built to protect your privacy and give you control over your data.
 
 ## 📝 Changelog
 
-### v24.12.2 — Christmas Edition
+### v24.12.3 — Christmas Edition
 
 - **NEW:** Christmas seasonal theme.
 - **NEW:** Christmas tree and festive decorations.
@@ -169,4 +169,4 @@ Wishing you a peaceful, warm Christmas and a new year with wonderful financial g
 
 © 2026 Hoàng Nb · SpendMate Project
 
-**v24.12.2 — Christmas Edition**
+**v24.12.3 — Christmas Edition**
