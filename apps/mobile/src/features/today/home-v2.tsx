@@ -46,7 +46,6 @@ import {
 } from '../details/photo-sources';
 import { dayKeyOf } from './add-expense-v2';
 import { DayDetail } from './day-detail-v2';
-import { HomeFabMenu, type FabMenuItem } from './home-fab-menu';
 import {
   displayCategoryName,
   isKeptExpense,
@@ -147,7 +146,6 @@ export function HomeV2() {
     if (key !== null) setHomeMonth(key);
   };
   const [selectedDay, setSelectedDay] = useState<string | null>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [monthPickerOpen, setMonthPickerOpen] = useState(false);
   const [pickerYear, setPickerYear] = useState(anchor.getFullYear());
   const [burstKey, setBurstKey] = useState(0);
@@ -196,19 +194,20 @@ export function HomeV2() {
       ],
     };
   });
-  // The + turns into × while its menu is open, on the sketch's curve.
-  const fabSpin = useSharedValue(0);
+  // Boss 15/12: + opens Thêm chi directly like before, fading in gradually
+  // (no gooey burst). The button softens, then the screen opens.
+  const fabFade = useSharedValue(0);
   useEffect(() => {
-    fabSpin.value = withTiming(menuOpen ? 1 : 0, {
-      duration: 340,
-      easing: Easing.bezier(0.34, 1.3, 0.4, 1),
+    fabFade.value = withTiming(1, {
+      duration: 650,
+      easing: Easing.out(Easing.cubic),
       reduceMotion: ReduceMotion.System,
     });
-  }, [fabSpin, menuOpen]);
-  const fabIconStyle = useAnimatedStyle(() => ({
-    transform: [{ rotate: `${fabSpin.value * 45}deg` }],
+  }, [fabFade]);
+  const fabStyle = useAnimatedStyle(() => ({
+    opacity: fabFade.value,
+    transform: [{ scale: 0.92 + fabFade.value * 0.08 }],
   }));
-  const fabOpenStyle = useAnimatedStyle(() => ({ opacity: fabSpin.value }));
 
   const leading = (anchor.getDay() + 6) % 7;
   const monthDays = new Date(anchor.getFullYear(), anchor.getMonth() + 1, 0).getDate();
@@ -368,7 +367,6 @@ export function HomeV2() {
   const openAdd = (day: string, waitingPhoto?: string) => {
     const target = dateOfDay(day);
     setAnchor(new Date(target.getFullYear(), target.getMonth(), 1, 12));
-    setMenuOpen(false);
     setSelectedDay(null);
     router.push({
       pathname: '/quick-add',
@@ -382,7 +380,6 @@ export function HomeV2() {
   const pickAndAdd = async (source: PhotoSource, day: string) => {
     if (picking.current) return;
     picking.current = true;
-    setMenuOpen(false);
     const uri = waitingPhotoUri();
     try {
       const got = await photoInto(source, uri);
@@ -398,49 +395,6 @@ export function HomeV2() {
       picking.current = false;
     }
   };
-
-  // The four options in sketch order, each in its pastel badge from the sketch.
-  const menuItems: readonly FabMenuItem[] = [
-    {
-      key: 'qr',
-      label: t('v2.today.menuQr'),
-      icon: 'qr_code_scanner',
-      bg: dark ? '#38300F' : '#FBF0C8',
-      fg: dark ? '#E8C95A' : '#9A7200',
-      border: dark ? '#55491A' : '#F0DFA8',
-      onPress: () => {
-        setMenuOpen(false);
-        router.push('/scan');
-      },
-    },
-    {
-      key: 'camera',
-      label: t('v2.today.menuCamera'),
-      icon: 'photo_camera',
-      bg: dark ? '#1B2E40' : '#DDEBF7',
-      fg: dark ? '#8FC3E8' : '#2F6FA3',
-      border: dark ? '#2A465E' : '#C4DDF0',
-      onPress: () => void pickAndAdd('camera', snap.today),
-    },
-    {
-      key: 'photos',
-      label: t('v2.today.menuPhotos'),
-      icon: 'photo_library',
-      bg: dark ? '#2B2140' : '#E9E2F7',
-      fg: dark ? '#C0AEE8' : '#6D4FA1',
-      border: dark ? '#42335E' : '#D8CBF0',
-      onPress: () => void pickAndAdd('photos', snap.today),
-    },
-    {
-      key: 'add',
-      label: t('v2.today.menuAdd'),
-      icon: 'edit',
-      bg: dark ? '#3D2712' : '#FDE8D7',
-      fg: dark ? '#F2A65A' : '#C75B12',
-      border: dark ? '#5A3A1C' : '#F6D3B4',
-      onPress: () => openAdd(snap.today),
-    },
-  ];
 
   return (
     <View style={{ flex: 1, backgroundColor: pal.bg }}>
@@ -473,7 +427,6 @@ export function HomeV2() {
           gap: 12,
           flexGrow: 1,
         }}
-        onScrollBeginDrag={() => setMenuOpen(false)}
       >
         <Animated.View
           pointerEvents={collapsed ? 'none' : 'auto'}
@@ -1184,48 +1137,38 @@ export function HomeV2() {
         </View>
       ) : null}
 
-      <HomeFabMenu
-        open={menuOpen}
-        items={menuItems}
-        fabBottom={bottom(108)}
-        dark={dark}
-        pal={pal}
-        onClose={() => setMenuOpen(false)}
-      />
-
-      <PressScale
-        scaleTo={0.94}
-        accessibilityRole="button"
-        accessibilityLabel={menuOpen ? t('v2.today.closeMenu') : t('v2.today.openMenu')}
-        accessibilityState={{ expanded: menuOpen }}
-        onPress={() => {
-          haptics.tap();
-          setMenuOpen((open) => !open);
-        }}
-        style={{
-          position: 'absolute',
-          right: 18,
-          bottom: bottom(108),
-          zIndex: 26,
-          width: 58,
-          height: 58,
-          borderRadius: 29,
-          alignItems: 'center',
-          justifyContent: 'center',
-          overflow: 'visible',
-          experimental_backgroundImage: pal.gradient,
-          boxShadow: '0 14px 28px rgba(185,110,4,.38)',
-        }}
+      <Animated.View
+        style={[{ position: 'absolute', right: 18, bottom: bottom(108), zIndex: 26 }, fabStyle]}
       >
-        <Animated.View
-          pointerEvents="none"
-          style={[{ position: 'absolute', inset: 0, backgroundColor: '#33270f' }, fabOpenStyle]}
-        />
-        <Animated.View style={fabIconStyle}>
+        <PressScale
+          scaleTo={0.94}
+          accessibilityRole="button"
+          accessibilityLabel={t('v2.today.menuAdd')}
+          onPress={() => {
+            haptics.tap();
+            fabFade.value = 0.35;
+            fabFade.value = withTiming(1, {
+              duration: 420,
+              easing: Easing.out(Easing.cubic),
+              reduceMotion: ReduceMotion.System,
+            });
+            openAdd(snap.today);
+          }}
+          style={{
+            width: 58,
+            height: 58,
+            borderRadius: 29,
+            alignItems: 'center',
+            justifyContent: 'center',
+            overflow: 'visible',
+            experimental_backgroundImage: pal.gradient,
+            boxShadow: '0 14px 28px rgba(185,110,4,.38)',
+          }}
+        >
           <Symbol name="add" size={30} color="#FFFFFF" />
-        </Animated.View>
-        <SantaHat />
-      </PressScale>
+          <SantaHat />
+        </PressScale>
+      </Animated.View>
 
       {selectedDay ? (
         <DayDetail
